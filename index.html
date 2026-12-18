@@ -65,13 +65,21 @@ function corGuardada(v){const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLengt
   return b[1]===2?(n>=2800&&n<=10000?{m:'cct',k:n,b:b[2]}:null):(n<=360&&b[5]<=100?{m:'hsi',h:n,s:b[5],b:b[2]}:null)}
 const confirmou=c=>v=>v.byteLength===5&&v.getUint8(1)===(c.m==='cct'?6:7)&&v.getUint8(2)===1?true:null;
 const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81}};
+async function escuta(dev){                    // luz lembrada: o Chrome precisa ouvi-la antes de conectar
+  const fim=new AbortController();let ouviu;
+  try{const veio=new Promise(ok=>{ouviu=ok;dev.addEventListener('advertisementreceived',ok)});
+    await prazo(dev.watchAdvertisements({signal:fim.signal}).then(()=>veio),8000,'sinal da luz')}
+  catch(e){console.warn(dev.name,e.message)}
+  finally{dev.removeEventListener('advertisementreceived',ouviu);fim.abort()}
+}
 async function conecta(l){
   if(l.ch&&l.dev.gatt.connected)return;
   l.ch=null;
+  if(l.lembrada&&l.dev.watchAdvertisements)await escuta(l.dev);
   try{
     const g=await prazo(l.dev.gatt.connect(),12000,'conexão');
     const ch=await prazo(g.getPrimaryService(SVC).then(s=>s.getCharacteristic(CHR)),8000,'serviço');
-    await prazo(ch.startNotifications(),5000,'avisos');l.ch=ch;
+    await prazo(ch.startNotifications(),5000,'avisos');l.ch=ch;l.lembrada=false;
   }catch(e){solta(l);throw e}
 }
 function solta(l){l.ch=null;try{l.dev.gatt.disconnect()}catch{}}
@@ -109,11 +117,11 @@ function atualiza(l){
   l.q('.vi').hidden=l.visto;l.q('.se').textContent=l.grupo+' ⇄';
   if(l.quer)l.q('.t').textContent+=' · enviando cor';
 }
-async function adiciona(dev){
+async function adiciona(dev,lembrada=false){
   if(luzes.some(l=>l.dev.id===dev.id)){msg('Essa luz já está no painel.');return}
   const el=document.createElement('section');
   el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button></div><button class="x" aria-label="Remover do painel">✕</button>';
-  const l={dev,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,grupo:guarda.get('grupo:'+dev.id)||(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
+  const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,grupo:guarda.get('grupo:'+dev.id)||(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
   guarda.set('grupo:'+dev.id,l.grupo);
   const nome=()=>guarda.get('nome:'+dev.id)||dev.name||'Luz';
   l.q('.n').textContent=nome();
@@ -264,7 +272,7 @@ $('add').onclick=async()=>{liga();
 $('som').onclick=()=>{liga();som(true)};
 (async()=>{
   if(DEMO)msg('DEMONSTRAÇÃO: luzes simuladas.');
-  if(bt&&bt.getDevices)try{for(const d of await bt.getDevices())await adiciona(d)}catch{}
+  if(bt&&bt.getDevices)try{for(const d of await bt.getDevices())await adiciona(d,true)}catch{}
   for(;;){await rodada();const n=luzes.length;for(let t=0;t<CICLO&&luzes.length===n;t+=250)await espera(250)}
 })();
 </script></body></html>
