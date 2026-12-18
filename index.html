@@ -16,7 +16,8 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 #gr{display:flex;gap:6px;margin-bottom:10px}#gr button{flex:1;padding:0 6px}#gr [aria-pressed=true]{background:#fff;color:#111}
 #nu .li input{text-align:left;flex:1;min-width:0;height:48px;font:600 17px system-ui;padding:0 12px;border:1px solid #5a6070;border-radius:10px;background:#0c0d10;color:#fff}#nu .li{gap:8px}#nu p{margin:8px 0 0;font-size:14px;color:#c9ccd3}#nu [hidden]{display:none}
 #nu,#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#nu h2,#ctl h2{font-size:16px;margin:0 0 8px}
-.campo{margin-top:10px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li input{width:92px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
+.campo{margin-top:10px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li i{font-style:normal;min-width:16px}.pm{width:48px;padding:0;font-size:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.li input{width:78px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
 #am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am button:nth-child(n+9){grid-column:span 2}#am button{color:#111;font-size:14px;padding:0}
 #ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:10px}
 #ce{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#ce div{display:flex;gap:2px}#ce .ap{flex:1;min-width:0;overflow-wrap:anywhere;background:#3d4a7a}#ce .de{padding:0;width:44px}
@@ -27,10 +28,10 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 <p id="msg" role="status"></p><div id="g"></div>
 <div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
 <section id="ctl" hidden><div id="gr"></div><div id="am"></div>
-<div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1">°</span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
-<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100">K</span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
-<div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1">%</span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
-<div class="campo "><div class="li"><label for="brn">Brilho</label><span><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1">%</span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
+<div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
+<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
+<div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
+<div class="campo "><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
 <h2 style="margin-top:14px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (Frente + Fundo)</button></section>
 <section id="nu"><h2>Código das cenas</h2>
 <form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
@@ -168,6 +169,12 @@ $('ma').oninput=$('sa').oninput=$('ke').oninput=()=>aplica();$('br').oninput=()=
 CAMPOS.forEach(i=>{const n=$(i+'n');n.onfocus=()=>n.select();n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
   n.onchange=()=>{const v=Math.round(+n.value);if(n.value!==''&&Number.isFinite(v)){$(i).value=v;aplica(i==='br')}};   // o controle limita ao mínimo e máximo
   n.onblur=()=>{n.value=$(i).value}});
+document.querySelectorAll('.pm').forEach(b=>{let t,segurou=false;const r=$(b.dataset.c);
+  const passo=()=>{const a=r.value;b.dataset.d==='1'?r.stepUp():r.stepDown();if(r.value!==a)aplica(b.dataset.c==='br')};
+  const para=()=>{clearTimeout(t);t=0};
+  b.onpointerdown=e=>{if(e.button)return;para();segurou=false;const rep=()=>{segurou=true;passo();t=setTimeout(rep,80)};t=setTimeout(rep,450)};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=para;b.oncontextmenu=e=>e.preventDefault();
+  b.onclick=()=>{para();if(!segurou)passo();segurou=false}});
 const botao=(n,c,f)=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;b.onclick=()=>{f();aplica()};$('am').append(b)};
 [['Vermelho',0,100,'#ff5a5a'],['Laranja',25,100,'#ff9b45'],['Amarelo',55,100,'#ffe14d'],['Verde',120,100,'#4fe06a'],['Ciano',180,100,'#4fe3e3'],['Azul',235,100,'#7d95ff'],['Magenta',314,99,'#ff6bdc'],['Roxo',275,100,'#c08bff']].forEach(([n,m,s,c])=>botao(n,c,()=>{modo='hsi';$('ma').value=m;$('sa').value=s}));
 [['Branco quente',3200,'#ffd9a0'],['Branco frio',5600,'#eef4ff']].forEach(([n,k,c])=>botao(n,c,()=>{modo='cct';$('ke').value=k}));
