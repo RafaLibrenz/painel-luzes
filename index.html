@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel das luzes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0d10;color:#f2f2f2;font:16px/1.35 system-ui,sans-serif;padding:12px;min-height:100vh}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}h1{font-size:18px;margin:0;flex:1}
+button{font:600 16px system-ui;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:#2b2f38;color:#fff}
+button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empty{display:none}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.c{position:relative;border-radius:14px;padding:10px 12px;min-height:170px;display:flex;flex-direction:column;background:#3a3d45;color:#fff}
+.c.ok{background:#12713a}.c.warn{background:#f2b705;color:#151515}.c.bad{background:#c4161c}.c.off{background:#3a3d45;outline:3px dashed #999;outline-offset:-3px}
+.n{background:none;color:inherit;text-align:left;padding:0;min-height:36px;font-size:17px;overflow-wrap:anywhere}
+.v{font-size:42px;font-weight:800;line-height:1.1}.s{font-weight:600}.t{font-size:13px;margin-top:4px}
+.a{margin-top:auto;padding-top:8px;display:flex;gap:6px}.a button{flex:1;font-size:14px;padding:0 6px;background:rgba(0,0,0,.35);color:#fff}
+.n{padding-right:34px!important}.x{position:absolute;top:2px;right:2px;background:none;color:inherit;padding:0;width:44px}
+#gr{display:flex;gap:6px;margin-bottom:10px}#gr button{flex:1;padding:0 6px}#gr [aria-pressed=true]{background:#fff;color:#111}
+#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#ctl h2{font-size:16px;margin:0 0 8px}
+.campo{margin-top:10px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li input{width:92px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
+#am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am button:nth-child(n+9){grid-column:span 2}#am button{color:#111;font-size:14px;padding:0}
+#ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:10px}
+#ce{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#ce div{display:flex;gap:2px}#ce .ap{flex:1;min-width:0;overflow-wrap:anywhere;background:#3d4a7a}#ce .de{padding:0;width:44px}
+@keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
+#vazio{padding:28px 6px;text-align:center;color:#c9ccd3}footer{margin-top:14px;font-size:13px;color:#a9adb7}
+</style></head><body>
+<header><h1>Painel das luzes</h1><button class="p" id="add">Adicionar luz</button><button id="som">Testar som</button></header>
+<p id="msg" role="status"></p><div id="g"></div>
+<div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
+<section id="ctl" hidden><div id="gr"></div><div id="am"></div>
+<div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1">°</span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
+<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100">K</span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
+<div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1">%</span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
+<div class="campo "><div class="li"><label for="brn">Brilho</label><span><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1">%</span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
+<h2 style="margin-top:14px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (Frente + Fundo)</button></section>
+<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair, a luz pisca em vermelho até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada.</footer>
+<script>
+'use strict';
+const DEMO=new URLSearchParams(location.search).has('demo');
+const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
+const SVC=0xffe0, CHR=0xffe1, PEDIDO=Uint8Array.of(0xfa,1,1,0x8a);
+const $=i=>document.getElementById(i), luzes=[], espera=ms=>new Promise(r=>setTimeout(r,ms));
+const hora=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const guarda={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const msg=t=>{$('msg').textContent=t||''};
+function prazo(p,ms,o){let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(Error('tempo esgotado: '+o)),ms))]).finally(()=>clearTimeout(t))}
+// Resposta: FA 01 xx canal grupo BATERIA MODO ... soma 8A (14 bytes)
+function bateria(v){
+  const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
+  if(b.length!==14||b[0]!==0xfa||b[1]!==1||b[13]!==0x8a)return null;
+  let s=0;for(let i=1;i<12;i++)s+=b[i];
+  return (s&255)===b[12]&&b[5]<=100?b[5]:null;
+}
+const quadro=(...d)=>Uint8Array.from([0xfa,...d,d.reduce((a,x)=>a+x,0)&255,0x8a]);
+const comandoHSI=c=>quadro(7,0,0,0,c.b,c.h>>8,c.h&255,c.s);          // os dois comandos foram testados na luz real
+const comandoCCT=c=>quadro(6,0,0,0,c.b,c.k>>8,c.k&255,0);
+const comando=c=>c.m==='cct'?comandoCCT(c):comandoHSI(c);
+function corGuardada(v){const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);   // FA 02|03 brilho valor(2) extra soma 8A
+  if(b.length!==8||b[0]!==0xfa||(b[1]!==2&&b[1]!==3)||b[7]!==0x8a||((b[1]+b[2]+b[3]+b[4]+b[5])&255)!==b[6]||b[2]>100)return null;
+  const n=b[3]*256+b[4];
+  return b[1]===2?(n>=2800&&n<=10000?{m:'cct',k:n,b:b[2]}:null):(n<=360&&b[5]<=100?{m:'hsi',h:n,s:b[5],b:b[2]}:null)}
+const confirmou=c=>v=>v.byteLength===5&&v.getUint8(1)===(c.m==='cct'?6:7)&&v.getUint8(2)===1?true:null;
+const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81}};
+async function conecta(l){
+  if(l.ch&&l.dev.gatt.connected)return;
+  l.ch=null;
+  try{
+    const g=await prazo(l.dev.gatt.connect(),12000,'conexão');
+    const ch=await prazo(g.getPrimaryService(SVC).then(s=>s.getCharacteristic(CHR)),8000,'serviço');
+    await prazo(ch.startNotifications(),5000,'avisos');l.ch=ch;
+  }catch(e){solta(l);throw e}
+}
+function solta(l){l.ch=null;try{l.dev.gatt.disconnect()}catch{}}
+async function troca(l,envio,le,ms){           // envia e espera a resposta certa
+  const ch=l.ch;let ouvir;
+  const resp=new Promise(ok=>{ouvir=e=>{const r=le(e.target.value);if(r!==null)ok(r)};ch.addEventListener('characteristicvaluechanged',ouvir)});
+  try{await prazo(ch.writeValueWithoutResponse(envio),5000,'envio');return await prazo(resp,ms,'resposta')}
+  finally{ch.removeEventListener('characteristicvaluechanged',ouvir)}
+}
+function fila(l,f){const p=l.fila.then(f);l.fila=p.catch(()=>{});return p}   // um pedido por vez em cada luz
+const ler=l=>fila(l,async()=>{
+  try{await conecta(l);const {n,cct}=await troca(l,PEDIDO,estadoLuz,4000);
+    if(!l.cor){l.cor=await troca(l,quadro(cct?2:3),corGuardada,3000).catch(()=>null);espelha()}
+    return n}catch(e){solta(l);throw e}
+});
+function pinta(l,c){l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
+async function envia(l){                       // só a cor mais recente importa
+  l.pintando=true;
+  try{while(l.quer){const c=l.quer;
+    await fila(l,async()=>{await conecta(l);
+      await troca(l,comando(c),confirmou(c),1500).catch(()=>troca(l,comando(c),confirmou(c),1500))});
+    l.cor=c;if(l.quer===c)l.quer=null}
+    if(l.avisou){l.avisou=false;if(!luzes.some(x=>x.avisou))msg('')}
+  }catch(e){console.warn(l.dev.name,e.message);l.avisou=true;msg(l.q('.n').textContent+' ainda não recebeu a cor. Vou tentar de novo.')}
+  l.pintando=false;atualiza(l);
+}
+const estado=l=>l.falhas>=FALHAS?'off':l.nivel===null?'nova':l.nivel>=100?'ok':l.nivel>50?'warn':'bad';
+const TXT={off:'SEM RESPOSTA: confira a luz',nova:'Lendo…',ok:'Tudo certo',warn:'Abaixo de 100%',bad:'BATERIA BAIXA: agir agora'};
+function atualiza(l){
+  const e=estado(l);
+  if(l.caiu){l.caiu=false;l.desceu=true;l.visto=false;l.alarme=0;l.conf=0}
+  if(e!==l.est){l.est=e;l.visto=!(e==='bad'||e==='off');l.alarme=0;l.conf=0}
+  const queda=l.desceu&&(e==='warn'||e==='bad');l.el.className='c '+e+(!l.visto?' pisca':'');l.q('.v').textContent=l.nivel===null||e==='off'?'–':l.nivel+'%';l.q('.s').textContent=l.conf?(e==='off'?'Sem resposta (já vista)':'Esperando o nível subir'):queda?'CAINDO: pode ter parado de carregar':TXT[e];
+  l.q('.t').textContent=(l.ok?(e==='off'?'Último nível: '+l.nivel+'%, às ':'Lida às ')+hora(l.ok):'Ainda não lida')+(l.queda?' · '+l.queda:'')+(l.conf?' · você cuidou às '+hora(l.conf):'')+(l.falhas&&e!=='off'?' · tentando de novo':'');
+  l.q('.vi').hidden=l.visto;l.q('.se').textContent=l.grupo+' ⇄';
+  if(l.quer)l.q('.t').textContent+=' · enviando cor';
+}
+async function adiciona(dev){
+  if(luzes.some(l=>l.dev.id===dev.id)){msg('Essa luz já está no painel.');return}
+  const el=document.createElement('section');
+  el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button></div><button class="x" aria-label="Remover do painel">✕</button>';
+  const l={dev,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,grupo:guarda.get('grupo:'+dev.id)||(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
+  guarda.set('grupo:'+dev.id,l.grupo);
+  const nome=()=>guarda.get('nome:'+dev.id)||dev.name||'Luz';
+  l.q('.n').textContent=nome();
+  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){guarda.set('nome:'+dev.id,n.trim());l.q('.n').textContent=nome()}};
+  l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';guarda.set('grupo:'+dev.id,l.grupo);atualiza(l);alvo();espelha()};
+  l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
+  l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if(dev.forget)dev.forget().catch(()=>{})}};
+  luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');atualiza(l);alvo();
+}
+async function rodada(){           // uma luz por vez
+  for(const l of [...luzes]){
+    if(!luzes.includes(l))continue;
+    try{
+      const n=await ler(l);
+      if(l.nivel!==null&&n<l.nivel)(n<=50?(l.caiu=true,l.pend=0):l.pend=Date.now()),l.queda=`caiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
+      if(l.nivel!==null&&n>l.nivel)l.desceu=false,l.visto=true,l.conf=l.pend=0,l.queda=`subiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
+      if(l.pend&&Date.now()-l.pend>=CONFIRMA){l.pend=0;l.caiu=true}
+      l.nivel=n;l.ok=Date.now();l.falhas=0;if(l.quer&&!l.pintando)envia(l);
+    }catch(e){l.falhas++;console.warn(l.dev.name,e.message)}
+    atualiza(l);
+  }
+}
+let ac;
+function som(grave){
+  if(navigator.vibrate)navigator.vibrate(grave?[400,150,400,150,400]:[300]);
+  if(!ac)return;
+  for(let i=0;i<(grave?4:2);i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.3;
+    o.type='square';o.frequency.value=grave?1100:700;g.gain.value=.3;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}
+}
+function liga(){ac=ac||new AudioContext();ac.resume();acesa()}
+let trava;
+async function acesa(){if(!navigator.wakeLock||document.hidden||(trava&&!trava.released))return;
+  try{trava=await navigator.wakeLock.request('screen')}catch{msg('Não consegui manter a tela acesa: ajuste isso no celular.')}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&luzes.length)acesa()});
+setInterval(()=>{const p=luzes.filter(l=>!l.visto&&Date.now()-l.alarme>REPETE);
+  if(p.length){som(p.some(l=>l.est!=='warn'||l.desceu));p.forEach(l=>l.alarme=Date.now())}},1000);
+// ---- cores e cenas
+let foco='Fundo',modo='hsi';
+const alvos=()=>luzes.filter(l=>foco==='Todas'||l.grupo===foco);
+const corDe=l=>l.quer||l.cor, corGrupo=g=>{const l=luzes.find(l=>l.grupo===g&&corDe(l));return l?{...corDe(l)}:null};
+function espelha(){const l=alvos().find(corDe);if(l){const c=corDe(l);modo=c.m;$('br').value=c.b;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}}mostra()}
+function alvo(){$('ctl').hidden=!luzes.length;
+  $('gr').replaceChildren(...['Frente','Fundo','Todas'].map(g=>{const b=document.createElement('button'),n=g==='Todas'?luzes.length:luzes.filter(l=>l.grupo===g).length;
+    b.textContent=`${g} (${n})`;b.setAttribute('aria-pressed',g===foco);b.onclick=()=>{foco=g;alvo();espelha()};return b}))}
+const CAMPOS=['ma','ke','sa','br'];
+function mostra(){CAMPOS.forEach(i=>{const n=$(i+'n');if(document.activeElement!==n)n.value=$(i).value});
+  document.querySelectorAll('.hsi,.cct').forEach(e=>e.hidden=!e.classList.contains(modo))}
+function aplica(soBrilho){const b=+$('br').value;mostra();
+  if(!alvos().length){msg('Nenhuma luz em “'+foco+'”.');return}
+  const c=modo==='cct'?{m:'cct',k:+$('ke').value,b}:{m:'hsi',h:+$('ma').value,s:+$('sa').value,b};
+  alvos().forEach(l=>pinta(l,soBrilho&&corDe(l)?{...corDe(l),b}:{...c}))}
+$('ma').oninput=$('sa').oninput=$('ke').oninput=()=>aplica();$('br').oninput=()=>aplica(true);
+CAMPOS.forEach(i=>{const n=$(i+'n');n.onfocus=()=>n.select();n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
+  n.onchange=()=>{const v=Math.round(+n.value);if(n.value!==''&&Number.isFinite(v)){$(i).value=v;aplica(i==='br')}};   // o controle limita ao mínimo e máximo
+  n.onblur=()=>{n.value=$(i).value}});
+const botao=(n,c,f)=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;b.onclick=()=>{f();aplica()};$('am').append(b)};
+[['Vermelho',0,100,'#ff5a5a'],['Laranja',25,100,'#ff9b45'],['Amarelo',55,100,'#ffe14d'],['Verde',120,100,'#4fe06a'],['Ciano',180,100,'#4fe3e3'],['Azul',235,100,'#7d95ff'],['Magenta',314,99,'#ff6bdc'],['Roxo',275,100,'#c08bff']].forEach(([n,m,s,c])=>botao(n,c,()=>{modo='hsi';$('ma').value=m;$('sa').value=s}));
+[['Branco quente',3200,'#ffd9a0'],['Branco frio',5600,'#eef4ff']].forEach(([n,k,c])=>botao(n,c,()=>{modo='cct';$('ke').value=k}));
+mostra();
+let cenas=[];try{cenas=JSON.parse(guarda.get('cenas'))||[{nome:'Show (exemplo)',Frente:{m:'cct',k:3200,b:10},Fundo:{m:'hsi',h:235,s:100,b:50}}]}catch{}
+function listaCenas(){$('ce').replaceChildren(...cenas.map(c=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');
+  a.className='ap';a.textContent=c.nome;a.onclick=()=>{luzes.forEach(l=>{if(c[l.grupo])pinta(l,{...c[l.grupo]})});espelha();msg('')};
+  x.className='de';x.textContent='✕';x.setAttribute('aria-label','Apagar cena '+c.nome);x.onclick=()=>{if(confirm('Apagar a cena “'+c.nome+'”?')){cenas=cenas.filter(y=>y!==c);guarda.set('cenas',JSON.stringify(cenas));listaCenas()}};
+  d.append(a,x);return d}))}
+listaCenas();
+$('sc').onclick=()=>{const fr=corGrupo('Frente'),fu=corGrupo('Fundo');if(!fr&&!fu){msg('Escolha as cores antes de salvar a cena.');return}
+  const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim(),ja=cenas.find(c=>c.nome===nome);
+  if(ja&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
+  const nova={nome,Frente:fr,Fundo:fu};
+  if(ja)cenas[cenas.indexOf(ja)]=nova;else cenas.push(nova);guarda.set('cenas',JSON.stringify(cenas));listaCenas()};
+function bluetoothFalso(){          // ?demo: mesmas mensagens da luz real
+  const N=['Frente esquerda','Frente direita','Fundo esquerda','Fundo direita'];let i=0;window.demo={};
+  return{requestDevice:async()=>{const k=i++,d={bat:100,ligada:true};window.demo[k]=d;
+    const c=new EventTarget();c.startNotifications=async()=>c;
+    const manda=(...q)=>setTimeout(()=>{c.value=new DataView(quadro(...q).buffer);c.dispatchEvent(new Event('characteristicvaluechanged'))},60);
+    d.cor=[100,1,0x3a,99];d.w=[2,0x10,0xcc,0];d.modo=0x83;d.n=0;d.ultimo='';
+    c.writeValueWithoutResponse=async q=>{if(!d.ligada)throw Error('desconectada');const b=[...q];
+      if(b[1]===1)manda(1,0,0,0,d.bat,d.modo,2,1,0,0,0);
+      else if(b[1]===2)manda(2,...d.w);
+      else if(b[1]===6){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.w=b.slice(5,9);d.modo=0x81;manda(6,1)}
+      else if(b[1]===3)manda(3,...d.cor);
+      else if(b[1]===7){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.cor=b.slice(5,9);d.modo=0x83;manda(7,1)}};
+    return{id:'demo'+k,name:N[k]||'Luz '+(k+1),gatt:{get connected(){return d.con&&d.ligada},connect:async()=>{if(!d.ligada)throw Error('fora de alcance');d.con=true;return{getPrimaryService:async()=>({getCharacteristic:async()=>c})}},disconnect(){d.con=false}}}}};
+}
+const bt=DEMO?bluetoothFalso():navigator.bluetooth;
+$('add').onclick=async()=>{liga();
+  if(!bt){msg('Este navegador não tem acesso ao Bluetooth. Use o Chrome no Android, com a página em https.');return}
+  try{await adiciona(await bt.requestDevice({filters:[{namePrefix:'ST40C'},{namePrefix:'T40C'}],optionalServices:[SVC]}))}
+  catch(e){if(e.name!=='NotFoundError')msg('Não consegui adicionar: '+e.message)}};
+$('som').onclick=()=>{liga();som(true)};
+(async()=>{
+  if(DEMO)msg('DEMONSTRAÇÃO: luzes simuladas.');
+  if(bt&&bt.getDevices)try{for(const d of await bt.getDevices())await adiciona(d)}catch{}
+  for(;;){await rodada();const n=luzes.length;for(let t=0;t<CICLO&&luzes.length===n;t+=250)await espera(250)}
+})();
+</script></body></html>
