@@ -14,7 +14,8 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 .a{margin-top:auto;padding-top:8px;display:flex;gap:6px}.a button{flex:1;font-size:14px;padding:0 6px;background:rgba(0,0,0,.35);color:#fff}
 .n{padding-right:34px!important}.x{position:absolute;top:2px;right:2px;background:none;color:inherit;padding:0;width:44px}
 #gr{display:flex;gap:6px;margin-bottom:10px}#gr button{flex:1;padding:0 6px}#gr [aria-pressed=true]{background:#fff;color:#111}
-#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#ctl h2{font-size:16px;margin:0 0 8px}
+#nu .li input{text-align:left;flex:1;min-width:0;height:48px;font:600 17px system-ui;padding:0 12px;border:1px solid #5a6070;border-radius:10px;background:#0c0d10;color:#fff}#nu .li{gap:8px}#nu p{margin:8px 0 0;font-size:14px;color:#c9ccd3}#nu [hidden]{display:none}
+#nu,#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#nu h2,#ctl h2{font-size:16px;margin:0 0 8px}
 .campo{margin-top:10px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li input{width:92px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
 #am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am button:nth-child(n+9){grid-column:span 2}#am button{color:#111;font-size:14px;padding:0}
 #ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:10px}
@@ -31,6 +32,10 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 <div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1">%</span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
 <div class="campo "><div class="li"><label for="brn">Brilho</label><span><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1">%</span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
 <h2 style="margin-top:14px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (Frente + Fundo)</button></section>
+<section id="nu"><h2>Código das cenas</h2>
+<form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
+<div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
+<p id="ne" role="status"></p></section>
 <footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair, a luz pisca em vermelho até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada.</footer>
 <script>
 'use strict';
@@ -167,17 +172,69 @@ const botao=(n,c,f)=>{const b=document.createElement('button');b.textContent=n;b
 [['Vermelho',0,100,'#ff5a5a'],['Laranja',25,100,'#ff9b45'],['Amarelo',55,100,'#ffe14d'],['Verde',120,100,'#4fe06a'],['Ciano',180,100,'#4fe3e3'],['Azul',235,100,'#7d95ff'],['Magenta',314,99,'#ff6bdc'],['Roxo',275,100,'#c08bff']].forEach(([n,m,s,c])=>botao(n,c,()=>{modo='hsi';$('ma').value=m;$('sa').value=s}));
 [['Branco quente',3200,'#ffd9a0'],['Branco frio',5600,'#eef4ff']].forEach(([n,k,c])=>botao(n,c,()=>{modo='cct';$('ke').value=k}));
 mostra();
-let cenas=[];try{cenas=JSON.parse(guarda.get('cenas'))||[{nome:'Show (exemplo)',Frente:{m:'cct',k:3200,b:10},Fundo:{m:'hsi',h:235,s:100,b:50}}]}catch{}
+const EXEMPLO='Show (exemplo)';
+let cenas=[],apagadas={};
+try{cenas=JSON.parse(guarda.get('cenas'))||[{nome:EXEMPLO,Frente:{m:'cct',k:3200,b:10},Fundo:{m:'hsi',h:235,s:100,b:50},t:0}]}catch{}
+try{apagadas=JSON.parse(guarda.get('apagadas'))||{}}catch{}
+cenas.forEach(c=>{if(typeof c.t!=='number')c.t=c.nome===EXEMPLO?0:1});
+const salvaLocal=()=>{guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas()};
 function listaCenas(){$('ce').replaceChildren(...cenas.map(c=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');
   a.className='ap';a.textContent=c.nome;a.onclick=()=>{luzes.forEach(l=>{if(c[l.grupo])pinta(l,{...c[l.grupo]})});espelha();msg('')};
-  x.className='de';x.textContent='✕';x.setAttribute('aria-label','Apagar cena '+c.nome);x.onclick=()=>{if(confirm('Apagar a cena “'+c.nome+'”?')){cenas=cenas.filter(y=>y!==c);guarda.set('cenas',JSON.stringify(cenas));listaCenas()}};
+  x.className='de';x.textContent='✕';x.setAttribute('aria-label','Apagar cena '+c.nome);x.onclick=()=>{if(confirm('Apagar a cena “'+c.nome+'”?')){cenas=cenas.filter(y=>y.nome!==c.nome);if(c.t)apagadas[c.nome]=Math.max(Date.now(),c.t+1);salvaLocal();sincroniza()}};
   d.append(a,x);return d}))}
 listaCenas();
 $('sc').onclick=()=>{const fr=corGrupo('Frente'),fu=corGrupo('Fundo');if(!fr&&!fu){msg('Escolha as cores antes de salvar a cena.');return}
-  const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim(),ja=cenas.find(c=>c.nome===nome);
+  const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim().slice(0,60),ja=cenas.find(c=>c.nome===nome);
   if(ja&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
-  const nova={nome,Frente:fr,Fundo:fu};
-  if(ja)cenas[cenas.indexOf(ja)]=nova;else cenas.push(nova);guarda.set('cenas',JSON.stringify(cenas));listaCenas()};
+  const nova={nome,Frente:fr,Fundo:fu,t:Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1)};delete apagadas[nome];
+  if(ja)cenas[cenas.findIndex(c=>c.nome===nome)]=nova;else cenas.push(nova);salvaLocal();sincroniza()};
+// ---- cenas em todos os aparelhos com o mesmo código
+const BANCO='https://painel-luzes-default-rtdb.firebaseio.com';
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const arruma=c=>c.trim().toLowerCase().replace(/\s+/g,'-');
+let codigo=guarda.get('codigo')||'',ocupado=null,deNovo=false;
+const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+const corOk=c=>!c||typeof c!=='object'?null:c.m==='cct'&&int(c.k,2800,10000)&&int(c.b,0,100)?{m:'cct',k:c.k,b:c.b}:c.m==='hsi'&&int(c.h,0,360)&&int(c.s,0,100)&&int(c.b,0,100)?{m:'hsi',h:c.h,s:c.s,b:c.b}:null;
+async function pede(url,op){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(url,{...op,signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('resposta '+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function troca1(){
+  const meu=codigo,url=BANCO+'/cenas/'+await hash('painel-luzes:'+meu)+'.json';
+  const la=await pede(url)||{};if(meu!==codigo)return;
+  const novo=!Object.keys(la).length,visto={};
+  for(const r of Object.values(la)){                         // o mais recente vence
+    if(!r||typeof r.n!=='string'||!r.n||r.n.length>60||typeof r.t!=='number')continue;
+    visto[r.n]=r.t;const i=cenas.findIndex(c=>c.nome===r.n),aqui=Math.max(i<0?-1:cenas[i].t,apagadas[r.n]||-1);
+    if(r.t<=aqui)continue;
+    if(r.j==='x'){if(i>=0)cenas.splice(i,1);apagadas[r.n]=r.t;continue}
+    let j;try{j=JSON.parse(r.j)}catch{continue}
+    const Frente=corOk(j&&j.Frente),Fundo=corOk(j&&j.Fundo);if(!Frente&&!Fundo)continue;
+    const c={nome:r.n,Frente,Fundo,t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
+  salvaLocal();
+  const manda={};
+  for(const c of cenas)if(c.t>0&&c.t>(visto[c.nome]??-1))manda[(await hash(c.nome)).slice(0,32)]={n:c.nome,t:c.t,j:JSON.stringify({Frente:c.Frente,Fundo:c.Fundo})};
+  for(const[n,t]of Object.entries(apagadas))if(t>(visto[n]??Infinity))manda[(await hash(n)).slice(0,32)]={n,t,j:'x'};
+  if(meu!==codigo)return;
+  if(Object.keys(manda).length)await pede(url,{method:'PATCH',body:JSON.stringify(manda)});
+  return novo;
+}
+async function sincroniza(entrando){
+  if(!codigo||!BANCO)return;
+  if(ocupado){deNovo=true;return ocupado}
+  ocupado=(async()=>{do{deNovo=false;const meu=codigo;
+    try{const novo=await troca1();if(meu===codigo)$('ne').textContent=entrando&&novo?'Código novo: ainda não havia cenas guardadas nele. Se esperava encontrar alguma, confira se digitou certo.':'Cenas em dia às '+hora(Date.now())+'.'}
+    catch(e){console.warn('cenas',e.message);if(meu===codigo)$('ne').textContent='Sem acesso às cenas guardadas agora. O que você salvar fica neste aparelho e vai depois.'}
+  }while(deNovo&&codigo)})();
+  try{await ocupado}finally{ocupado=null}
+}
+function telaCodigo(){$('nf').hidden=!!codigo;$('na').hidden=!codigo;$('nm').textContent=codigo;
+  if(!codigo)$('ne').textContent='Digite o mesmo código em outro aparelho para ver as mesmas cenas. Quem souber o código pode mudar ou apagar as cenas.'}
+$('nf').onsubmit=e=>{e.preventDefault();const c=arruma($('nc').value);
+  if(c.length<8){$('ne').textContent='Use pelo menos 8 caracteres, e nada fácil de adivinhar.';return}
+  codigo=c;guarda.set('codigo',c);$('nc').value='';telaCodigo();$('ne').textContent='Buscando cenas…';sincroniza(true)};
+$('ns').onclick=()=>{codigo='';guarda.set('codigo','');telaCodigo()};
+$('nu').hidden=!BANCO;telaCodigo();sincroniza();
+addEventListener('online',()=>sincroniza());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincroniza()});
+setInterval(()=>{if(!document.hidden)sincroniza()},60000);
 function bluetoothFalso(){          // ?demo: mesmas mensagens da luz real
   const N=['Frente esquerda','Frente direita','Fundo esquerda','Fundo direita'];let i=0;window.demo={};
   return{requestDevice:async()=>{const k=i++,d={bat:100,ligada:true};window.demo[k]=d;
