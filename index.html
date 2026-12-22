@@ -18,13 +18,33 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 #nu,#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#nu h2,#ctl h2{font-size:16px;margin:0 0 8px}
 .campo{margin-top:10px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li i{font-style:normal;min-width:16px}.pm{width:48px;padding:0;font-size:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .li input{width:78px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
-#am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am button:nth-child(n+9){grid-column:span 2}#am button{color:#111;font-size:14px;padding:0}
+#am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am button{color:#111;font-size:14px;padding:0 4px;overflow-wrap:anywhere}
+#eng{width:48px;padding:0;font-size:24px}dialog{background:#191b21;color:#f2f2f2;border:0;border-radius:14px;padding:14px;width:min(520px,calc(100% - 16px));max-height:calc(100% - 16px)}dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center;justify-content:space-between}.topo h2{margin:0}.topo button{width:48px;padding:0}
+.chave{min-height:48px;gap:12px}.chave input{width:28px;height:28px;accent-color:#2bd16a}.dica{margin:4px 0 8px;font-size:14px;color:#c9ccd3}
+#lc[hidden]{display:none}#lc{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}#lc .lin{display:flex;gap:6px}#lc .nm{flex:1;color:#111;text-align:left}#lc button:not(.nm){width:48px;padding:0}
+#ec{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#22252d;margin-bottom:8px}#ec[hidden],#ec .li[hidden]{display:none}#ec .bt{display:flex;gap:6px;flex-wrap:wrap}#ec .bt button{flex:1}
+#ec input.larga,#ec select{width:60%;text-align:left;height:44px;font:600 17px system-ui;padding:0 10px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}#ev{height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#111;font-weight:700}
 #ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:10px}
 #ce{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#ce div{display:flex;gap:2px}#ce .ap{flex:1;min-width:0;overflow-wrap:anywhere;background:#3d4a7a}#ce .de{padding:0;width:44px}
 @keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
 #vazio{padding:28px 6px;text-align:center;color:#c9ccd3}footer{margin-top:14px;font-size:13px;color:#a9adb7}
 </style></head><body>
-<header><h1>Painel das luzes</h1><button class="p" id="add">Adicionar luz</button><button id="som">Testar som</button></header>
+<header><h1>Painel das luzes</h1><button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
+<dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
+<h2>Alerta</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
+<p class="dica">Desligado, a luz só pisca em vermelho na tela (e o celular vibra, se puder).</p><button id="som">Testar som</button>
+<h2>Cores</h2><p class="dica">Os botões de cor do painel. Ficam guardados neste aparelho.</p>
+<form id="ec" hidden novalidate><div id="ev">Prévia</div>
+<div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
+<div class="li"><label for="et">Tipo</label><select id="et"><option value="hsi">Cor</option><option value="cct">Branco</option></select></div>
+<div class="li ehsi"><label for="eh">Graus (0 a 360)</label><input type="number" inputmode="numeric" id="eh" min="0" max="360" step="1"></div>
+<div class="li ehsi"><label for="es">Saturação (%)</label><input type="number" inputmode="numeric" id="es" min="0" max="100" step="1"></div>
+<div class="li ecct"><label for="ek">Temperatura (K)</label><input type="number" inputmode="numeric" id="ek" min="2800" max="10000" step="100"></div>
+<div class="li"><label for="eb">Intensidade (%)</label><input type="number" inputmode="numeric" id="eb" min="0" max="100" step="1"></div>
+<div class="bt"><button type="button" id="epega">Pegar do painel</button><button type="button" id="eapaga">Apagar</button></div>
+<div class="bt"><button type="button" id="evolta">Cancelar</button><button class="p">Salvar</button></div></form>
+<div id="lc"></div><button id="nova" class="p">Nova cor</button> <button id="padrao">Voltar às cores originais</button></dialog>
 <p id="msg" role="status"></p><div id="g"></div>
 <div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
 <section id="ctl" hidden><div id="gr"></div><div id="am"></div>
@@ -37,7 +57,7 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 <form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
 <div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
 <p id="ne" role="status"></p></section>
-<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair, a luz pisca em vermelho até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada.</footer>
+<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair, a luz pisca em vermelho até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada. O som do alerta vem desligado: ligue na engrenagem ⚙.</footer>
 <script>
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
@@ -144,10 +164,11 @@ async function rodada(){           // uma luz por vez
     atualiza(l);
   }
 }
-let ac;
+let ac,somLigado=guarda.get('som')==='1';
+addEventListener('pointerdown',()=>{if(somLigado)liga()},true);   // o navegador só libera o som depois de um toque
 function som(grave){
   if(navigator.vibrate)navigator.vibrate(grave?[400,150,400,150,400]:[300]);
-  if(!ac)return;
+  if(!ac||!somLigado)return;
   for(let i=0;i<(grave?4:2);i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.3;
     o.type='square';o.frequency.value=grave?1100:700;g.gain.value=.3;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}
 }
@@ -183,9 +204,6 @@ document.querySelectorAll('.pm').forEach(b=>{let t,segurou=false;const r=$(b.dat
   b.onpointerdown=e=>{if(e.button)return;para();segurou=false;const rep=()=>{segurou=true;passo();t=setTimeout(rep,80)};t=setTimeout(rep,450)};
   b.onpointerup=b.onpointerleave=b.onpointercancel=para;b.oncontextmenu=e=>e.preventDefault();
   b.onclick=()=>{para();if(!segurou)passo();segurou=false}});
-const botao=(n,c,f)=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;b.onclick=()=>{f();aplica()};$('am').append(b)};
-[['Vermelho',0,100,'#ff5a5a'],['Laranja',25,100,'#ff9b45'],['Amarelo',55,100,'#ffe14d'],['Verde',120,100,'#4fe06a'],['Ciano',180,100,'#4fe3e3'],['Azul',235,100,'#7d95ff'],['Magenta',314,99,'#ff6bdc'],['Roxo',275,100,'#c08bff']].forEach(([n,m,s,c])=>botao(n,c,()=>{modo='hsi';$('ma').value=m;$('sa').value=s}));
-[['Branco quente',3200,'#ffd9a0'],['Branco frio',5600,'#eef4ff']].forEach(([n,k,c])=>botao(n,c,()=>{modo='cct';$('ke').value=k}));
 mostra();
 const EXEMPLO='Show (exemplo)';
 let cenas=[],apagadas={};
@@ -269,7 +287,47 @@ $('add').onclick=async()=>{liga();
   if(!bt){msg('Este navegador não tem acesso ao Bluetooth. Use o Chrome no Android, com a página em https.');return}
   try{await adiciona(await bt.requestDevice({filters:[{namePrefix:'ST40C'},{namePrefix:'T40C'}],optionalServices:[SVC]}))}
   catch(e){if(e.name!=='NotFoundError')msg('Não consegui adicionar: '+e.message)}};
-$('som').onclick=()=>{liga();som(true)};
+$('som').onclick=()=>{liga();const era=somLigado;somLigado=true;som(true);somLigado=era};
+// ---- configurações e cores editáveis
+const PADRAO=[['Vermelho',0,100],['Laranja',25,100],['Amarelo',55,100],['Verde',120,100],['Ciano',180,100],['Azul',235,100],['Magenta',314,99],['Roxo',275,100]]
+  .map(([n,h,s])=>({n,m:'hsi',h,s,b:50})).concat([{n:'Branco quente',m:'cct',k:3200,b:10},{n:'Branco frio',m:'cct',k:5600,b:50}]);
+const daLista=c=>{const k=c&&typeof c.n==='string'&&c.n.trim().slice(0,30),v=corOk(c);return k&&v?{n:k,...v}:null};
+let cores=PADRAO.map(c=>({...c}));
+try{const g=JSON.parse(guarda.get('cores'));if(Array.isArray(g))cores=g.map(daLista).filter(Boolean)}catch{}
+const mistura=(a,b,f)=>{f=Math.min(1,Math.max(0,f));return'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('')};
+const tom=c=>c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`;
+function listaCores(){
+  $('am').replaceChildren(...cores.map(c=>{const b=document.createElement('button');b.textContent=c.n;b.style.background=tom(c);
+    b.onclick=()=>{modo=c.m;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}$('br').value=c.b;aplica()};return b}));
+  $('lc').replaceChildren(...cores.map((c,i)=>{const d=document.createElement('div'),a=document.createElement('button'),up=document.createElement('button');
+    d.className='lin';a.type=up.type='button';a.className='nm';a.style.background=tom(c);
+    a.textContent=c.n+' · '+(c.m==='cct'?c.k+'K':c.h+'° '+c.s+'%')+' · '+c.b+'%';a.onclick=()=>edita(i);
+    up.textContent='↑';up.setAttribute('aria-label','Subir '+c.n);up.disabled=!i;up.onclick=()=>{[cores[i-1],cores[i]]=[cores[i],cores[i-1]];salvaCores()};
+    d.append(a,up);return d}));
+}
+const salvaCores=()=>{guarda.set('cores',JSON.stringify(cores));listaCores()};
+let editando=-1;
+const campoE=()=>{const t=$('et').value;document.querySelectorAll('#ec .ehsi,#ec .ecct').forEach(e=>e.hidden=!e.classList.contains('e'+t))};
+const lidoE=()=>{const r=(i,a,b,p=1)=>Math.min(b,Math.max(a,Math.round((+$(i).value||0)/p)*p));const m=$('et').value;
+  return m==='cct'?{n:$('en').value.trim(),m,k:r('ek',2800,10000,100),b:r('eb',0,100)}:{n:$('en').value.trim(),m,h:r('eh',0,360),s:r('es',0,100),b:r('eb',0,100)}};
+const previa=()=>{campoE();const c=lidoE();$('ev').style.background=tom(c);$('ev').textContent=c.n||'Prévia'};
+function preenche(c){$('en').value=c.n;$('et').value=c.m;$('eh').value=c.h??0;$('es').value=c.s??100;$('ek').value=c.k??3200;$('eb').value=c.b;previa()}
+function edita(i){editando=i;preenche(i<0?{n:'',m:'hsi',h:+$('ma').value,s:+$('sa').value,k:+$('ke').value,b:+$('br').value}:cores[i]);
+  $('eapaga').hidden=i<0;$('ec').hidden=false;$('lc').hidden=$('nova').hidden=$('padrao').hidden=true;$('en').focus()}
+const fechaE=()=>{$('ec').hidden=true;$('lc').hidden=$('nova').hidden=$('padrao').hidden=false;editando=-1};
+$('ec').oninput=previa;
+$('epega').onclick=()=>{const c=modo==='cct'?{m:'cct',k:+$('ke').value}:{m:'hsi',h:+$('ma').value,s:+$('sa').value};preenche({n:$('en').value,h:0,s:100,k:3200,...c,b:+$('br').value})};
+$('ec').onsubmit=e=>{e.preventDefault();const c=lidoE();
+  if(!c.n){alert('Dê um nome para a cor.');$('en').focus();return}
+  if(cores.some((x,i)=>i!==editando&&x.n.toLowerCase()===c.n.toLowerCase())){alert('Já existe uma cor chamada “'+c.n+'”.');return}
+  if(editando<0)cores.push(c);else cores[editando]=c;salvaCores();fechaE()};
+$('eapaga').onclick=()=>{if(confirm('Apagar a cor “'+cores[editando].n+'”?')){cores.splice(editando,1);salvaCores();fechaE()}};
+$('evolta').onclick=fechaE;$('nova').onclick=()=>edita(-1);
+$('padrao').onclick=()=>{if(confirm('Voltar às 10 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
+$('csom').onchange=()=>{somLigado=$('csom').checked;guarda.set('som',somLigado?'1':'0');if(somLigado)liga()};
+$('eng').onclick=()=>{$('csom').checked=somLigado;fechaE();$('cfg').showModal()};
+$('fecha').onclick=()=>$('cfg').close();
+listaCores();
 (async()=>{
   if(DEMO)msg('DEMONSTRAÇÃO: luzes simuladas.');
   if(bt&&bt.getDevices)try{for(const d of await bt.getDevices())await adiciona(d,true)}catch{}
