@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Palco Aceso">
+  <defs>
+    <linearGradient id="fq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="fm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6bdc" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#c03cff" stop-opacity=".25"/>
+    </linearGradient>
+    <radialGradient id="pq" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe2a8"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pm" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff9be8"/>
+      <stop offset="1" stop-color="#c03cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#111318"/>
+  <!-- palco -->
+  <ellipse cx="256" cy="404" rx="196" ry="40" fill="#262a33"/>
+  <!-- fachos -->
+  <polygon points="140,96 168,96 262,404 96,404" fill="url(#fq)"/>
+  <polygon points="344,96 372,96 416,404 250,404" fill="url(#fm)"/>
+  <!-- luz no chão -->
+  <ellipse cx="180" cy="404" rx="92" ry="22" fill="url(#pq)"/>
+  <ellipse cx="333" cy="404" rx="92" ry="22" fill="url(#pm)"/>
+  <!-- refletores -->
+  <rect x="120" y="58" width="68" height="44" rx="12" fill="#f2f2f2"/>
+  <rect x="324" y="58" width="68" height="44" rx="12" fill="#f2f2f2"/>
+  <rect x="134" y="94" width="40" height="10" rx="5" fill="#ffd27a"/>
+  <rect x="338" y="94" width="40" height="10" rx="5" fill="#ff6bdc"/>
+</svg>
