@@ -34,7 +34,7 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
 <h2>Alerta</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
 <p class="dica">Desligado, a luz só pisca em vermelho na tela (e o celular vibra, se puder).</p><button id="som">Testar som</button>
-<h2>Cores</h2><p class="dica">Os botões de cor do painel. Ficam guardados neste aparelho.</p>
+<h2>Cores</h2><p class="dica">Os botões de cor do painel. Com o código das cenas aberto, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e Frente/Fundo.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
 <div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
 <div class="li"><label for="et">Tipo</label><select id="et"><option value="hsi">Cor</option><option value="cct">Branco</option></select></div>
@@ -66,6 +66,12 @@ const SVC=0xffe0, CHR=0xffe1, PEDIDO=Uint8Array.of(0xfa,1,1,0x8a);
 const $=i=>document.getElementById(i), luzes=[], espera=ms=>new Promise(r=>setTimeout(r,ms));
 const hora=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const guarda={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+// Nomes, grupos e cores: viajam junto com as cenas quando há código. Chave "§luz:…" ou "§cor:…"; o mais recente vence; 'x' = apagado.
+let extras={};try{extras=JSON.parse(guarda.get('extras'))||{}}catch{}
+const salvaExtras=()=>guarda.set('extras',JSON.stringify(extras));
+const leExtra=n=>{const e=extras[n];if(!e||e.j==='x')return null;try{return JSON.parse(e.j)}catch{return null}};
+function poeExtra(n,v,t){const j=v===null?'x':JSON.stringify(v),e=extras[n];if(e&&e.j===j)return false;
+  extras[n]={t:t??Math.max(Date.now(),(e?e.t:0)+1),j};salvaExtras();return true}
 const msg=t=>{$('msg').textContent=t||''};
 function prazo(p,ms,o){let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(Error('tempo esgotado: '+o)),ms))]).finally(()=>clearTimeout(t))}
 // Resposta: FA 01 xx canal grupo BATERIA MODO ... soma 8A (14 bytes)
@@ -139,16 +145,18 @@ function atualiza(l){
 }
 async function adiciona(dev,lembrada=false){
   // O Chrome pode dar um id novo à luz a cada visita; o nome de fábrica (ex.: ST40CRGB-XXXXXX) não muda.
-  const chave=/^S?T40C/.test(dev.name||'')?dev.name:dev.id,le=k=>guarda.get(k+':'+chave)??guarda.get(k+':'+dev.id);
+  const chave=/^S?T40C/.test(dev.name||'')?dev.name:dev.id,ek='§luz:'+chave;
+  if(!extras[ek]){const le=k=>guarda.get(k+':'+chave)??guarda.get(k+':'+dev.id),n=le('nome'),g=le('grupo');   // versão antiga guardava só no aparelho
+    if(n||g)poeExtra(ek,{...(n?{nome:n}:{}),...(g?{g}:{})},1)}
+  const cfg=()=>leExtra(ek)||{};
   if(luzes.some(l=>l.dev.id===dev.id||l.chave===chave)){msg('Essa luz já está no painel.');return}
   const el=document.createElement('section');
   el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button></div><button class="x" aria-label="Remover do painel">✕</button>';
-  const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:le('grupo')||(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
-  guarda.set('grupo:'+chave,l.grupo);
-  const nome=()=>le('nome')||dev.name||'Luz';
+  const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:cfg().g==='Fundo'||cfg().g==='Frente'?cfg().g:(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
+  const nome=()=>cfg().nome||dev.name||'Luz';l.nome=nome;
   l.q('.n').textContent=nome();
-  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){guarda.set('nome:'+chave,n.trim());l.q('.n').textContent=nome()}};
-  l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';guarda.set('grupo:'+chave,l.grupo);atualiza(l);alvo();espelha()};
+  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){poeExtra(ek,{...cfg(),nome:n.trim().slice(0,40)});l.q('.n').textContent=nome();sincroniza()}};
+  l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';poeExtra(ek,{...cfg(),g:l.grupo});atualiza(l);alvo();espelha();sincroniza()};
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
   l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if(dev.forget)dev.forget().catch(()=>{})}};
   luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');atualiza(l);alvo();
@@ -219,7 +227,7 @@ function listaCenas(){$('ce').replaceChildren(...cenas.map(c=>{const d=document.
   d.append(a,x);return d}))}
 listaCenas();
 $('sc').onclick=()=>{const fr=corGrupo('Frente'),fu=corGrupo('Fundo');if(!fr&&!fu){msg('Escolha as cores antes de salvar a cena.');return}
-  const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim().slice(0,60),ja=cenas.find(c=>c.nome===nome);
+  const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim().replace(/^§+/,'').trim().slice(0,60);if(!nome)return;const ja=cenas.find(c=>c.nome===nome);
   if(ja&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
   const nova={nome,Frente:fr,Fundo:fu,t:Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1)};delete apagadas[nome];
   if(ja)cenas[cenas.findIndex(c=>c.nome===nome)]=nova;else cenas.push(nova);salvaLocal();sincroniza()};
@@ -235,19 +243,22 @@ async function pede(url,op){const c=new AbortController(),t=setTimeout(()=>c.abo
 async function troca1(){
   const meu=codigo,url=BANCO+'/cenas/'+await hash('painel-luzes:'+meu)+'.json';
   const la=await pede(url)||{};if(meu!==codigo)return;
-  const novo=!Object.keys(la).length,visto={};
+  const novo=!Object.keys(la).length,visto={};let mudou=false;
   for(const r of Object.values(la)){                         // o mais recente vence
     if(!r||typeof r.n!=='string'||!r.n||r.n.length>60||typeof r.t!=='number')continue;
-    visto[r.n]=r.t;const i=cenas.findIndex(c=>c.nome===r.n),aqui=Math.max(i<0?-1:cenas[i].t,apagadas[r.n]||-1);
+    visto[r.n]=r.t;
+    if(r.n[0]==='§'){if(typeof r.j==='string'&&r.j.length<=300&&r.t>(extras[r.n]?extras[r.n].t:-1)){extras[r.n]={t:r.t,j:r.j};mudou=true}continue}
+    const i=cenas.findIndex(c=>c.nome===r.n),aqui=Math.max(i<0?-1:cenas[i].t,apagadas[r.n]||-1);
     if(r.t<=aqui)continue;
     if(r.j==='x'){if(i>=0)cenas.splice(i,1);apagadas[r.n]=r.t;continue}
     let j;try{j=JSON.parse(r.j)}catch{continue}
     const Frente=corOk(j&&j.Frente),Fundo=corOk(j&&j.Fundo);if(!Frente&&!Fundo)continue;
     const c={nome:r.n,Frente,Fundo,t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
-  salvaLocal();
+  salvaLocal();if(mudou){salvaExtras();aplicaExtras()}
   const manda={};
   for(const c of cenas)if(c.t>0&&c.t>(visto[c.nome]??-1))manda[(await hash(c.nome)).slice(0,32)]={n:c.nome,t:c.t,j:JSON.stringify({Frente:c.Frente,Fundo:c.Fundo})};
   for(const[n,t]of Object.entries(apagadas))if(t>(visto[n]??Infinity))manda[(await hash(n)).slice(0,32)]={n,t,j:'x'};
+  for(const[n,e]of Object.entries(extras))if(e.t>(visto[n]??-1))manda[(await hash(n)).slice(0,32)]={n,t:e.t,j:e.j};
   if(meu!==codigo)return;
   if(Object.keys(manda).length)await pede(url,{method:'PATCH',body:JSON.stringify(manda)});
   return novo;
@@ -262,7 +273,7 @@ async function sincroniza(entrando){
   try{await ocupado}finally{ocupado=null}
 }
 function telaCodigo(){$('nf').hidden=!!codigo;$('na').hidden=!codigo;$('nm').textContent=codigo;
-  if(!codigo)$('ne').textContent='Digite o mesmo código em outro aparelho para ver as mesmas cenas. Quem souber o código pode mudar ou apagar as cenas.'}
+  if(!codigo)$('ne').textContent='Digite o mesmo código em outro aparelho para ver as mesmas cenas, cores, nomes das luzes e Frente/Fundo. Quem souber o código pode mudar ou apagar as cenas.'}
 $('nf').onsubmit=e=>{e.preventDefault();const c=arruma($('nc').value);
   if(c.length<8){$('ne').textContent='Use pelo menos 8 caracteres, e nada fácil de adivinhar.';return}
   codigo=c;guarda.set('codigo',c);$('nc').value='';telaCodigo();$('ne').textContent='Buscando cenas…';sincroniza(true)};
@@ -294,8 +305,12 @@ $('som').onclick=()=>{liga();const era=somLigado;somLigado=true;som(true);somLig
 const PADRAO=[['Vermelho',0,100],['Laranja',25,100],['Amarelo',55,100],['Verde',120,100],['Ciano',180,100],['Azul',235,100],['Magenta',314,99],['Roxo',275,100]]
   .map(([n,h,s])=>({n,m:'hsi',h,s,b:50})).concat([{n:'Branco quente',m:'cct',k:3200,b:10},{n:'Branco frio',m:'cct',k:5600,b:50}]);
 const daLista=c=>{const k=c&&typeof c.n==='string'&&c.n.trim().slice(0,30),v=corOk(c);return k&&v?{n:k,...v}:null};
-let cores=PADRAO.map(c=>({...c}));
-try{const g=JSON.parse(guarda.get('cores'));if(Array.isArray(g))cores=g.map(daLista).filter(Boolean)}catch{}
+const temCores=()=>Object.keys(extras).some(n=>n.startsWith('§cor:'));
+if(!temCores())try{const g=JSON.parse(guarda.get('cores'));if(Array.isArray(g))g.map(daLista).filter(Boolean).forEach((c,o)=>poeExtra('§cor:'+c.n,{...c,o},1))}catch{}
+function coresGuardadas(){if(!temCores())return PADRAO.map(c=>({...c}));
+  return Object.keys(extras).filter(n=>n.startsWith('§cor:')).map(n=>{const v=leExtra(n),c=daLista(v&&{...v,n:n.slice(5)});return c&&{...c,o:+v.o||0}})
+    .filter(Boolean).sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n)).map(({o,...c})=>c)}
+let cores=coresGuardadas();
 const mistura=(a,b,f)=>{f=Math.min(1,Math.max(0,f));return'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('')};
 const tom=c=>c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`;
 function listaCores(){
@@ -307,7 +322,16 @@ function listaCores(){
     up.textContent='↑';up.setAttribute('aria-label','Subir '+c.n);up.disabled=!i;up.onclick=()=>{[cores[i-1],cores[i]]=[cores[i],cores[i-1]];salvaCores()};
     d.append(a,up);return d}));
 }
-const salvaCores=()=>{guarda.set('cores',JSON.stringify(cores));listaCores()};
+function salvaCores(){const ficam=new Set(cores.map(c=>'§cor:'+c.n));
+  cores.forEach((c,o)=>poeExtra('§cor:'+c.n,{...c,n:undefined,o}));
+  Object.keys(extras).forEach(n=>{if(n.startsWith('§cor:')&&!ficam.has(n))poeExtra(n,null)});
+  listaCores();sincroniza()}
+let atrasado=false;
+function aplicaExtras(){                       // chegou algo de outro aparelho
+  if(editando>=0)atrasado=true;else{cores=coresGuardadas();listaCores()}
+  let g=false;luzes.forEach(l=>{l.q('.n').textContent=l.nome();const v=leExtra('§luz:'+l.chave);
+    if(v&&(v.g==='Frente'||v.g==='Fundo')&&v.g!==l.grupo){l.grupo=v.g;g=true;atualiza(l)}});
+  if(g){alvo();espelha()}}
 let editando=-1;
 const campoE=()=>{const t=$('et').value;document.querySelectorAll('#ec .ehsi,#ec .ecct').forEach(e=>e.hidden=!e.classList.contains('e'+t))};
 const lidoE=()=>{const r=(i,a,b,p=1)=>Math.min(b,Math.max(a,Math.round((+$(i).value||0)/p)*p));const m=$('et').value;
@@ -316,12 +340,13 @@ const previa=()=>{campoE();const c=lidoE();$('ev').style.background=tom(c);$('ev
 function preenche(c){$('en').value=c.n;$('et').value=c.m;$('eh').value=c.h??0;$('es').value=c.s??100;$('ek').value=c.k??3200;$('eb').value=c.b;previa()}
 function edita(i){editando=i;preenche(i<0?{n:'',m:'hsi',h:+$('ma').value,s:+$('sa').value,k:+$('ke').value,b:+$('br').value}:cores[i]);
   $('eapaga').hidden=i<0;$('ec').hidden=false;$('lc').hidden=$('nova').hidden=$('padrao').hidden=true;$('en').focus()}
-const fechaE=()=>{$('ec').hidden=true;$('lc').hidden=$('nova').hidden=$('padrao').hidden=false;editando=-1};
+const fechaE=()=>{$('ec').hidden=true;$('lc').hidden=$('nova').hidden=$('padrao').hidden=false;editando=-1;if(atrasado){atrasado=false;aplicaExtras()}};
 $('ec').oninput=previa;
 $('epega').onclick=()=>{const c=modo==='cct'?{m:'cct',k:+$('ke').value}:{m:'hsi',h:+$('ma').value,s:+$('sa').value};preenche({n:$('en').value,h:0,s:100,k:3200,...c,b:+$('br').value})};
 $('ec').onsubmit=e=>{e.preventDefault();const c=lidoE();
   if(!c.n){alert('Dê um nome para a cor.');$('en').focus();return}
   if(cores.some((x,i)=>i!==editando&&x.n.toLowerCase()===c.n.toLowerCase())){alert('Já existe uma cor chamada “'+c.n+'”.');return}
+  if(atrasado){const ant=editando>=0&&cores[editando].n;cores=coresGuardadas();editando=ant?cores.findIndex(x=>x.n===ant):-1;atrasado=false}
   if(editando<0)cores.push(c);else cores[editando]=c;salvaCores();fechaE()};
 $('eapaga').onclick=()=>{if(confirm('Apagar a cor “'+cores[editando].n+'”?')){cores.splice(editando,1);salvaCores();fechaE()}};
 $('evolta').onclick=fechaE;$('nova').onclick=()=>edita(-1);
