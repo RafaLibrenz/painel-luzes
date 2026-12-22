@@ -16,9 +16,10 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 #gr{display:flex;gap:6px;margin-bottom:10px}#gr button{flex:1;padding:0 6px}#gr [aria-pressed=true]{background:#fff;color:#111}
 #nu .li input{text-align:left;flex:1;min-width:0;height:48px;font:600 17px system-ui;padding:0 12px;border:1px solid #5a6070;border-radius:10px;background:#0c0d10;color:#fff}#nu .li{gap:8px}#nu p{margin:8px 0 0;font-size:14px;color:#c9ccd3}#nu [hidden]{display:none}
 #nu,#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#nu h2,#ctl h2{font-size:16px;margin:0 0 8px}
-.campo{margin-top:10px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li i{font-style:normal;min-width:16px}.pm{width:48px;padding:0;font-size:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.campo{margin-top:10px}#aj{margin-top:14px;padding:12px;border-radius:12px;background:#23262e;border:1px solid #343945}#aj .campo:nth-child(2){margin-top:4px}
+.ajt{display:flex;align-items:center;gap:10px}.ajt h3{font-size:15px;margin:0}#ajp{width:28px;height:28px;border-radius:50%;border:2px solid #fff;flex:none}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li i{font-style:normal;min-width:16px}.pm{width:48px;padding:0;font-size:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .li input{width:78px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
-#am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am button{color:#111;font-size:14px;padding:0 4px;overflow-wrap:anywhere}
+#am .gp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am .rot{font-size:13px;font-weight:600;color:#a9adb7;margin:12px 0 6px}#am .rot:first-child{margin-top:0}#am button{color:#111;font-size:14px;padding:0 4px;overflow-wrap:anywhere}
 #eng{width:48px;padding:0;font-size:24px}dialog{background:#191b21;color:#f2f2f2;border:0;border-radius:14px;padding:14px;width:min(520px,calc(100% - 16px));max-height:calc(100% - 16px)}dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center;justify-content:space-between}.topo h2{margin:0}.topo button{width:48px;padding:0}
 .chave{min-height:48px;gap:12px}.chave input{width:28px;height:28px;accent-color:#2bd16a}.dica{margin:4px 0 8px;font-size:14px;color:#c9ccd3}
@@ -48,11 +49,13 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 <p id="msg" role="status"></p><div id="g"></div>
 <div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
 <section id="ctl" hidden><div id="gr"></div><div id="am"></div>
+<div id="aj"><div class="ajt"><span id="ajp"></span><h3>Ajuste fino · <span id="ajg"></span></h3></div>
 <div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
 <div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
 <div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
 <div class="campo "><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
-<h2 style="margin-top:14px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (Frente + Fundo)</button></section>
+</div>
+<h2 style="margin-top:16px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (Frente + Fundo)</button></section>
 <section id="nu"><h2>Código das cenas</h2>
 <form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
 <div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
@@ -196,10 +199,11 @@ const corDe=l=>l.quer||l.cor, corGrupo=g=>{const l=luzes.find(l=>l.grupo===g&&co
 function espelha(){const l=alvos().find(corDe);if(l){const c=corDe(l);modo=c.m;$('br').value=c.b;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}}mostra()}
 function alvo(){$('ctl').hidden=!luzes.length;
   $('gr').replaceChildren(...['Frente','Fundo','Todas'].map(g=>{const b=document.createElement('button'),n=g==='Todas'?luzes.length:luzes.filter(l=>l.grupo===g).length;
-    b.textContent=`${g} (${n})`;b.setAttribute('aria-pressed',g===foco);b.onclick=()=>{foco=g;alvo();espelha()};return b}))}
+    b.textContent=`${g} (${n})`;b.setAttribute('aria-pressed',g===foco);b.onclick=()=>{foco=g;alvo();espelha();mostra()};return b}))}
 const CAMPOS=['ma','ke','sa','br'];
 function mostra(){CAMPOS.forEach(i=>{const n=$(i+'n');if(document.activeElement!==n)n.value=$(i).value});
-  document.querySelectorAll('.hsi,.cct').forEach(e=>e.hidden=!e.classList.contains(modo))}
+  document.querySelectorAll('.hsi,.cct').forEach(e=>e.hidden=!e.classList.contains(modo));
+  $('ajg').textContent=foco==='Todas'?'todas as luzes':foco;$('ajp').style.background=tom({m:modo,h:+$('ma').value,s:+$('sa').value,k:+$('ke').value})}
 function aplica(soBrilho){const b=+$('br').value;mostra();
   if(!alvos().length){msg('Nenhuma luz em “'+foco+'”.');return}
   const c=modo==='cct'?{m:'cct',k:+$('ke').value,b}:{m:'hsi',h:+$('ma').value,s:+$('sa').value,b};
@@ -311,11 +315,13 @@ function coresGuardadas(){if(!temCores())return PADRAO.map(c=>({...c}));
   return Object.keys(extras).filter(n=>n.startsWith('§cor:')).map(n=>{const v=leExtra(n),c=daLista(v&&{...v,n:n.slice(5)});return c&&{...c,o:+v.o||0}})
     .filter(Boolean).sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n)).map(({o,...c})=>c)}
 let cores=coresGuardadas();
-const mistura=(a,b,f)=>{f=Math.min(1,Math.max(0,f));return'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('')};
-const tom=c=>c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`;
+function mistura(a,b,f){f=Math.min(1,Math.max(0,f));return'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('')}
+function tom(c){return c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`}
 function listaCores(){
-  $('am').replaceChildren(...cores.map(c=>{const b=document.createElement('button');b.textContent=c.n;b.style.background=tom(c);
-    b.onclick=()=>{modo=c.m;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}$('br').value=c.b;aplica()};return b}));
+  const bota=c=>{const b=document.createElement('button');b.textContent=c.n;b.style.background=tom(c);
+    b.onclick=()=>{modo=c.m;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}$('br').value=c.b;aplica()};return b};
+  $('am').replaceChildren(...[['Cores','hsi'],['Brancos','cct']].flatMap(([t,m])=>{const l=cores.filter(c=>c.m===m);if(!l.length)return[];
+    const r=document.createElement('div'),g=document.createElement('div');r.className='rot';r.textContent=t;g.className='gp';g.append(...l.map(bota));return[r,g]}));
   $('lc').replaceChildren(...cores.map((c,i)=>{const d=document.createElement('div'),a=document.createElement('button'),up=document.createElement('button');
     d.className='lin';a.type=up.type='button';a.className='nm';a.style.background=tom(c);
     a.textContent=c.n+' · '+(c.m==='cct'?c.k+'K':c.h+'° '+c.s+'%')+' · '+c.b+'%';a.onclick=()=>edita(i);
