@@ -16,7 +16,7 @@ button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empt
 .v{font-size:42px;font-weight:800;line-height:1.1}.s{font-weight:600}.t{font-size:13px;margin-top:4px}
 .a{margin-top:auto;padding-top:8px;display:flex;gap:6px}.a button{flex:1;font-size:14px;padding:0 6px;background:rgba(0,0,0,.35);color:#fff}
 .n{padding-right:34px!important}.x{position:absolute;top:2px;right:2px;background:none;color:inherit;padding:0;width:44px}
-#gr{display:flex;gap:6px;margin-bottom:10px}#gr button{flex:1;padding:0 6px}#gr [aria-pressed=true]{background:#fff;color:#111}
+#gr{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}#gr .gg,#gr .gu{display:flex;gap:6px}#gr .gu{flex-wrap:wrap}#gr button{flex:1;padding:0 6px}#gr .gu button{flex:1 1 calc(50% - 3px);min-height:44px;font-size:14px;overflow-wrap:anywhere}#gr [aria-pressed=true]{background:#fff;color:#111}
 #nu .li input{text-align:left;flex:1;min-width:0;height:48px;font:600 17px system-ui;padding:0 12px;border:1px solid #5a6070;border-radius:10px;background:#0c0d10;color:#fff}#nu .li{gap:8px}#nu p{margin:8px 0 0;font-size:14px;color:#c9ccd3}#nu [hidden]{display:none}
 #nu,#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#nu h2,#ctl h2{font-size:16px;margin:0 0 8px}
 .campo{margin-top:10px}#aj{margin-top:14px;padding:12px;border-radius:12px;background:#23262e;border:1px solid #343945}#aj .campo:nth-child(2){margin-top:4px}
@@ -58,7 +58,7 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 <div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
 <div class="campo "><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
 </div>
-<h2 style="margin-top:16px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (Frente + Fundo)</button></section>
+<h2 style="margin-top:16px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (cor de cada luz)</button></section>
 <section id="nu"><h2>Código das cenas</h2>
 <form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
 <div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
@@ -161,7 +161,7 @@ async function adiciona(dev,lembrada=false){
   const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:cfg().g==='Fundo'||cfg().g==='Frente'?cfg().g:(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
   const nome=()=>cfg().nome||dev.name||'Luz';l.nome=nome;
   l.q('.n').textContent=nome();
-  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){poeExtra(ek,{...cfg(),nome:n.trim().slice(0,40)});l.q('.n').textContent=nome();sincroniza()}};
+  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){poeExtra(ek,{...cfg(),nome:n.trim().slice(0,40)});l.q('.n').textContent=nome();alvo();sincroniza()}};
   l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';poeExtra(ek,{...cfg(),g:l.grupo});atualiza(l);alvo();espelha();sincroniza()};
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
   l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if(dev.forget)dev.forget().catch(()=>{})}};
@@ -197,16 +197,21 @@ setInterval(()=>{const p=luzes.filter(l=>!l.visto&&Date.now()-l.alarme>REPETE);
   if(p.length){som(p.some(l=>l.est!=='warn'||l.desceu));p.forEach(l=>l.alarme=Date.now())}},1000);
 // ---- cores e cenas
 let foco='Fundo',modo='hsi';
-const alvos=()=>luzes.filter(l=>foco==='Todas'||l.grupo===foco);
+const ehLuz=f=>f.startsWith('luz:'),luzDoFoco=()=>luzes.find(l=>'luz:'+l.chave===foco);
+const alvos=()=>luzes.filter(l=>foco==='Todas'||(ehLuz(foco)?'luz:'+l.chave===foco:l.grupo===foco));
 const corDe=l=>l.quer||l.cor, corGrupo=g=>{const l=luzes.find(l=>l.grupo===g&&corDe(l));return l?{...corDe(l)}:null};
 function espelha(){const l=alvos().find(corDe);if(l){const c=corDe(l);modo=c.m;$('br').value=c.b;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}}mostra()}
 function alvo(){$('ctl').hidden=!luzes.length;
-  $('gr').replaceChildren(...['Frente','Fundo','Todas'].map(g=>{const b=document.createElement('button'),n=g==='Todas'?luzes.length:luzes.filter(l=>l.grupo===g).length;
-    b.textContent=`${g} (${n})`;b.setAttribute('aria-pressed',g===foco);b.onclick=()=>{foco=g;alvo();espelha();mostra()};return b}))}
+  if(ehLuz(foco)&&!luzDoFoco())foco='Fundo';
+  const bt=(f,t)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',f===foco);b.onclick=()=>{foco=f;alvo();espelha();mostra()};return b};
+  const gg=document.createElement('div'),gu=document.createElement('div');gg.className='gg';gu.className='gu';
+  gg.append(...['Frente','Fundo','Todas'].map(g=>bt(g,`${g} (${g==='Todas'?luzes.length:luzes.filter(l=>l.grupo===g).length})`)));
+  gu.append(...luzes.map(l=>bt('luz:'+l.chave,l.nome())));
+  $('gr').replaceChildren(gg,...(luzes.length>1?[gu]:[]));mostra()}
 const CAMPOS=['ma','ke','sa','br'];
 function mostra(){CAMPOS.forEach(i=>{const n=$(i+'n');if(document.activeElement!==n)n.value=$(i).value});
   document.querySelectorAll('.hsi,.cct').forEach(e=>e.hidden=!e.classList.contains(modo));
-  $('ajg').textContent=foco==='Todas'?'todas as luzes':foco;$('ajp').style.background=tom({m:modo,h:+$('ma').value,s:+$('sa').value,k:+$('ke').value})}
+  $('ajg').textContent=foco==='Todas'?'todas as luzes':ehLuz(foco)?(luzDoFoco()?luzDoFoco().nome():''):foco;$('ajp').style.background=tom({m:modo,h:+$('ma').value,s:+$('sa').value,k:+$('ke').value})}
 function aplica(soBrilho){const b=+$('br').value;mostra();
   if(!alvos().length){msg('Nenhuma luz em “'+foco+'”.');return}
   const c=modo==='cct'?{m:'cct',k:+$('ke').value,b}:{m:'hsi',h:+$('ma').value,s:+$('sa').value,b};
@@ -229,14 +234,15 @@ try{apagadas=JSON.parse(guarda.get('apagadas'))||{}}catch{}
 cenas.forEach(c=>{if(typeof c.t!=='number')c.t=c.nome===EXEMPLO?0:1});
 const salvaLocal=()=>{guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas()};
 function listaCenas(){$('ce').replaceChildren(...cenas.map(c=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');
-  a.className='ap';a.textContent=c.nome;a.onclick=()=>{luzes.forEach(l=>{if(c[l.grupo])pinta(l,{...c[l.grupo]})});espelha();msg('')};
+  a.className='ap';a.textContent=c.nome;a.onclick=()=>{luzes.forEach(l=>{const k=(c.luzes&&c.luzes[l.chave])||c[l.grupo];if(k)pinta(l,{...k})});espelha();msg('')};
   x.className='de';x.textContent='✕';x.setAttribute('aria-label','Apagar cena '+c.nome);x.onclick=()=>{if(confirm('Apagar a cena “'+c.nome+'”?')){cenas=cenas.filter(y=>y.nome!==c.nome);if(c.t)apagadas[c.nome]=Math.max(Date.now(),c.t+1);salvaLocal();sincroniza()}};
   d.append(a,x);return d}))}
 listaCenas();
-$('sc').onclick=()=>{const fr=corGrupo('Frente'),fu=corGrupo('Fundo');if(!fr&&!fu){msg('Escolha as cores antes de salvar a cena.');return}
+$('sc').onclick=()=>{const fr=corGrupo('Frente'),fu=corGrupo('Fundo'),porLuz={};luzes.forEach(l=>{const c=corDe(l);if(c)porLuz[l.chave]={...c}});
+  if(!Object.keys(porLuz).length){msg('Escolha as cores antes de salvar a cena.');return}
   const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim().replace(/^§+/,'').trim().slice(0,60);if(!nome)return;const ja=cenas.find(c=>c.nome===nome);
   if(ja&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
-  const nova={nome,Frente:fr,Fundo:fu,t:Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1)};delete apagadas[nome];
+  const nova={nome,Frente:fr,Fundo:fu,luzes:porLuz,t:Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1)};delete apagadas[nome];
   if(ja)cenas[cenas.findIndex(c=>c.nome===nome)]=nova;else cenas.push(nova);salvaLocal();sincroniza()};
 // ---- cenas em todos os aparelhos com o mesmo código
 const BANCO='https://painel-luzes-default-rtdb.firebaseio.com';
@@ -245,6 +251,11 @@ const arruma=c=>c.trim().toLowerCase().replace(/\s+/g,'-');
 let codigo=guarda.get('codigo')||'',ocupado=null,deNovo=false;
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 const corOk=c=>!c||typeof c!=='object'?null:c.m==='cct'&&int(c.k,2800,10000)&&int(c.b,0,100)?{m:'cct',k:c.k,b:c.b}:c.m==='hsi'&&int(c.h,0,360)&&int(c.s,0,100)&&int(c.b,0,100)?{m:'hsi',h:c.h,s:c.s,b:c.b}:null;
+const curta=c=>c.m==='cct'?`k${c.k}.${c.b}`:`h${c.h}.${c.s}.${c.b}`;
+const longa=v=>{if(typeof v!=='string')return null;let m=/^k(\d+)\.(\d+)$/.exec(v);if(m)return corOk({m:'cct',k:+m[1],b:+m[2]});
+  m=/^h(\d+)\.(\d+)\.(\d+)$/.exec(v);return m?corOk({m:'hsi',h:+m[1],s:+m[2],b:+m[3]}):null};
+function pacote(c){const o={Frente:c.Frente,Fundo:c.Fundo};if(c.luzes){o.l={};for(const[k,v]of Object.entries(c.luzes))o.l[k]=curta(v)}
+  let j=JSON.stringify(o);if(j.length>300){delete o.Frente;delete o.Fundo;j=JSON.stringify(o)}return j.length<=300?j:null}
 async function pede(url,op){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
   try{const r=await fetch(url,{...op,signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('resposta '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function troca1(){
@@ -259,11 +270,13 @@ async function troca1(){
     if(r.t<=aqui)continue;
     if(r.j==='x'){if(i>=0)cenas.splice(i,1);apagadas[r.n]=r.t;continue}
     let j;try{j=JSON.parse(r.j)}catch{continue}
-    const Frente=corOk(j&&j.Frente),Fundo=corOk(j&&j.Fundo);if(!Frente&&!Fundo)continue;
-    const c={nome:r.n,Frente,Fundo,t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
+    const Frente=corOk(j&&j.Frente),Fundo=corOk(j&&j.Fundo);let lz=null;
+    if(j&&j.l&&typeof j.l==='object'){lz={};for(const[k,v]of Object.entries(j.l)){const c=k.length<=64&&longa(v);if(c)lz[k]=c}if(!Object.keys(lz).length)lz=null}
+    if(!Frente&&!Fundo&&!lz)continue;
+    const c={nome:r.n,Frente,Fundo,...(lz?{luzes:lz}:{}),t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
   salvaLocal();if(mudou){salvaExtras();aplicaExtras()}
   const manda={};
-  for(const c of cenas)if(c.t>0&&c.t>(visto[c.nome]??-1))manda[(await hash(c.nome)).slice(0,32)]={n:c.nome,t:c.t,j:JSON.stringify({Frente:c.Frente,Fundo:c.Fundo})};
+  for(const c of cenas)if(c.t>0&&c.t>(visto[c.nome]??-1)){const j=pacote(c);if(j)manda[(await hash(c.nome)).slice(0,32)]={n:c.nome,t:c.t,j};else console.warn('cena grande demais para o banco:',c.nome)}
   for(const[n,t]of Object.entries(apagadas))if(t>(visto[n]??Infinity))manda[(await hash(n)).slice(0,32)]={n,t,j:'x'};
   for(const[n,e]of Object.entries(extras))if(e.t>(visto[n]??-1))manda[(await hash(n)).slice(0,32)]={n,t:e.t,j:e.j};
   if(meu!==codigo)return;
@@ -340,7 +353,7 @@ function aplicaExtras(){                       // chegou algo de outro aparelho
   if(editando>=0)atrasado=true;else{cores=coresGuardadas();listaCores()}
   let g=false;luzes.forEach(l=>{l.q('.n').textContent=l.nome();const v=leExtra('§luz:'+l.chave);
     if(v&&(v.g==='Frente'||v.g==='Fundo')&&v.g!==l.grupo){l.grupo=v.g;g=true;atualiza(l)}});
-  if(g){alvo();espelha()}}
+  if(luzes.length)alvo();if(g)espelha()}
 let editando=-1;
 const campoE=()=>{const t=$('et').value;document.querySelectorAll('#ec .ehsi,#ec .ecct').forEach(e=>e.hidden=!e.classList.contains('e'+t))};
 const lidoE=()=>{const r=(i,a,b,p=1)=>Math.min(b,Math.max(a,Math.round((+$(i).value||0)/p)*p));const m=$('et').value;
