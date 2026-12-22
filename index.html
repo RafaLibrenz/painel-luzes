@@ -138,15 +138,17 @@ function atualiza(l){
   if(l.quer)l.q('.t').textContent+=' · enviando cor';
 }
 async function adiciona(dev,lembrada=false){
-  if(luzes.some(l=>l.dev.id===dev.id)){msg('Essa luz já está no painel.');return}
+  // O Chrome pode dar um id novo à luz a cada visita; o nome de fábrica (ex.: ST40CRGB-XXXXXX) não muda.
+  const chave=/^S?T40C/.test(dev.name||'')?dev.name:dev.id,le=k=>guarda.get(k+':'+chave)??guarda.get(k+':'+dev.id);
+  if(luzes.some(l=>l.dev.id===dev.id||l.chave===chave)){msg('Essa luz já está no painel.');return}
   const el=document.createElement('section');
   el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button></div><button class="x" aria-label="Remover do painel">✕</button>';
-  const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,grupo:guarda.get('grupo:'+dev.id)||(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
-  guarda.set('grupo:'+dev.id,l.grupo);
-  const nome=()=>guarda.get('nome:'+dev.id)||dev.name||'Luz';
+  const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:le('grupo')||(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
+  guarda.set('grupo:'+chave,l.grupo);
+  const nome=()=>le('nome')||dev.name||'Luz';
   l.q('.n').textContent=nome();
-  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){guarda.set('nome:'+dev.id,n.trim());l.q('.n').textContent=nome()}};
-  l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';guarda.set('grupo:'+dev.id,l.grupo);atualiza(l);alvo();espelha()};
+  l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){guarda.set('nome:'+chave,n.trim());l.q('.n').textContent=nome()}};
+  l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';guarda.set('grupo:'+chave,l.grupo);atualiza(l);alvo();espelha()};
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
   l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if(dev.forget)dev.forget().catch(()=>{})}};
   luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');atualiza(l);alvo();
