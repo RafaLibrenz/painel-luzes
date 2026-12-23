@@ -4,102 +4,174 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml"><meta name="theme-color" content="#0c0d10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c0d10;color:#f2f2f2;font:16px/1.35 Figtree,system-ui,sans-serif;padding:12px;min-height:100vh}
-header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}h1{font:800 21px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0;flex:1;display:flex;align-items:center;gap:10px}h1 img{border-radius:9px;flex:none}h1 b{color:#ffc85c;font-weight:800}h1 span{white-space:nowrap}@media(max-width:420px){h1{font-size:19px;gap:8px}h1 img{width:30px;height:30px}#add{padding:0 12px}}
-.v,#nu h2,#ctl h2,dialog h2,.ajt h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-button{font:600 16px Figtree,system-ui,sans-serif;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:#2b2f38;color:#fff}
-button.p{background:#fff;color:#111}#msg{margin:0 0 10px;color:#ffd479}#msg:empty{display:none}
-#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.c{position:relative;border-radius:14px;padding:10px 12px;min-height:170px;display:flex;flex-direction:column;background:#3a3d45;color:#fff}
-.c.ok{background:#12713a}.c.warn{background:#f2b705;color:#151515}.c.bad{background:#c4161c}.c.off{background:#3a3d45;outline:3px dashed #999;outline-offset:-3px}
-.n{background:none;color:inherit;text-align:left;padding:0;min-height:36px;font-size:17px;overflow-wrap:anywhere}
-.v{font-size:42px;font-weight:800;line-height:1.1}.s{font-weight:600}.t{font-size:13px;margin-top:4px}
-.a{margin-top:auto;padding-top:8px;display:flex;gap:6px}.a button{flex:1;font-size:14px;padding:0 6px;background:rgba(0,0,0,.35);color:#fff}
-.n{padding-right:34px!important}.x{position:absolute;top:2px;right:2px;background:none;color:inherit;padding:0;width:44px}
-#gr{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}#gr .gg,#gr .gu{display:flex;gap:6px}#gr .gu{flex-wrap:wrap}#gr button{flex:1;padding:0 6px}#gr .gu button{flex:1 1 calc(50% - 3px);min-height:44px;font-size:14px;overflow-wrap:anywhere}#gr [aria-pressed=true]{background:#fff;color:#111}
-#nu .li input{text-align:left;flex:1;min-width:0;height:48px;font:600 17px system-ui;padding:0 12px;border:1px solid #5a6070;border-radius:10px;background:#0c0d10;color:#fff}#nu .li{gap:8px}#nu p{margin:8px 0 0;font-size:14px;color:#c9ccd3}#nu [hidden]{display:none}
-#nu,#ctl{margin-top:14px;padding:12px;border-radius:14px;background:#191b21}#nu h2,#ctl h2{font-size:16px;margin:0 0 8px}
-.campo{margin-top:10px}#aj{margin-top:14px;padding:12px;border-radius:12px;background:#23262e;border:1px solid #343945}#aj .campo:nth-child(2){margin-top:4px}
-.ajt{display:flex;align-items:center;gap:10px}.ajt h3{font-size:15px;margin:0}#ajp{width:28px;height:28px;border-radius:50%;border:2px solid #fff;flex:none}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center}.li span{display:flex;align-items:center;gap:4px}.li i{font-style:normal;min-width:16px}.pm{width:48px;padding:0;font-size:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.li input{width:78px;height:44px;font:700 20px system-ui;text-align:right;padding:0 8px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}input[type=range]{width:100%;height:44px;margin:0}
-#am .gp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#am .rot{font-size:13px;font-weight:600;color:#a9adb7;margin:12px 0 6px}#am .rot:first-child{margin-top:0}#am button{color:#111;font-size:14px;padding:0 4px;overflow-wrap:anywhere}
-#eng{width:48px;padding:0;font-size:24px}dialog{background:#191b21;color:#f2f2f2;border:0;border-radius:14px;padding:14px;width:min(520px,calc(100% - 16px));max-height:calc(100% - 16px)}dialog::backdrop{background:rgba(0,0,0,.65)}
-dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center;justify-content:space-between}.topo h2{margin:0}.topo button{width:48px;padding:0}
-.chave{min-height:48px;gap:12px}.chave input{width:28px;height:28px;accent-color:#2bd16a}.dica{margin:4px 0 8px;font-size:14px;color:#c9ccd3}
-#lc[hidden]{display:none}#lc{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}#lc .lin{display:flex;gap:6px}#lc .nm{flex:1;color:#111;text-align:left}#lc button:not(.nm){width:48px;padding:0}
-#ec{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#22252d;margin-bottom:8px}#ec[hidden],#ec .li[hidden]{display:none}#ec .bt{display:flex;gap:6px;flex-wrap:wrap}#ec .bt button{flex:1}
-#ec input.larga,#ec select{width:60%;text-align:left;height:44px;font:600 17px system-ui;padding:0 10px;border:1px solid #5a6070;border-radius:8px;background:#0c0d10;color:#fff}#ev{height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#111;font-weight:700}
-#ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:10px}
-#ce{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#ce div{display:flex;gap:2px}#ce .ap{flex:1;min-width:0;overflow-wrap:anywhere;background:#3d4a7a}#ce .de{padding:0;width:44px}
+*{box-sizing:border-box}body{margin:0;background:#0c0d10;color:#f2f2f2;font:15px/1.35 Figtree,system-ui,sans-serif;padding:10px 14px}
+h1,.v,dialog h2,.col h2{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+button{font:600 14px Figtree,system-ui,sans-serif;min-height:38px;padding:0 12px;border:0;border-radius:9px;background:#2b2f38;color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button.p{background:#fff;color:#111}
+select{font:600 14px Figtree,system-ui,sans-serif;height:38px;border:1px solid #3a3f4b;border-radius:9px;background:#0c0d10;color:#fff;padding:0 8px}
+@media (pointer:coarse){button{min-height:44px}select{height:44px}}
+header{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+h1{font-weight:800;font-size:19px;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px;flex:none}h1 img{border-radius:8px;flex:none}h1 b{color:#ffc85c;font-weight:800}h1 span{white-space:nowrap}
+#ver{font:500 11px Figtree,system-ui,sans-serif;color:#5f6472;letter-spacing:0;align-self:flex-end;padding-bottom:2px;white-space:nowrap}
+#eng{width:40px;padding:0;font-size:20px}
+/* barra do player */
+#pb{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#191b21;border-radius:12px;padding:4px 6px;position:relative;overflow:hidden;min-height:46px}
+#pb button{width:40px;padding:0;font-size:16px;flex:none}#pb.toca #pbp{background:#ffc85c;color:#111}
+#pbl{max-width:220px;min-width:110px;flex:none}
+#pbi{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;font-size:13px}
+#pbc{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbt{color:#a9adb7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbg{position:absolute;left:0;right:0;bottom:0;height:3px;background:#262932}#pbg i{display:block;height:100%;width:0;background:#ffc85c}
+#pb.prev #pbg i{background:#5cc8ff}
+/* avisos */
+#msg{margin:0 0 8px;color:#ffd479;font-size:14px}#msg:empty{display:none}
+#avn,#avf{margin:0 0 8px;padding:8px 10px;border-radius:10px;font-size:13.5px;display:flex;gap:10px;align-items:center}#avn[hidden],#avf[hidden]{display:none}#avn p,#avf p{margin:0;flex:1}#avn button,#avf button{min-height:34px;font-size:13px;flex:none}
+#avn{background:#0f2a3b;border:1px solid #5cc8ff;color:#cdeeff}#avf{background:#3b2a05;border:1px solid #f2b705;color:#ffe2a8}
+/* cartões das luzes */
+#g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.c{position:relative;border-radius:12px;padding:7px 10px 8px;display:flex;flex-direction:column;gap:1px;background:#3a3d45;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}
+.c.ok{background:#12713a}.c.warn{background:#f2b705;color:#151515}.c.bad{background:#c4161c}.c.off{background:#3a3d45;outline:2px dashed #999;outline-offset:-2px}.c.parou{background:#24262b;color:#8b8f99;outline:1px solid #3a3d45;outline-offset:-1px}
+.c .l1{display:flex;align-items:center;gap:4px}.n{flex:1;min-width:0;background:none;color:inherit;text-align:left;padding:0;min-height:26px;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{background:none;color:inherit;padding:0;width:28px;min-height:26px;flex:none;opacity:.8}
+.c .l2{display:flex;align-items:baseline;gap:8px;min-width:0}.v{font-size:26px;font-weight:800;line-height:1.05;flex:none}.s{font-weight:700;font-size:13.5px;min-width:0}
+.t{font-size:11.5px;opacity:.92;line-height:1.3}
+.a,.r{display:flex;gap:4px;margin-top:5px}.a button,.r button{flex:1;min-height:28px;font-size:12px;padding:0 6px;background:rgba(0,0,0,.32);color:inherit}
+.c.warn .a button,.c.warn .r button{color:#151515;background:rgba(0,0,0,.14)}
+.a .inf{flex:none;width:30px;font:700 14px Georgia,serif;font-style:italic}.r[hidden],.a [hidden]{display:none}
+.c.parou .r button{background:#3a3d45;color:#fff}
 @keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
 @keyframes piscaL{0%,49%{background:#ff8a1f;color:#151515}50%,100%{background:#4f2600;color:#fff}}.c.pisca.warn{animation-name:piscaL}
-#br{background:linear-gradient(90deg,transparent 0 var(--lim,85%),rgba(196,22,28,.55) var(--lim,85%) 100%);border-radius:10px}
-#lib{margin-top:8px;padding:8px 10px;border-radius:10px;background:#4a1a06;border:1px solid #ff8a1f;color:#ffd9b3;font-size:14px;display:flex;align-items:center;gap:8px}#lib[hidden]{display:none}#lib span{flex:1}#lib button{min-height:40px;font-size:14px}
-.limt{font-size:13px;color:#a9adb7;margin:2px 0 0}
-#trv p{margin:8px 0;color:#e7e8ec;font-size:15px}#trv .bt{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-#segura{position:relative;overflow:hidden;background:#5a1a10;touch-action:none;user-select:none;-webkit-user-select:none}#segura i{position:absolute;inset:0;width:0;background:#c4161c;font-style:normal}#segura span{position:relative}
+.c.arrasta{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 10px 30px rgba(0,0,0,.6);z-index:2;opacity:.92}
+#vazio{padding:22px 6px;text-align:center;color:#c9ccd3}
+/* controles: 3 colunas */
+#ctl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px;align-items:start}#ctl[hidden]{display:none}
+.col{background:#191b21;border-radius:12px;padding:10px}
+.col h2{font-size:14px;font-weight:700;margin:0;color:#d6d8de}.h2l{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px}.h2l+.h2l,.col>*+.h2l{margin-top:12px}
+#gr{display:flex;flex-direction:column;gap:5px;margin-bottom:4px}#gr .gg,#gr .gu{display:flex;gap:5px}#gr .gu{flex-wrap:wrap;gap:4px}
+#gr .gg button{flex:1;padding:0 6px;min-height:34px}#gr .gu button{flex:1 1 auto;min-height:26px;font-size:12px;padding:0 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gr [aria-pressed=true]{background:#fff;color:#111}
+#am .gp{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}#am .rot{font-size:12px;font-weight:600;color:#a9adb7;margin:8px 0 4px}#am button{color:#111;font-size:12.5px;padding:0 4px;min-height:32px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ajt{display:flex;align-items:center;gap:8px;margin-bottom:2px}#ajp{width:22px;height:22px;border-radius:50%;border:2px solid #fff;flex:none}
+.campo{margin-top:6px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center;gap:6px}.li label{font-size:13.5px}.li span{display:flex;align-items:center;gap:3px}.li i{font-style:normal;min-width:14px;font-size:13px}
+.pm{width:34px;min-height:32px;padding:0;font-size:18px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.li input{width:66px;height:32px;font:700 16px system-ui;text-align:right;padding:0 6px;border:1px solid #4a5060;border-radius:7px;background:#0c0d10;color:#fff}
+input[type=range]{width:100%;height:26px;margin:2px 0 0}
+#ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:8px}
+#br{background:linear-gradient(90deg,transparent 0 var(--lim,85%),rgba(196,22,28,.7) var(--lim,85%) 100%);border-radius:8px}
+#lib{margin-top:6px;padding:6px 8px;border-radius:9px;background:#4a1a06;border:1px solid #ff8a1f;color:#ffd9b3;font-size:13px;display:flex;align-items:center;gap:8px}#lib[hidden]{display:none}#lib span{flex:1}#lib button{min-height:32px;font-size:12.5px}
+.limt{font-size:12px;color:#a9adb7;margin:2px 0 0}
+#ce{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px}#ce div{display:flex;min-width:0}
+#ce .ap{flex:1;min-width:0;min-height:34px;font-size:13px;background:#3d4a7a;border-radius:9px 0 0 9px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ce .ed,#pls .ed{width:32px;flex:none;padding:0;border-radius:0 9px 9px 0;background:#2f3a63;font-size:14px}
+#ce .ap.agora{box-shadow:inset 0 0 0 2px #ffc85c}
+#pls{display:flex;flex-direction:column;gap:5px}#pls div{display:flex;min-width:0}#pls .pn{flex:1;min-width:0;text-align:left;border-radius:9px 0 0 9px;background:#2b2f38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pls .pn small{color:#a9adb7;font-weight:500;margin-left:6px}
+#pls .pn.agora{box-shadow:inset 0 0 0 2px #ffc85c}#pls .ed{background:#383d49}
+.add2{margin-top:6px;width:100%;background:#22252d;border:1px dashed #4a5060}
+#sincb{min-height:28px;font-size:12px;padding:0 10px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sincb.on{background:#123a2a;color:#9ff0c4}
+.vazio2{font-size:12.5px;color:#8b8f99;margin:2px 0}
+/* janelas */
+dialog{background:#191b21;color:#f2f2f2;border:0;border-radius:14px;padding:14px;width:min(640px,calc(100% - 16px));max-height:calc(100% - 16px)}dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-size:16px;margin:16px 0 6px}dialog h3{font:700 14px Figtree,system-ui,sans-serif;margin:14px 0 6px;color:#d6d8de}
+.topo{display:flex;align-items:center;justify-content:space-between}.topo h2{margin:0}.topo button{width:40px;padding:0}
+.chave{min-height:40px;gap:12px}.chave input{width:24px;height:24px;accent-color:#2bd16a}.dica{margin:4px 0 8px;font-size:13px;color:#c9ccd3}
+dialog .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}dialog .bt button{flex:1}
+dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;font:600 15px system-ui;padding:0 10px;border:1px solid #4a5060;border-radius:8px;background:#0c0d10;color:#fff}
+#lc[hidden]{display:none}#lc{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}#lc .lin{display:flex;gap:5px}#lc .nm{flex:1;color:#111;text-align:left}#lc button:not(.nm){width:40px;padding:0}
+#ec{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:#22252d;margin-bottom:8px}#ec[hidden],#ec .li[hidden]{display:none}
+#ev{height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#111;font-weight:700}
+#trv p{margin:8px 0;color:#e7e8ec;font-size:15px}#trv .bt{flex-direction:column}
+#segura{position:relative;overflow:hidden;background:#5a1a10;touch-action:none;user-select:none;-webkit-user-select:none;min-height:48px}#segura i{position:absolute;inset:0;width:0;background:#c4161c;font-style:normal}#segura span{position:relative}
 #segura.enchendo i{width:100%;transition:width 3s linear}
-#vazio{padding:28px 6px;text-align:center;color:#c9ccd3}footer{margin-top:14px;font-size:13px;color:#a9adb7}
-footer h2{font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;color:#f2f2f2;margin:18px 0 6px}footer p{margin:6px 0}
-.flag{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 6px 6px 10px;border-radius:10px;background:#191b21}.flag code{flex:1;min-width:0;overflow-wrap:anywhere;color:#ffe2a8;font-size:13px}.flag button{min-height:40px;font-size:14px;flex:none}
-#avf{margin:0 0 10px;padding:12px;border-radius:12px;background:#3b2a05;border:1px solid #f2b705;color:#ffe2a8;font-size:14px}#avf[hidden]{display:none}#avf p{margin:0 0 8px}#avf div{display:flex;gap:6px}#avf button{flex:1;min-height:44px;font-size:14px}
-.c{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}.c.arrasta{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 10px 30px rgba(0,0,0,.6);z-index:2;opacity:.92}
-.a .inf{flex:none;width:44px;font:700 17px Georgia,serif;font-style:italic}
-#info dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}#info dt{color:#a9adb7}#info dd{margin:0;overflow-wrap:anywhere}#info code{color:#ffe2a8;font-size:13px}#info .dica{margin-top:12px}
+.flag{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 6px 6px 10px;border-radius:10px;background:#0f1014}.flag code{flex:1;min-width:0;overflow-wrap:anywhere;color:#ffe2a8;font-size:12.5px}.flag button{min-height:34px;font-size:13px;flex:none}
+#cfg p{font-size:13px;color:#c9ccd3;margin:6px 0}
+#info dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px}#info dt{color:#a9adb7}#info dd{margin:0;overflow-wrap:anywhere}#info code{color:#ffe2a8;font-size:12.5px}
+#sincd form{display:flex;gap:6px}#sincd form input{flex:1;min-width:0;height:40px;font:600 15px system-ui;padding:0 10px;border:1px solid #4a5060;border-radius:9px;background:#0c0d10;color:#fff}#sincd [hidden]{display:none}#ne{font-size:13px;color:#c9ccd3}
+.luzc{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #262932;font-size:13.5px}.luzc b{flex:1;min-width:0}.luzc i{width:18px;height:18px;border-radius:50%;border:1px solid #fff8;flex:none}.luzc span{color:#c9ccd3}
+.marca{display:flex;flex-wrap:wrap;gap:6px}.marca label{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:#22252d;font-size:13.5px;cursor:pointer}.marca input{width:18px;height:18px;accent-color:#ffc85c}
+.grade{display:grid;grid-template-columns:auto 1fr 72px 72px;gap:4px 8px;align-items:center;font-size:13.5px}.grade .cab{font-size:12px;color:#a9adb7}.grade input[type=number]{width:72px;height:32px;font:600 14px system-ui;text-align:right;padding:0 6px;border:1px solid #4a5060;border-radius:7px;background:#0c0d10;color:#fff}.grade input[type=checkbox]{width:18px;height:18px;accent-color:#ffc85c}
+.grade input:disabled{opacity:.35}.duas{display:flex;gap:10px;flex-wrap:wrap}.duas .li{flex:1 1 220px}
+@media(min-width:1600px) and (min-height:900px){body{zoom:1.15}}
+@media(max-width:900px){
+  header{flex-wrap:wrap}#pb{order:3;flex-basis:100%}h1{flex:1}
+  #ctl{grid-template-columns:1fr}#g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+}
+@media(max-width:420px){body{padding:8px}h1{font-size:16px;gap:6px;min-width:0}h1 img{width:26px;height:26px}#ver{font-size:9px}#am .gp{grid-template-columns:repeat(4,minmax(0,1fr))}#add{padding:0 10px}.v{font-size:22px}.c{padding:6px 8px}#pbl{min-width:90px;max-width:130px}}
 </style></head><body>
-<header><h1><img src="logo.svg" alt="" width="34" height="34"><span>Palco <b>Aceso</b></span></h1><button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
+<header><h1><img src="logo.svg" alt="" width="32" height="32"><span>Palco <b>Aceso</b></span><small id="ver"></small></h1>
+<div id="pb" role="region" aria-label="Player de playlists"><button id="pbp" aria-label="Tocar" title="Tocar / pausar">▶</button><button id="pbn" aria-label="Próxima cena" title="Pular para a próxima cena">⏭</button><select id="pbl" aria-label="Playlist"></select><div id="pbi"><span id="pbc">Player parado</span><span id="pbt">Escolha uma playlist e toque ▶</span></div><div id="pbg"><i></i></div></div>
+<button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="info" aria-labelledby="infot"><div class="topo"><h2 id="infot">Luz</h2><button id="infox" aria-label="Fechar">✕</button></div><dl id="infod"></dl><p class="dica">Os dados são do que este painel viu desde que foi aberto.</p></dialog>
 <dialog id="trv" aria-labelledby="trvt"><h2 id="trvt">Brilho acima de <span class="limv">85</span>%</h2>
 <p>Acima de <b><span class="limv">85</span>%</b> as luzes esquentam demais. Use só se for mesmo preciso, e por pouco tempo.</p>
 <p id="trvq"></p>
 <div class="bt"><button type="button" class="p" id="trvn">Manter em <span class="limv">85</span>%</button>
 <button type="button" id="segura"><i></i><span>Segure 3 segundos para liberar por 5 minutos</span></button></div></dialog>
+<dialog id="sincd" aria-labelledby="sinct"><div class="topo"><h2 id="sinct">☁ Sincronizar</h2><button id="sincx" aria-label="Fechar">✕</button></div>
+<p class="dica">Com um código, as cenas, playlists, cores, nomes das luzes e Frente/Fundo ficam iguais em todos os aparelhos que usarem o mesmo código.</p>
+<form id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
+<div class="li" id="na" hidden><span>Código: <strong id="nm"></strong></span><button id="ns">Sair</button></div>
+<p id="ne" role="status"></p></dialog>
+<dialog id="dce" aria-labelledby="dcet"><div class="topo"><h2 id="dcet">Cena</h2><button id="dcex" aria-label="Fechar">✕</button></div>
+<div class="li" style="margin-top:10px"><label for="dcen">Nome</label><input class="larga" id="dcen" maxlength="60" autocomplete="off"></div>
+<h3>Cor de cada luz</h3><div id="dcel"></div>
+<div class="bt"><button type="button" id="dcepega">Pegar as cores que as luzes estão agora</button><button type="button" id="dcever">Mostrar esta cena nas luzes</button></div>
+<h3>Em quais playlists</h3><div class="marca" id="dcep"></div><p class="dica" id="dcepd"></p>
+<div class="bt"><button type="button" id="dceapaga">Apagar cena</button><button type="button" id="dcevolta">Cancelar</button><button type="button" class="p" id="dcesalva">Salvar</button></div></dialog>
+<dialog id="dpl" aria-labelledby="dplt"><div class="topo"><h2 id="dplt">Playlist</h2><button id="dplx" aria-label="Fechar">✕</button></div>
+<div class="li" style="margin-top:10px"><label for="dpln">Nome</label><input class="larga" id="dpln" maxlength="40" autocomplete="off" placeholder="ex.: Calminho"></div>
+<h3>Tempos padrão</h3><div class="duas">
+<div class="li"><label for="dple">Tempo estático da cena</label><span><input type="number" inputmode="decimal" id="dple" min="0" max="3600" step="1"><i>s</i></span></div>
+<div class="li"><label for="dplr">Transição</label><span><input type="number" inputmode="decimal" id="dplr" min="0" max="600" step="1"><i>s</i></span></div></div>
+<div class="li" style="margin-top:8px"><label for="dplo">Ordem</label><select class="larga" id="dplo"><option value="seq">Em sequência</option><option value="emb">Embaralhada (sem repetir seguida)</option></select></div>
+<h3>Cenas desta playlist</h3><p class="dica">Marque as cenas. Os tempos em branco usam o padrão. Transição 0 = troca seca.</p><div class="grade" id="dplc"></div>
+<div class="bt"><button type="button" id="dplprev">▶ Pré-visualizar (rápido)</button><button type="button" id="dplapaga">Apagar playlist</button></div>
+<div class="bt"><button type="button" id="dplvolta">Cancelar</button><button type="button" class="p" id="dplsalva">Salvar</button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
-<h2>Alerta</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
-<p class="dica">Desligado, o cartão só pisca na tela, em laranja com 75% e em vermelho com 50% ou menos, e o celular vibra, se puder.</p><button id="som">Testar som</button>
+<h2>Alerta de bateria</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
+<p>O painel mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Desligado o som, o cartão só pisca e o celular vibra, se puder. Deixe esta página aberta e o aparelho na tomada.</p><button id="som">Testar som</button>
 <h2>Limite de brilho</h2><div class="li"><label for="climv">Brilho máximo sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
-<p class="dica">Acima disso as luzes esquentam. Para passar do limite é preciso segurar um botão por 3 segundos, e a liberação dura 5 minutos. Vale só para este aparelho.</p>
-<h2>Cores</h2><p class="dica">Os botões de cor do painel. Com o código das cenas aberto, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e Frente/Fundo.</p>
+<p>Acima disso as luzes esquentam. Para passar do limite é preciso segurar um botão por 3 segundos, e a liberação dura 5 minutos. Vale também para o player. Vale só para este aparelho.</p>
+<h2>Cartões das luzes</h2><p>Para mudar a ordem dos cartões, segure um cartão e arraste. Se uma luz parar de responder, o painel tenta reconectar sozinho, cada vez esperando um pouco mais; o cartão mostra os botões “Tentar agora” e “Parar de tentar”.</p>
+<h2>Cores</h2><p>Os botões de cor do painel. Com ☁ Sincronizar ligado, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e Frente/Fundo.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
 <div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
-<div class="li"><label for="et">Tipo</label><select id="et"><option value="hsi">Cor</option><option value="cct">Branco</option></select></div>
+<div class="li"><label for="et">Tipo</label><select class="larga" id="et"><option value="hsi">Cor</option><option value="cct">Branco</option></select></div>
 <div class="li ehsi"><label for="eh">Graus (0 a 360)</label><input type="number" inputmode="numeric" id="eh" min="0" max="360" step="1"></div>
 <div class="li ehsi"><label for="es">Saturação (%)</label><input type="number" inputmode="numeric" id="es" min="0" max="100" step="1"></div>
 <div class="li ecct"><label for="ek">Temperatura (K)</label><input type="number" inputmode="numeric" id="ek" min="2800" max="10000" step="100"></div>
 <div class="li"><label for="eb">Intensidade (%)</label><input type="number" inputmode="numeric" id="eb" min="0" max="100" step="1"></div>
 <div class="bt"><button type="button" id="epega">Pegar do painel</button><button type="button" id="eapaga">Apagar</button></div>
 <div class="bt"><button type="button" id="evolta">Cancelar</button><button class="p">Salvar</button></div></form>
-<div id="lc"></div><button id="nova" class="p">Nova cor</button> <button id="padrao">Voltar às cores originais</button></dialog>
-<div id="avf" hidden role="note"><p><b>As luzes não vão ser lembradas neste navegador.</b> Cada vez que abrir o painel, vai precisar tocar em “Adicionar luz” de novo. Para o Chrome reconectar sozinho, ative as duas opções explicadas no fim da página.</p><div><button id="avv">Ver como</button><button id="avo">Agora não</button></div></div>
-<p id="msg" role="status"></p><div id="g"></div>
-<div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
-<p class="dica" id="dicarr" hidden>Para mudar a ordem dos cartões, segure um cartão e arraste.</p>
-<section id="ctl" hidden><div id="gr"></div><div id="am"></div>
-<div id="aj"><div class="ajt"><span id="ajp"></span><h3>Ajuste fino · <span id="ajg"></span></h3></div>
-<div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
-<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
-<div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
-<div class="campo "><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"><p class="limt" id="limt"></p><div id="lib" hidden><span id="libt"></span><button type="button" id="libx">Travar agora</button></div></div>
-</div>
-<h2 style="margin-top:16px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (cor de cada luz)</button></section>
-<section id="nu"><h2>Código das cenas</h2>
-<form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
-<div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
-<p id="ne" role="status"></p></section>
-<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada. O som do alerta vem desligado: ligue na engrenagem ⚙.
+<div id="lc"></div><div class="bt"><button id="nova" class="p">Nova cor</button><button id="padrao">Voltar às cores originais</button></div>
 <h2 id="flags">Para o Chrome lembrar as luzes</h2>
+<p id="estflags"></p>
 <p>Sem isto, cada vez que abrir o painel, vai precisar tocar em “Adicionar luz” de novo. Só funciona no Chrome. O Chrome não abre esses endereços por link: toque em <b>Copiar</b>, cole na barra de endereço e mude a opção para <b>Enabled</b>.</p>
 <div class="flag"><code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code><button type="button" data-copia>Copiar</button></div>
 <div class="flag"><code>chrome://flags/#enable-experimental-web-platform-features</code><button type="button" data-copia>Copiar</button></div>
 <p>Depois das duas, toque em <b>Relaunch</b> (reiniciar) no rodapé do Chrome e abra o painel de novo.</p>
-<p><b>Atenção:</b> são opções experimentais do Chrome. A segunda liga vários recursos em teste em todos os sites, e algum site pode se comportar diferente. Uma atualização do Chrome pode desligar as opções ou mudar os nomes delas: se as luzes pararem de ser lembradas, confira esta parte de novo. Ative só no aparelho que controla as luzes.</p>
-<p id="estflags"></p></footer>
+<p><b>Atenção:</b> são opções experimentais do Chrome. A segunda liga vários recursos em teste em todos os sites, e algum site pode se comportar diferente. Uma atualização do Chrome pode desligar as opções ou mudar os nomes delas: se as luzes pararem de ser lembradas, confira esta parte de novo. Ative só no aparelho que controla as luzes.</p></dialog>
+<div id="avn" hidden role="status"><p></p><button id="avna">Atualizar</button></div>
+<div id="avf" hidden role="note"><p><b>As luzes não vão ser lembradas neste navegador.</b> A cada vez que abrir o painel, vai precisar tocar em “Adicionar luz”. Dá para resolver ativando duas opções do Chrome.</p><button id="avv">Ver como</button><button id="avo">Agora não</button></div>
+<p id="msg" role="status"></p><div id="g"></div>
+<div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
+<main id="ctl" hidden>
+<section class="col"><div class="h2l"><h2>Mandar para</h2></div><div id="gr"></div><div id="am"></div></section>
+<section class="col" id="aj"><div class="ajt"><span id="ajp"></span><h2>Ajuste fino · <span id="ajg"></span></h2></div>
+<div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
+<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
+<div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
+<div class="campo"><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"><p class="limt" id="limt"></p><div id="lib" hidden><span id="libt"></span><button type="button" id="libx">Travar agora</button></div></div>
+</section>
+<section class="col"><div class="h2l"><h2>Cenas</h2><button id="sincb" title="Sincronizar cenas online">☁ Sincronizar</button></div><div id="ce"></div><button id="sc" class="add2">＋ Salvar cena (cor de cada luz)</button>
+<div class="h2l"><h2>Playlists</h2></div><div id="pls"></div><button id="npl" class="add2">＋ Nova playlist</button></section>
+</main>
 <script>
+// ---- versão: mude a cada publicação
+const VERSAO='2026.12.23-2';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
 const SVC=0xffe0, CHR=0xffe1, PEDIDO=Uint8Array.of(0xfa,1,1,0x8a);
 const $=i=>document.getElementById(i), luzes=[], espera=ms=>new Promise(r=>setTimeout(r,ms));
+const P={toca:false,pl:null,def:null,cena:null,ordem:[],i:0,fase:'',t0:0,tr:0,est:0,fator:1,prev:false,lista0:null,de:new Map(),para:new Map(),ult:new Map(),ocup:new Set(),timer:0};   // estado do player
 const hora=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const guarda={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 // Nomes, grupos e cores: viajam junto com as cenas quando há código. Chave "§luz:…" ou "§cor:…"; o mais recente vence; 'x' = apagado.
@@ -120,14 +192,17 @@ function bateria(v){
 const quadro=(...d)=>Uint8Array.from([0xfa,...d,d.reduce((a,x)=>a+x,0)&255,0x8a]);
 const comandoHSI=c=>quadro(7,0,0,0,c.b,c.h>>8,c.h&255,c.s);          // os dois comandos foram testados na luz real
 const comandoCCT=c=>quadro(6,0,0,0,c.b,c.k>>8,c.k&255,0);
-const comando=c=>c.m==='cct'?comandoCCT(c):comandoHSI(c);
+const comandoRGB=c=>quadro(8,0,0,0,...c.v.map(x=>Math.max(0,Math.min(100,Math.round(x)))));   // R G B frio quente, 0 a 100 (do app SS LED, testado na luz)
+const comando=c=>c.m==='cct'?comandoCCT(c):c.m==='rgb'?comandoRGB(c):comandoHSI(c);
+const soma=v=>v.reduce((a,x)=>a+x,0);
+const comBrilho=(c,b)=>{if(c.m!=='rgb')return{...c,b};const s=soma(c.v);return{...c,b,v:s?c.v.map(x=>x*b/s):c.v}};
 function corGuardada(v){const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);   // FA 02|03 brilho valor(2) extra soma 8A
   if(b.length!==8||b[0]!==0xfa||(b[1]!==2&&b[1]!==3)||b[7]!==0x8a||((b[1]+b[2]+b[3]+b[4]+b[5])&255)!==b[6]||b[2]>100)return null;
   const n=b[3]*256+b[4];
   return b[1]===2?(n>=2800&&n<=10000?{m:'cct',k:n,b:b[2]}:null):(n<=360&&b[5]<=100?{m:'hsi',h:n,s:b[5],b:b[2]}:null)}
-const confirmou=c=>v=>v.byteLength===5&&v.getUint8(1)===(c.m==='cct'?6:7)&&v.getUint8(2)===1?true:null;
+const confirmou=c=>v=>v.byteLength===5&&v.getUint8(1)===(c.m==='cct'?6:c.m==='rgb'?8:7)&&v.getUint8(2)===1?true:null;
 const hexa=v=>[...new Uint8Array(v.buffer,v.byteOffset,v.byteLength)].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
-const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81,canal:v.getUint8(3),grupo:v.getUint8(4),hex:hexa(v)}};
+const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81,modo:v.getUint8(6),canal:v.getUint8(3),grupo:v.getUint8(4),hex:hexa(v)}};
 const sinal={};   // último anúncio ouvido de cada luz lembrada (força do sinal)
 async function escuta(dev){                    // luz lembrada: o Chrome precisa ouvi-la antes de conectar
   const fim=new AbortController();let ouviu;
@@ -146,6 +221,7 @@ async function conecta(l){
   try{
     g=g||await prazo(l.dev.gatt.connect(),12000,'conexão');
     const ch=await prazo(g.getPrimaryService(SVC).then(s=>s.getCharacteristic(CHR)),8000,'serviço');
+    await prazo(ch.stopNotifications(),3000,'avisos').catch(()=>{});   // luz religada esquece os avisos, mas o Chrome acha que ainda estão ligados (testado): desliga e liga de novo
     await prazo(ch.startNotifications(),5000,'avisos');l.ch=ch;l.lembrada=false;l.desde=Date.now();l.conexoes=(l.conexoes||0)+1;
   }catch(e){solta(l);throw e}
 }
@@ -165,7 +241,8 @@ const ler=l=>fila(l,async()=>{
 // ---- trava de brilho: acima do limite só com liberação (segurar 3 s), que dura 5 min
 let LIM=Math.min(100,Math.max(10,+guarda.get('limite')||85)),liberadoAte=0;const pedidos=new Map();
 const livre=()=>Date.now()<liberadoAte;
-function pinta(l,c){if(c.b>LIM&&!livre()){pedidos.set(l,c);c={...c,b:LIM};pedeLiberacao()}
+function pinta(l,c,doPlayer){if(!doPlayer&&P.toca)pausa();if(parou(l))return;
+  if(c.b>LIM&&!livre()){pedidos.set(l,c);c=comBrilho(c,LIM);pedeLiberacao()}
   l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
 function pedeLiberacao(){const mx=Math.max(...[...pedidos.values()].map(c=>c.b));
   $('trvq').textContent=`Você pediu ${mx}%. Por enquanto ${pedidos.size>1?'as luzes ficaram':'a luz ficou'} em ${LIM}%.`;
@@ -175,7 +252,7 @@ function mostraLimite(){document.querySelectorAll('.limv').forEach(e=>e.textCont
   if(f){const s=Math.ceil((liberadoAte-Date.now())/1000);$('libt').textContent=`Acima de ${LIM}% liberado por mais ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}}
 function libera(){liberadoAte=Date.now()+5*60000;const p=[...pedidos];pedidos.clear();$('trv').close();p.forEach(([l,c])=>{if(luzes.includes(l))pinta(l,c)});espelha();mostraLimite()}
 function travaBrilho(){liberadoAte=0;mostraLimite();const altas=luzes.filter(l=>(corDe(l)||{}).b>LIM);
-  altas.forEach(l=>pinta(l,{...corDe(l),b:LIM}));if(+$('br').value>LIM)$('br').value=LIM;espelha();
+  altas.forEach(l=>{if(!P.toca)pinta(l,comBrilho(corDe(l),LIM),true)});if(+$('br').value>LIM)$('br').value=LIM;espelha();
   if(altas.length)msg(`Trava ligada. ${altas.map(l=>l.nome()).join(', ')} ${altas.length>1?'baixaram':'baixou'} para ${LIM}%.`)}
 $('trvn').onclick=()=>$('trv').close();
 $('trv').addEventListener('close',()=>{if($('trv').open)return;pedidos.clear();espelha()});   // o aviso de fechar chega depois: se já reabriu, não apaga o pedido novo
@@ -185,28 +262,35 @@ $('trv').addEventListener('close',()=>{if($('trv').open)return;pedidos.clear();e
 $('libx').onclick=travaBrilho;
 setInterval(()=>{const f=!$('lib').hidden;if(f&&!livre())travaBrilho();else if(f)mostraLimite()},1000);
 async function envia(l){                       // só a cor mais recente importa
+  if(l.rec)return;                             // reconectando: a cor vai quando ela voltar
   l.pintando=true;
   try{while(l.quer){const c=l.quer,t0=performance.now();
     await fila(l,async()=>{await conecta(l);
       const a=l.cor;   // a luz troca o modo antes do brilho: se for escurecer, escurece primeiro no modo atual
-      if(a&&a.m!==c.m&&c.b<a.b)await troca(l,comando({...a,b:c.b}),confirmou(a),700).catch(()=>{});
+      if(a&&a.m!==c.m&&c.b<a.b)await troca(l,comando(comBrilho(a,c.b)),confirmou(a),700).catch(()=>{});
       await troca(l,comando(c),confirmou(c),1000).catch(()=>troca(l,comando(c),confirmou(c),1000))});
     l.cor=c;l.tempo=Math.round(performance.now()-t0);if(l.quer===c)l.quer=null}
     if(l.avisou){l.avisou=false;if(!luzes.some(x=>x.avisou))msg('')}
   }catch(e){console.warn(l.dev.name,e.message);l.avisou=true;msg(l.q('.n').textContent+' ainda não recebeu a cor. Vou tentar de novo.')}
   l.pintando=false;atualiza(l);
 }
-const estado=l=>l.falhas>=FALHAS?'off':l.nivel===null?'nova':l.nivel>=100?'ok':l.nivel>50?'warn':'bad';
-const TXT={off:'SEM RESPOSTA: confira a luz',nova:'Lendo…',ok:'Tudo certo',warn:'Abaixo de 100%',bad:'BATERIA BAIXA: agir agora'};
+const parou=l=>!!(l.rec&&l.rec.fase==='parou');
+const estado=l=>parou(l)?'parou':l.rec||l.falhas>=FALHAS?'off':l.nivel===null?'nova':l.nivel>=100?'ok':l.nivel>50?'warn':'bad';
+const TXT={off:'SEM RESPOSTA: confira a luz',nova:'Lendo…',ok:'Tudo certo',warn:'Abaixo de 100%',bad:'BATERIA BAIXA: agir agora',parou:'Desisti de conectar'};
 function atualiza(l){
   const e=estado(l);
   if(l.caiu){l.caiu=false;l.desceu=true;l.visto=false;l.alarme=0;l.conf=0}
   if(e!==l.est){l.est=e;l.visto=!(e==='bad'||e==='off');l.alarme=0;l.conf=0}
-  const queda=l.desceu&&(e==='warn'||e==='bad');l.el.className='c '+e+(!l.visto?' pisca':'');l.q('.v').textContent=l.nivel===null||e==='off'?'–':l.nivel+'%';l.q('.s').textContent=l.conf?(e==='off'?'Sem resposta (já vista)':'Esperando o nível subir'):queda?'CAINDO: pode ter parado de carregar':TXT[e];
-  l.q('.t').textContent=(l.ok?(e==='off'?'Último nível: '+l.nivel+'%, às ':'Lida às ')+hora(l.ok):'Ainda não lida')+(l.queda?' · '+l.queda:'')+(l.conf?' · você cuidou às '+hora(l.conf):'')+(l.falhas&&e!=='off'?' · tentando de novo':'');
+  if(e==='parou')l.visto=true;
+  const queda=l.desceu&&(e==='warn'||e==='bad');l.el.className='c '+e+(!l.visto?' pisca':'');l.q('.v').textContent=l.nivel===null||e==='off'||e==='parou'?'–':l.nivel+'%';
+  const rc=l.rec,seg=rc&&rc.fase==='espera'?Math.max(0,Math.ceil((rc.ate-Date.now())/1000)):0;
+  l.q('.s').textContent=e==='parou'?TXT.parou:rc?(rc.fase==='tentando'?`Reconectando… (tentativa ${rc.n})`:`Sem resposta · nova tentativa em ${seg} s`):l.conf?(e==='off'?'Sem resposta (já vista)':'Esperando o nível subir'):queda?'CAINDO: pode ter parado de carregar':TXT[e];
+  let t=e==='parou'?'Os comandos e o player pulam esta luz.':(l.ok?(e==='off'?'Último nível: '+l.nivel+'%, às ':'Lida às ')+hora(l.ok):'Ainda não lida')+(l.queda?' · '+l.queda:'')+(l.conf?' · você cuidou às '+hora(l.conf):'');
+  if(e!=='parou'){const bc=(l.quer||l.cor||{}).b;if(bc>LIM)t+=` · brilho ${bc}%, acima do limite`;
+    if(l.quer)t+=' · enviando cor';else if(l.tempo)t+=' · cor em '+(l.tempo/1000).toFixed(1).replace('.',',')+' s'}
+  l.q('.t').textContent=t;
   l.q('.vi').hidden=l.visto;l.q('.se').textContent=l.grupo+' ⇄';
-  const bc=(l.quer||l.cor||{}).b;if(bc>LIM)l.q('.t').textContent+=` · brilho ${bc}%, acima do limite`;
-  if(l.quer)l.q('.t').textContent+=' · enviando cor';else if(l.tempo)l.q('.t').textContent+=' · cor em '+(l.tempo/1000).toFixed(1).replace('.',',')+' s';
+  l.q('.r').hidden=!rc;l.q('.ra').textContent=e==='parou'?'Tentar conectar agora':'Tentar agora';l.q('.ra').disabled=!!rc&&rc.fase==='tentando';l.q('.rp').hidden=e==='parou';
 }
 async function adiciona(dev,lembrada=false){
   // O Chrome pode dar um id novo à luz a cada visita; o nome de fábrica (ex.: ST40CRGB-XXXXXX) não muda.
@@ -216,7 +300,8 @@ async function adiciona(dev,lembrada=false){
   const cfg=()=>leExtra(ek)||{};
   if(luzes.some(l=>l.dev.id===dev.id||l.chave===chave)){msg('Essa luz já está no painel.');return}
   const el=document.createElement('section');
-  el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button><button class="inf" aria-label="Informações da luz" title="Informações">i</button></div><button class="x" aria-label="Remover do painel">✕</button>';
+  el.title='Segure e arraste para mudar a ordem';
+  el.innerHTML='<div class="l1"><button class="n" title="Mudar o nome"></button><button class="x" aria-label="Remover do painel" title="Remover do painel">✕</button></div><div class="l2"><span class="v"></span><span class="s"></span></div><div class="t"></div><div class="r" hidden><button class="ra">Tentar agora</button><button class="rp">Parar de tentar</button></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button><button class="inf" aria-label="Informações da luz" title="Informações">i</button></div>';
   const l={dev,lembrada,veioLembrada:lembrada,desdeAdd:Date.now(),el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:cfg().g==='Fundo'||cfg().g==='Frente'?cfg().g:(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
   const nome=()=>cfg().nome||dev.name||'Luz';l.nome=nome;
   l.q('.n').textContent=nome();
@@ -224,25 +309,52 @@ async function adiciona(dev,lembrada=false){
   l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';poeExtra(ek,{...cfg(),g:l.grupo});atualiza(l);alvo();espelha();sincroniza()};
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
   l.q('.inf').onclick=()=>abreInfo(l);l.ek=ek;l.cfg=cfg;arrastavel(l);
-  l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;$('dicarr').hidden=luzes.length<2;if($('info').open&&infoDe===l)$('info').close();if(dev.forget)dev.forget().catch(()=>{})}};
+  l.q('.ra').onclick=()=>{if(parou(l)){l.rec=null;reconecta(l)}else if(l.rec&&l.rec.pula)l.rec.pula()};
+  l.q('.rp').onclick=()=>{if(!l.rec)return;l.rec.fase='parou';if(l.rec.pula)l.rec.pula();solta(l);atualiza(l);alvo()};
+  l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);if(l.rec)l.rec.fase='parou';solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if($('info').open&&infoDe===l)$('info').close();if(dev.forget)dev.forget().catch(()=>{})}};
   luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');ordena();atualiza(l);alvo();
 }
 async function rodada(){           // uma luz por vez: o Bluetooth só abre uma conexão de cada vez (testado: juntas fica mais lento)
   for(const l of [...luzes])await lerUma(l);
 }
-async function lerUma(l){
-  {
-    if(!luzes.includes(l)||l.pintando)return;   // mudando de cor: a bateria espera a próxima rodada
-    try{
-      const n=await ler(l);
-      if(l.nivel!==null&&n<l.nivel)(n<=50?(l.caiu=true,l.pend=0):l.pend=Date.now()),l.queda=`caiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
-      if(l.nivel!==null&&n>l.nivel)l.desceu=false,l.visto=true,l.conf=l.pend=0,l.queda=`subiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
-      if(l.pend&&Date.now()-l.pend>=CONFIRMA){l.pend=0;l.caiu=true}
-      l.nivel=n;l.ok=Date.now();l.falhas=0;if(l.quer&&!l.pintando)envia(l);
-    }catch(e){l.falhas++;l.erros=(l.erros||0)+1;l.ultErro=e.message;console.warn(l.dev.name,e.message)}
-    atualiza(l);
-  }
+function registra(l,n){            // leitura certa da bateria
+  if(l.nivel!==null&&n<l.nivel)(n<=50?(l.caiu=true,l.pend=0):l.pend=Date.now()),l.queda=`caiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
+  if(l.nivel!==null&&n>l.nivel)l.desceu=false,l.visto=true,l.conf=l.pend=0,l.queda=`subiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
+  if(l.pend&&Date.now()-l.pend>=CONFIRMA){l.pend=0;l.caiu=true}
+  l.nivel=n;l.ok=Date.now();l.falhas=0;
 }
+async function lerUma(l){
+  if(!luzes.includes(l)||l.pintando||l.rec)return;   // mudando de cor ou reconectando: a bateria espera
+  try{registra(l,await ler(l));if(l.quer&&!l.pintando)envia(l)}
+  catch(e){l.falhas++;l.erros=(l.erros||0)+1;l.ultErro=e.message;console.warn(l.dev.name,e.message);reconecta(l)}
+  atualiza(l);
+}
+// ---- reconexão: luz que parou de responder (desligada, fora de alcance ou conexão "fantasma")
+const ESPERAS=[5,10,20,30];          // segundos entre tentativas; depois fica em 30
+async function renova(l){            // pega de novo o aparelho no Chrome, como quando a página abre
+  try{if(bt&&bt.getDevices){const d=(await bt.getDevices()).find(d=>d.id===l.dev.id)||(await bt.getDevices()).find(d=>d.name===l.chave);if(d)l.dev=d}}catch{}
+}
+async function reconecta(l){
+  if(l.rec||!luzes.includes(l))return;
+  l.rec={fase:'tentando',n:0,ate:0,pula:null};if(P.toca)P.ult.delete(l);
+  while(luzes.includes(l)&&l.rec&&!parou(l)){
+    l.rec.n++;l.rec.fase='tentando';atualiza(l);
+    try{solta(l);await espera(DEMO?200:1500);if(parou(l))break;
+      await renova(l);l.lembrada=!!l.dev.watchAdvertisements;   // caminho completo: tenta direto e, se não der, espera o sinal da luz
+      const n=await ler(l);
+      if(parou(l)){solta(l);break}
+      registra(l,n);l.rec=null;l.conexoes=l.conexoes||1;msg('');
+      if(P.toca&&!parou(l))P.ult.delete(l);else if(l.cor||l.quer){l.quer=l.quer||{...l.cor};envia(l)}   // devolve a cor que ela tinha
+      atualiza(l);alvo();return}
+    catch(e){l.erros=(l.erros||0)+1;l.ultErro=e.message;console.warn(l.dev.name,'reconexão',e.message)}
+    if(!l.rec||parou(l))break;
+    const sg=ESPERAS[Math.min(l.rec.n-1,ESPERAS.length-1)]*(DEMO?.2:1);
+    l.rec.fase='espera';l.rec.ate=Date.now()+sg*1000;atualiza(l);
+    await new Promise(ok=>{l.rec.pula=ok;setTimeout(ok,sg*1000)});if(l.rec)l.rec.pula=null;
+  }
+  if(luzes.includes(l))atualiza(l);
+}
+setInterval(()=>luzes.forEach(l=>{if(l.rec&&l.rec.fase==='espera')atualiza(l)}),1000);
 let ac,somLigado=guarda.get('som')==='1';
 addEventListener('pointerdown',()=>{if(somLigado)liga()},true);   // o navegador só libera o som depois de um toque
 function som(grave){
@@ -261,9 +373,9 @@ setInterval(()=>{const p=luzes.filter(l=>!l.visto&&Date.now()-l.alarme>REPETE);
 // ---- cores e cenas
 let foco='Fundo',modo='hsi';
 const ehLuz=f=>f.startsWith('luz:'),luzDoFoco=()=>luzes.find(l=>'luz:'+l.chave===foco);
-const alvos=()=>luzes.filter(l=>foco==='Todas'||(ehLuz(foco)?'luz:'+l.chave===foco:l.grupo===foco));
+const alvos=()=>luzes.filter(l=>!parou(l)&&(foco==='Todas'||(ehLuz(foco)?'luz:'+l.chave===foco:l.grupo===foco)));
 const corDe=l=>l.quer||l.cor, corGrupo=g=>{const l=luzes.find(l=>l.grupo===g&&corDe(l));return l?{...corDe(l)}:null};
-function espelha(){const l=alvos().find(corDe);if(l){const c=corDe(l);modo=c.m;$('br').value=c.b;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}}mostra()}
+function espelha(){const l=alvos().find(corDaLuz);if(l){const c=corDaLuz(l);modo=c.m;$('br').value=c.b;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}}mostra()}
 function alvo(){$('ctl').hidden=!luzes.length;
   if(ehLuz(foco)&&!luzDoFoco())foco='Fundo';
   const bt=(f,t)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',f===foco);b.onclick=()=>{foco=f;alvo();espelha();mostra()};return b};
@@ -295,18 +407,165 @@ let cenas=[],apagadas={};
 try{cenas=JSON.parse(guarda.get('cenas'))||[{nome:EXEMPLO,Frente:{m:'cct',k:3200,b:10},Fundo:{m:'hsi',h:235,s:100,b:50},t:0}]}catch{}
 try{apagadas=JSON.parse(guarda.get('apagadas'))||{}}catch{}
 cenas.forEach(c=>{if(typeof c.t!=='number')c.t=c.nome===EXEMPLO?0:1});
-const salvaLocal=()=>{guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas()};
+const salvaLocal=()=>{guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas();listaPls()};
+const corNaCena=(c,l)=>(c.luzes&&c.luzes[l.chave])||c[l.grupo]||null;
+const corDaLuz=l=>{const c=corDe(l);return c&&c.m==='rgb'?(l.cena||null):c};   // no player a luz está em RGBCW: vale a cor da cena
+const tempoNovo=nome=>Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1);
+function aplicaCena(c){luzes.forEach(l=>{const k=corNaCena(c,l);if(k)pinta(l,{...k})});espelha();msg('')}
 function listaCenas(){$('ce').replaceChildren(...cenas.map(c=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');
-  a.className='ap';a.textContent=c.nome;a.onclick=()=>{luzes.forEach(l=>{const k=(c.luzes&&c.luzes[l.chave])||c[l.grupo];if(k)pinta(l,{...k})});espelha();msg('')};
-  x.className='de';x.textContent='✕';x.setAttribute('aria-label','Apagar cena '+c.nome);x.onclick=()=>{if(confirm('Apagar a cena “'+c.nome+'”?')){cenas=cenas.filter(y=>y.nome!==c.nome);if(c.t)apagadas[c.nome]=Math.max(Date.now(),c.t+1);salvaLocal();sincroniza()}};
-  d.append(a,x);return d}))}
-listaCenas();
-$('sc').onclick=()=>{const fr=corGrupo('Frente'),fu=corGrupo('Fundo'),porLuz={};luzes.forEach(l=>{const c=corDe(l);if(c)porLuz[l.chave]={...c}});
-  if(!Object.keys(porLuz).length){msg('Escolha as cores antes de salvar a cena.');return}
-  const n=prompt('Nome da cena');if(!n||!n.trim())return;const nome=n.trim().replace(/^§+/,'').trim().slice(0,60);if(!nome)return;const ja=cenas.find(c=>c.nome===nome);
-  if(ja&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
-  const nova={nome,Frente:fr,Fundo:fu,luzes:porLuz,t:Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1)};delete apagadas[nome];
-  if(ja)cenas[cenas.findIndex(c=>c.nome===nome)]=nova;else cenas.push(nova);salvaLocal();sincroniza()};
+  a.className='ap'+(P.pl&&P.cena&&P.cena.nome===c.nome?' agora':'');a.textContent=c.nome;a.title=c.nome;a.onclick=()=>aplicaCena(c);
+  x.className='ed';x.textContent='✎';x.title='Editar a cena';x.setAttribute('aria-label','Editar a cena '+c.nome);x.onclick=()=>abreCena(c.nome);
+  d.append(a,x);return d}));
+  if(!cenas.length){const p=document.createElement('p');p.className='vazio2';p.textContent='Nenhuma cena ainda.';$('ce').append(p)}}
+// ---- editor de cena
+let ed=null;   // {orig, cores:{chave:cor}, p:{playlist:0|[est,trans]}}
+const tituloLuz=k=>{const l=luzes.find(l=>l.chave===k);if(l)return l.nome();const v=leExtra('§luz:'+k);return(v&&v.nome)||k};
+function pegaCores(){const o={};luzes.forEach(l=>{const c=corDaLuz(l);if(c)o[l.chave]={...c}});return o}
+function abreCena(nome){const c=nome?cenas.find(x=>x.nome===nome):null;if(nome&&!c)return;
+  const cores={};if(c){luzes.forEach(l=>{const k=corNaCena(c,l);if(k)cores[l.chave]={...k}});if(c.luzes)for(const[k,v]of Object.entries(c.luzes))if(!cores[k])cores[k]={...v}}
+  else Object.assign(cores,pegaCores());
+  if(!c&&!Object.keys(cores).length){msg('Escolha as cores das luzes antes de salvar a cena.');return}
+  ed={orig:c?c.nome:null,cores,p:{...(c&&c.p||{})},Frente:c&&c.Frente,Fundo:c&&c.Fundo};
+  $('dcet').textContent=c?'Editar cena':'Nova cena';$('dcen').value=c?c.nome:'';$('dceapaga').hidden=!c;
+  mostraCena();$('dce').showModal();if(!c)$('dcen').focus()}
+function mostraCena(){
+  $('dcel').replaceChildren(...Object.entries(ed.cores).map(([k,c])=>{const d=document.createElement('div'),i=document.createElement('i'),b=document.createElement('b'),sp=document.createElement('span');
+    d.className='luzc';i.style.background=tom(c);b.textContent=tituloLuz(k)+(luzes.some(l=>l.chave===k)?'':' (não conectada)');sp.textContent=corTexto(c);d.append(i,b,sp);return d}));
+  if(!Object.keys(ed.cores).length)$('dcel').textContent='Nenhuma cor guardada.';
+  const nomes=nomesPl(),marca=(t,ch,f)=>{const lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=ch;cb.onchange=()=>f(cb.checked);lb.append(cb,t);return lb};
+  $('dcep').replaceChildren(marca('Nenhuma',!Object.keys(ed.p).length,v=>{if(v)ed.p={};mostraCena()}),
+    ...nomes.map(n=>marca(n,n in ed.p,v=>{if(v)ed.p[n]=0;else delete ed.p[n];mostraCena()})));
+  $('dcepd').textContent=nomes.length?'Cenas em “Nenhuma” continuam funcionando no botão, só não entram no player.':'Ainda não há playlists. Crie uma em “＋ Nova playlist”.'}
+$('dcepega').onclick=()=>{ed.cores=pegaCores();ed.Frente=ed.Fundo=null;mostraCena()};
+$('dcever').onclick=()=>{luzes.forEach(l=>{const k=ed.cores[l.chave]||ed[l.grupo];if(k)pinta(l,{...k})});espelha()};
+$('dcex').onclick=$('dcevolta').onclick=()=>$('dce').close();
+$('dcesalva').onclick=()=>{const nome=$('dcen').value.trim().replace(/^§+/,'').trim().slice(0,60);
+  if(!nome){alert('Dê um nome para a cena.');$('dcen').focus();return}
+  if(!Object.keys(ed.cores).length&&!ed.Frente&&!ed.Fundo){alert('A cena não tem nenhuma cor.');return}
+  const outra=cenas.find(c=>c.nome===nome&&c.nome!==ed.orig);if(outra&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
+  const grupo=g=>{const l=luzes.find(l=>l.grupo===g&&ed.cores[l.chave]);return l?{...ed.cores[l.chave]}:ed[g]||null};
+  const nova={nome,Frente:grupo('Frente'),Fundo:grupo('Fundo'),luzes:{...ed.cores},t:tempoNovo(nome)};if(Object.keys(ed.p).length)nova.p={...ed.p};
+  if(!Object.keys(nova.luzes).length)delete nova.luzes;
+  if(ed.orig&&ed.orig!==nome){const v=cenas.find(c=>c.nome===ed.orig);cenas=cenas.filter(c=>c!==v);if(v&&v.t)apagadas[ed.orig]=Math.max(Date.now(),v.t+1)}
+  delete apagadas[nome];const i=cenas.findIndex(c=>c.nome===nome);if(i>=0)cenas[i]=nova;else cenas.push(nova);
+  if(P.cena&&P.cena.nome===ed.orig)P.cena=nova;
+  $('dce').close();salvaLocal();sincroniza()};
+$('dceapaga').onclick=()=>{const c=cenas.find(x=>x.nome===ed.orig);if(!c||!confirm('Apagar a cena “'+c.nome+'”?'))return;
+  cenas=cenas.filter(y=>y!==c);if(c.t)apagadas[c.nome]=Math.max(Date.now(),c.t+1);$('dce').close();salvaLocal();sincroniza()};
+$('sc').onclick=()=>abreCena(null);
+// ---- playlists: o grupo de cenas que o player toca. Tempos padrão em "§pl:nome"; quem entra e as exceções ficam em cada cena (c.p)
+const nomesPl=()=>Object.keys(extras).filter(n=>n.startsWith('§pl:')&&leExtra(n)).map(n=>n.slice(4)).sort((a,b)=>a.localeCompare(b));
+const numOk=(v,d,mx)=>Number.isFinite(+v)&&v!==null&&v!==''&&+v>=0?Math.min(mx,+v):d;
+function plDef(nome){const v=leExtra('§pl:'+nome);return v?{nome,e:numOk(v.e,20,3600),r:numOk(v.r,5,600),o:v.o==='emb'?'emb':'seq'}:null}
+const cenasDe=nome=>cenas.filter(c=>c.p&&Object.prototype.hasOwnProperty.call(c.p,nome));
+function tempos(c,def){const o=c.p&&c.p[def.nome];return{e:Array.isArray(o)?numOk(o[0],def.e,3600):def.e,r:Array.isArray(o)?numOk(o[1],def.r,600):def.r}}
+const seg=x=>(Math.round(x*10)/10).toString().replace('.',',')+' s';
+function listaPls(){const nomes=nomesPl();
+  $('pls').replaceChildren(...nomes.map(n=>{const def=plDef(n),d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button'),sm=document.createElement('small');
+    a.className='pn'+(P.pl===n?' agora':'');a.textContent=(P.pl===n&&P.toca?'▶ ':'')+n;sm.textContent=`${cenasDe(n).length} cenas · ${seg(def.e)} + ${seg(def.r)}${def.o==='emb'?' · embaralhada':''}`;a.append(sm);
+    a.title='Tocar esta playlist';a.onclick=()=>toca(n);x.className='ed';x.textContent='✎';x.title='Editar a playlist';x.setAttribute('aria-label','Editar a playlist '+n);x.onclick=()=>abrePl(n);d.append(a,x);return d}));
+  if(!nomes.length){const p=document.createElement('p');p.className='vazio2';p.textContent='Nenhuma playlist ainda. Uma playlist é um conjunto de cenas que o player vai trocando sozinho.';$('pls').append(p)}
+  const sel=$('pbl'),atual=P.pl||sel.value;sel.replaceChildren(new Option(nomes.length?'Escolha a playlist':'Sem playlists',''),...nomes.map(n=>new Option(n,n)));sel.value=nomes.includes(atual)?atual:'';
+  barra()}
+// editor de playlist
+let ep=null;   // {orig, linhas:{cena:{on,e,r}}}
+function abrePl(nome){const def=nome?plDef(nome):{nome:'',e:20,r:5,o:'seq'};if(nome&&!def)return;
+  ep={orig:nome||null,linhas:{}};cenas.forEach(c=>{const o=nome&&c.p&&c.p[nome];ep.linhas[c.nome]={on:!!nome&&c.p&&Object.prototype.hasOwnProperty.call(c.p,nome),e:Array.isArray(o)&&o[0]!=null?o[0]:'',r:Array.isArray(o)&&o[1]!=null?o[1]:''}});
+  $('dplt').textContent=nome?'Editar playlist':'Nova playlist';$('dpln').value=def.nome;$('dple').value=def.e;$('dplr').value=def.r;$('dplo').value=def.o;$('dplapaga').hidden=!nome;
+  mostraPl();$('dpl').showModal();if(!nome)$('dpln').focus()}
+function mostraPl(){const g=$('dplc'),cab=t=>{const e=document.createElement('span');e.className='cab';e.textContent=t;return e};
+  g.replaceChildren(cab(''),cab('Cena'),cab('Estático (s)'),cab('Transição (s)'));
+  cenas.forEach(c=>{const L=ep.linhas[c.nome],cb=document.createElement('input'),nm=document.createElement('label'),e=document.createElement('input'),r=document.createElement('input');
+    cb.type='checkbox';cb.checked=L.on;cb.id='plc'+cenas.indexOf(c);nm.htmlFor=cb.id;nm.textContent=c.nome;
+    [e,r].forEach((x,i)=>{x.type='number';x.min=0;x.step=1;x.inputMode='decimal';x.value=i?L.r:L.e;x.placeholder=i?$('dplr').value:$('dple').value;x.disabled=!L.on;x.oninput=()=>{L[i?'r':'e']=x.value}});
+    cb.onchange=()=>{L.on=cb.checked;e.disabled=r.disabled=!L.on};g.append(cb,nm,e,r)});
+  if(!cenas.length){const p=document.createElement('p');p.className='vazio2';p.style.gridColumn='1/-1';p.textContent='Ainda não há cenas. Salve algumas cenas primeiro.';g.append(p)}}
+['dple','dplr'].forEach(i=>$(i).addEventListener('input',()=>document.querySelectorAll('#dplc input[type=number]').forEach((x,k)=>x.placeholder=k%2?$('dplr').value:$('dple').value)));
+const defDoForm=()=>({nome:$('dpln').value.trim().replace(/^§+/,'').trim().slice(0,40),e:numOk($('dple').value,20,3600),r:numOk($('dplr').value,5,600),o:$('dplo').value==='emb'?'emb':'seq'});
+const exc=L=>{const e=L.e===''?null:numOk(L.e,null,3600),r=L.r===''?null:numOk(L.r,null,600);return e===null&&r===null?0:[e,r]};
+$('dplsalva').onclick=()=>{const def=defDoForm();
+  if(!def.nome){alert('Dê um nome para a playlist.');$('dpln').focus();return}
+  if(def.nome!==ep.orig&&plDef(def.nome)&&!confirm('Já existe a playlist “'+def.nome+'”. Substituir?'))return;
+  if(ep.orig&&ep.orig!==def.nome)poeExtra('§pl:'+ep.orig,null);
+  poeExtra('§pl:'+def.nome,{e:def.e,r:def.r,o:def.o});
+  cenas.forEach(c=>{const L=ep.linhas[c.nome],antes=JSON.stringify(c.p||{}),p={...(c.p||{})};
+    if(ep.orig)delete p[ep.orig];delete p[def.nome];if(L&&L.on)p[def.nome]=exc(L);
+    if(Object.keys(p).length)c.p=p;else delete c.p;if(JSON.stringify(c.p||{})!==antes)c.t=tempoNovo(c.nome)});
+  if(P.pl===ep.orig){P.pl=def.nome;P.def=plDef(def.nome)}
+  $('dpl').close();salvaLocal();sincroniza()};
+$('dplapaga').onclick=()=>{const n=ep.orig;if(!n||!confirm('Apagar a playlist “'+n+'”? As cenas continuam existindo.'))return;
+  if(P.pl===n)para();poeExtra('§pl:'+n,null);
+  cenas.forEach(c=>{if(c.p&&n in c.p){delete c.p[n];if(!Object.keys(c.p).length)delete c.p;c.t=tempoNovo(c.nome)}});
+  $('dpl').close();salvaLocal();sincroniza()};
+$('dplprev').onclick=()=>{const def=defDoForm();def.nome=def.nome||'(nova)';
+  const lista=cenas.filter(c=>ep.linhas[c.nome]&&ep.linhas[c.nome].on).map(c=>({...c,p:{[def.nome]:exc(ep.linhas[c.nome])}}));
+  if(!lista.length){alert('Marque pelo menos uma cena.');return}toca(def.nome,{def,lista,prev:true})};
+$('dplx').onclick=$('dplvolta').onclick=()=>$('dpl').close();
+$('dpl').addEventListener('close',()=>{if(P.prev)para()});
+$('npl').onclick=()=>abrePl(null);
+// ---- player: troca as cenas sozinho, em loop, com transição suave no modo RGBCW (5 LEDs)
+// Toda cor vira [vermelho, verde, azul, frio, quente] somando o brilho (conferido ao vivo: 2800K = só quente; 4650K = metade de cada branco; magenta = metade vermelho + metade azul).
+function rgbDe(c){if(!c)return null;
+  if(c.m==='rgb')return c.v.slice();
+  if(c.m==='cct'){const f=Math.min(1,Math.max(0,(c.k-2800)/3700));return[0,0,0,c.b*f,c.b*(1-f)]}
+  const h=((c.h%360)+360)%360/60,x=1-Math.abs(h%2-1);
+  const [r,g,b]=h<1?[1,x,0]:h<2?[x,1,0]:h<3?[0,1,x]:h<4?[0,x,1]:h<5?[x,0,1]:[1,0,x];
+  const s=c.s/100,k=c.b*s/(r+g+b);return[r*k,g*k,b*k,c.b*(1-s),0]}
+const teto=()=>livre()?100:LIM;
+const capa=v=>{const s=soma(v),t=teto();return s>t?v.map(x=>x*t/s):v};      // a trava vale pela soma dos 5 LEDs
+const PASSO=100;                     // ms entre atualizações: o mesmo ritmo do app SS LED
+function embaralha(a,evita){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(a.length>1&&a[0]===evita){const j=1+Math.floor(Math.random()*(a.length-1));[a[0],a[j]]=[a[j],a[0]]}return a}
+const listaDoPlayer=()=>P.lista0||cenasDe(P.pl);
+function geraOrdem(){const n=listaDoPlayer().map(c=>c.nome);return P.def.o==='emb'?embaralha(n,P.cena&&P.cena.nome):n}
+const luzesPlayer=()=>luzes.filter(l=>!parou(l));
+function vetorAtual(l){const k=P.ult.get(l);return k?k.split(',').map(Number):rgbDe(l.cor)}
+function iniciaTrans(c){const t=tempos(c,P.def);P.cena=c;P.de=new Map();P.para=new Map();
+  luzesPlayer().forEach(l=>{const a=vetorAtual(l),k=corNaCena(c,l);P.de.set(l,a);P.para.set(l,k?rgbDe(k):a);if(k)l.cena={...k}});
+  P.tr=t.r*1000*P.fator;P.est=t.e*1000*P.fator;P.fase='trans';P.t0=performance.now();listaCenas()}
+function proxima(){const nomes=new Set(listaDoPlayer().map(c=>c.nome));if(!nomes.size){para();msg('A playlist ficou sem cenas.');return}
+  for(let tentou=0;tentou<=P.ordem.length;tentou++){P.i++;if(P.i>=P.ordem.length){P.ordem=geraOrdem();P.i=0}
+    const c=listaDoPlayer().find(x=>x.nome===P.ordem[P.i]);if(c){iniciaTrans(c);return}}
+  P.ordem=geraOrdem();P.i=0;iniciaTrans(listaDoPlayer().find(x=>x.nome===P.ordem[0]))}
+function manda(l,v){if(!l.ch||l.rec||P.ocup.has(l))return;   // se a luz ainda não terminou o último, pula este passo: nada acumula
+  const r=v.map(x=>Math.max(0,Math.min(100,Math.round(x)))),k=r.join();if(P.ult.get(l)===k)return;
+  P.ocup.add(l);P.ult.set(l,k);
+  fila(l,()=>prazo(l.ch.writeValueWithoutResponse(quadro(8,0,0,0,...r)),2000,'envio'))
+    .then(()=>{l.cor={m:'rgb',v:r,b:soma(r)};l.tempo=0},()=>P.ult.delete(l)).finally(()=>P.ocup.delete(l))}
+function tique(){if(!P.toca)return;const agora=performance.now(),dt=agora-P.t0;
+  if(P.fase==='trans'){const f=P.tr?Math.min(1,dt/P.tr):1;
+    P.para.forEach((b,l)=>{if(!luzes.includes(l)||parou(l))return;const a=P.de.get(l);manda(l,capa(a&&b?a.map((x,i)=>x+(b[i]-x)*f):b||a||[0,0,0,0,0]))});
+    if(f>=1){P.fase='est';P.t0=agora}}
+  else{P.para.forEach((b,l)=>{if(luzes.includes(l)&&!parou(l)&&b)manda(l,capa(b))});   // luz que voltou ou trava que mudou
+    if(dt>=P.est)proxima()}
+  barra()}
+function toca(nome,op={}){const def=op.def||plDef(nome);if(!def){msg('Playlist não encontrada.');return}
+  const lista=op.lista||cenasDe(def.nome);if(!lista.length){msg(`A playlist “${def.nome}” ainda não tem cenas. Toque em ✎ para escolher as cenas dela.`);return}
+  if(!luzes.length){msg('Adicione as luzes antes de tocar uma playlist.');return}
+  Object.assign(P,{toca:true,pl:def.nome,def,prev:!!op.prev,fator:op.prev?.2:1,lista0:op.lista||null,cena:null});
+  P.ordem=geraOrdem();P.i=0;P.ult.clear();P.ocup.clear();msg('');
+  iniciaTrans(lista.find(c=>c.nome===P.ordem[0]));if(!P.timer)P.timer=setInterval(tique,PASSO);listaPls()}
+function retoma(){if(!P.pl||!P.def)return;if(!P.lista0&&!plDef(P.pl)){para();return}
+  P.toca=true;P.ult.clear();const c=P.cena&&listaDoPlayer().find(x=>x.nome===P.cena.nome);
+  if(c)iniciaTrans(c);else{P.ordem=geraOrdem();P.i=0;iniciaTrans(listaDoPlayer().find(x=>x.nome===P.ordem[0]))}
+  if(!P.timer)P.timer=setInterval(tique,PASSO);listaPls()}
+function pausa(){if(!P.toca)return;P.toca=false;clearInterval(P.timer);P.timer=0;
+  luzes.forEach(l=>{const k=P.ult.get(l);if(k){const v=k.split(',').map(Number);l.cor={m:'rgb',v,b:soma(v)}}});
+  if(P.prev){P.prev=false;P.lista0=null;P.pl=null;P.cena=null}listaPls();listaCenas()}
+function para(){pausa();P.pl=null;P.cena=null;P.lista0=null;P.prev=false;listaPls();listaCenas()}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function barra(){const pb=$('pb');pb.classList.toggle('toca',P.toca);pb.classList.toggle('prev',P.prev);
+  $('pbp').textContent=P.toca?'❚❚':'▶';$('pbp').setAttribute('aria-label',P.toca?'Pausar':'Tocar');$('pbn').disabled=!P.pl&&!$('pbl').value;
+  if(!P.pl||!P.cena){$('pbc').textContent='Player parado';$('pbt').textContent=nomesPl().length?'Escolha uma playlist e toque ▶':'Crie uma playlist em “＋ Nova playlist”';$('pbg').firstChild.style.width='0';return}
+  const tot=P.tr+P.est,dt=performance.now()-P.t0,feito=P.fase==='trans'?dt:P.tr+dt;
+  const prox=P.def.o==='emb'&&P.i+1>=P.ordem.length?'(sorteio)':P.ordem[(P.i+1)%P.ordem.length];
+  $('pbc').textContent=(P.toca?'':'Pausado · ')+P.pl+(P.prev?' (pré-visualização)':'')+' · '+P.cena.nome;
+  $('pbt').textContent=P.toca?`${P.fase==='trans'?'Transição':'Estática'} · troca em ${mmss(tot-feito)} · depois: ${prox}`:'Toque ▶ para continuar. Mexer numa cor ou cena pausa o player.';
+  $('pbg').firstChild.style.width=(tot?Math.min(100,feito/tot*100):100)+'%'}
+$('pbp').onclick=()=>{if(P.toca)pausa();else if(P.pl&&(!$('pbl').value||$('pbl').value===P.pl))retoma();else if($('pbl').value)toca($('pbl').value);else msg('Escolha uma playlist.')};
+$('pbn').onclick=()=>{if(!P.pl){if($('pbl').value)toca($('pbl').value);return}if(!P.toca){P.toca=true;P.ult.clear();if(!P.timer)P.timer=setInterval(tique,PASSO)}proxima();listaPls()};
+$('pbl').onchange=()=>{const n=$('pbl').value;if(n&&P.toca&&n!==P.pl)toca(n);else barra()};
+listaCenas();listaPls();
 // ---- cenas em todos os aparelhos com o mesmo código
 const BANCO='https://painel-luzes-default-rtdb.firebaseio.com';
 const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -317,7 +576,7 @@ const corOk=c=>!c||typeof c!=='object'?null:c.m==='cct'&&int(c.k,2800,10000)&&in
 const curta=c=>c.m==='cct'?`k${c.k}.${c.b}`:`h${c.h}.${c.s}.${c.b}`;
 const longa=v=>{if(typeof v!=='string')return null;let m=/^k(\d+)\.(\d+)$/.exec(v);if(m)return corOk({m:'cct',k:+m[1],b:+m[2]});
   m=/^h(\d+)\.(\d+)\.(\d+)$/.exec(v);return m?corOk({m:'hsi',h:+m[1],s:+m[2],b:+m[3]}):null};
-function pacote(c){const o={Frente:c.Frente,Fundo:c.Fundo};if(c.luzes){o.l={};for(const[k,v]of Object.entries(c.luzes))o.l[k]=curta(v)}
+function pacote(c){const o={Frente:c.Frente,Fundo:c.Fundo};if(c.luzes){o.l={};for(const[k,v]of Object.entries(c.luzes))o.l[k]=curta(v)}if(c.p&&Object.keys(c.p).length)o.p=c.p;
   let j=JSON.stringify(o);if(j.length>300){delete o.Frente;delete o.Fundo;j=JSON.stringify(o)}return j.length<=300?j:null}
 async function pede(url,op){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
   try{const r=await fetch(url,{...op,signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('resposta '+r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -336,7 +595,9 @@ async function troca1(){
     const Frente=corOk(j&&j.Frente),Fundo=corOk(j&&j.Fundo);let lz=null;
     if(j&&j.l&&typeof j.l==='object'){lz={};for(const[k,v]of Object.entries(j.l)){const c=k.length<=64&&longa(v);if(c)lz[k]=c}if(!Object.keys(lz).length)lz=null}
     if(!Frente&&!Fundo&&!lz)continue;
-    const c={nome:r.n,Frente,Fundo,...(lz?{luzes:lz}:{}),t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
+    let pl=null;if(j.p&&typeof j.p==='object'){pl={};for(const[k,v]of Object.entries(j.p)){const t=x=>x===null||(Number.isFinite(x)&&x>=0&&x<=3600);
+      if(typeof k==='string'&&k.length<=40&&(v===0||(Array.isArray(v)&&v.length===2&&t(v[0])&&t(v[1]))))pl[k]=v}if(!Object.keys(pl).length)pl=null}
+    const c={nome:r.n,Frente,Fundo,...(lz?{luzes:lz}:{}),...(pl?{p:pl}:{}),t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
   salvaLocal();if(mudou){salvaExtras();aplicaExtras()}
   const manda={};
   for(const c of cenas)if(c.t>0&&c.t>(visto[c.nome]??-1)){const j=pacote(c);if(j)manda[(await hash(c.nome)).slice(0,32)]={n:c.nome,t:c.t,j};else console.warn('cena grande demais para o banco:',c.nome)}
@@ -355,13 +616,13 @@ async function sincroniza(entrando){
   }while(deNovo&&codigo)})();
   try{await ocupado}finally{ocupado=null}
 }
-function telaCodigo(){$('nf').hidden=!!codigo;$('na').hidden=!codigo;$('nm').textContent=codigo;
+function telaCodigo(){$('nf').hidden=!!codigo;$('na').hidden=!codigo;$('nm').textContent=codigo;$('sincb').textContent=codigo?'☁ '+codigo:'☁ Sincronizar';$('sincb').classList.toggle('on',!!codigo);
   if(!codigo)$('ne').textContent='Digite o mesmo código em outro aparelho para ver as mesmas cenas, cores, nomes das luzes e Frente/Fundo. Quem souber o código pode mudar ou apagar as cenas.'}
 $('nf').onsubmit=e=>{e.preventDefault();const c=arruma($('nc').value);
   if(c.length<8){$('ne').textContent='Use pelo menos 8 caracteres, e nada fácil de adivinhar.';return}
   codigo=c;guarda.set('codigo',c);$('nc').value='';telaCodigo();$('ne').textContent='Buscando cenas…';sincroniza(true)};
 $('ns').onclick=()=>{codigo='';guarda.set('codigo','');telaCodigo()};
-$('nu').hidden=!BANCO;telaCodigo();sincroniza();
+$('sincb').hidden=!BANCO;$('sincb').onclick=()=>{telaCodigo();$('sincd').showModal()};$('sincx').onclick=()=>$('sincd').close();telaCodigo();sincroniza();
 addEventListener('online',()=>sincroniza());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincroniza()});
 setInterval(()=>{if(!document.hidden)sincroniza()},60000);
 function bluetoothFalso(){          // ?demo: mesmas mensagens da luz real
@@ -370,11 +631,12 @@ function bluetoothFalso(){          // ?demo: mesmas mensagens da luz real
     const c=new EventTarget();c.startNotifications=async()=>c;
     const manda=(...q)=>setTimeout(()=>{c.value=new DataView(quadro(...q).buffer);c.dispatchEvent(new Event('characteristicvaluechanged'))},60);
     d.cor=[100,1,0x3a,99];d.w=[2,0x10,0xcc,0];d.modo=0x83;d.n=0;d.ultimo='';
-    c.writeValueWithoutResponse=async q=>{if(!d.ligada)throw Error('desconectada');const b=[...q];
+    c.writeValueWithoutResponse=async q=>{if(!d.ligada||!d.con)throw Error('desconectada');const b=[...q];if(d.mudo)return;
       if(b[1]===1)manda(1,0,0,0,d.bat,d.modo,2,1,0,0,0);
       else if(b[1]===2)manda(2,...d.w);
       else if(b[1]===6){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.w=b.slice(5,9);d.modo=0x81;manda(6,1)}
       else if(b[1]===3)manda(3,...d.cor);
+      else if(b[1]===8){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.rgb=b.slice(5,10);d.modo=0x84;manda(8,1)}
       else if(b[1]===7){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.cor=b.slice(5,9);d.modo=0x83;manda(7,1)}};
     return{id:'demo'+k,name:N[k]||'Luz '+(k+1),gatt:{get connected(){return d.con&&d.ligada},connect:async()=>{if(!d.ligada)throw Error('fora de alcance');d.con=true;return{getPrimaryService:async()=>({getCharacteristic:async()=>c})}},disconnect(){d.con=false}}}}};
 }
@@ -395,7 +657,7 @@ function coresGuardadas(){if(!temCores())return PADRAO.map(c=>({...c}));
     .filter(Boolean).sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n)).map(({o,...c})=>c)}
 let cores=coresGuardadas();
 function mistura(a,b,f){f=Math.min(1,Math.max(0,f));return'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('')}
-function tom(c){return c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`}
+function tom(c){if(c.m==='rgb'){const v=c.v,m=Math.max(1,...v),w=v[3]+v[4],z=x=>Math.round(Math.min(255,x/m*255));return`rgb(${z(v[0]+w*.9)},${z(v[1]+w*.8)},${z(v[2]+v[3]*.9+v[4]*.4)})`}return c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`}
 function listaCores(){
   const bota=c=>{const b=document.createElement('button');b.textContent=c.n;b.style.background=tom(c);
     b.onclick=()=>{modo=c.m;if(c.m==='cct')$('ke').value=c.k;else{$('ma').value=c.h;$('sa').value=c.s}$('br').value=c.b;aplica()};return b};
@@ -416,11 +678,11 @@ function aplicaExtras(){                       // chegou algo de outro aparelho
   if(editando>=0)atrasado=true;else{cores=coresGuardadas();listaCores()}
   let g=false;luzes.forEach(l=>{l.q('.n').textContent=l.nome();const v=leExtra('§luz:'+l.chave);
     if(v&&(v.g==='Frente'||v.g==='Fundo')&&v.g!==l.grupo){l.grupo=v.g;g=true;atualiza(l)}});
-  ordena();if(luzes.length)alvo();if(g)espelha()}
+  ordena();if(luzes.length)alvo();if(g)espelha();listaPls()}
 // ---- ordem dos cartões (vai junto com o nome da luz, pelo código)
 const posDe=l=>{const p=(l.cfg?l.cfg():{}).p;return Number.isFinite(p)?p:1e6+luzes.indexOf(l)};
 function ordena(){const ant=luzes.map(l=>l.chave).join();luzes.sort((a,b)=>posDe(a)-posDe(b));
-  luzes.forEach(l=>$('g').append(l.el));$('dicarr').hidden=luzes.length<2;if(luzes.map(l=>l.chave).join()!==ant&&luzes.length)alvo()}
+  luzes.forEach(l=>$('g').append(l.el));if(luzes.map(l=>l.chave).join()!==ant&&luzes.length)alvo()}
 function guardaOrdem(){let mudou=false;luzes.forEach((l,i)=>{if(poeExtra(l.ek,{...l.cfg(),p:i}))mudou=true});if(mudou)sincroniza()}
 function arrastavel(l){const el=l.el;let t=0,x0,y0,arr=false,id=null,soltou=0;
   const cancela=()=>{clearTimeout(t);t=0};
@@ -440,7 +702,7 @@ function arrastavel(l){const el=l.el;let t=0,x0,y0,arr=false,id=null,soltou=0;
 // ---- informações de cada luz
 let infoDe=null;
 const quando=d=>{if(!d)return'—';const s=Math.round((Date.now()-d)/1000);return hora(d)+(s<60?' (agora há pouco)':s<3600?` (há ${Math.round(s/60)} min)`:` (há ${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min)`)};
-const corTexto=c=>!c?'—':c.m==='cct'?`Branco ${c.k}K, brilho ${c.b}%`:`Cor ${c.h}°, saturação ${c.s}%, brilho ${c.b}%`;
+const corTexto=c=>!c?'—':c.m==='rgb'?`Modo 5 LEDs (player): vermelho ${c.v[0]}, verde ${c.v[1]}, azul ${c.v[2]}, frio ${c.v[3]}, quente ${c.v[4]}`:c.m==='cct'?`Branco ${c.k}K, brilho ${c.b}%`:`Cor ${c.h}°, saturação ${c.s}%, brilho ${c.b}%`;
 function abreInfo(l){infoDe=l;mostraInfo();$('info').showModal()}
 function mostraInfo(){const l=infoDe;if(!l)return;const d=l.dev,r=l.resp,sg=sinal[d.id],e=estado(l),
     modelo=/^ST40CRGB/.test(d.name||'')?'Sutefoto T40C RGB':/T40C/.test(d.name||'')?'Sutefoto T40C':'—';
@@ -454,7 +716,7 @@ function mostraInfo(){const l=infoDe;if(!l)return;const d=l.dev,r=l.resp,sg=sina
     ['Última leitura',quando(l.ok)],
     ['Histórico',l.queda||'sem mudança desde que foi aberto'],
     ['Cor agora',corTexto(l.cor)+(l.quer?' (enviando: '+corTexto(l.quer)+')':'')],
-    ['Modo informado pela luz',r?(r.cct?'branco (CCT)':'cor (HSI)'):'—'],
+    ['Modo informado pela luz',r?({0x81:'branco (CCT)',0x83:'cor (HSI)',0x84:'5 LEDs (RGBCW)'}[r.modo]||'código '+r.modo):'—'],
     ['Última troca de cor',l.tempo?(l.tempo/1000).toFixed(2).replace('.',',')+' s até a luz confirmar':'nenhuma ainda'],
     ['Conexão',l.ch&&d.gatt.connected?'conectada desde '+quando(l.desde):'desconectada'+(l.falhas?' · tentando de novo':'')],
     ['Reconexões',String(Math.max(0,(l.conexoes||0)-1))],
@@ -475,9 +737,18 @@ document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=async()=>{const t
   try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selecionado'}
   setTimeout(()=>b.textContent='Copiar',2500)});
 const lembra=!!(navigator.bluetooth&&navigator.bluetooth.getDevices&&window.BluetoothDevice&&'watchAdvertisements' in BluetoothDevice.prototype);
+$('ver').textContent='v'+VERSAO;$('ver').title='Versão do painel';
+let versaoNova=null;
+async function confereVersao(){if(location.search.includes('demo'))return;
+  try{const t=await(await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();
+    const v=(t.match(/const VERSAO='([^']+)'/)||[])[1];
+    if(v&&v!==VERSAO&&v!==versaoNova){versaoNova=v;$('avn').querySelector('p').innerHTML=`<b>Tem versão nova do painel (${v}).</b> Esta aba está na ${VERSAO}.`;$('avn').hidden=false}}catch(e){}}
+$('avna').onclick=()=>{location.href=location.pathname+'?v='+encodeURIComponent(versaoNova||Date.now())};
+confereVersao();setInterval(confereVersao,5*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereVersao()});
 $('estflags').textContent=!navigator.bluetooth?'Este navegador não tem Bluetooth.':lembra?'Neste aparelho: as duas opções estão ligadas.':'Neste aparelho: '+(navigator.bluetooth.getDevices?'falta a segunda opção.':'falta ativar as opções.');
 $('avf').hidden=DEMO||!navigator.bluetooth||lembra||guarda.get('avisoFlags')==='1';
-$('avv').onclick=()=>$('flags').scrollIntoView({behavior:'smooth'});
+$('avv').onclick=()=>{$('eng').click();setTimeout(()=>$('flags').scrollIntoView({behavior:'smooth'}),60)};
 $('avo').onclick=()=>{guarda.set('avisoFlags','1');$('avf').hidden=true};
 let editando=-1;
 const campoE=()=>{const t=$('et').value;document.querySelectorAll('#ec .ehsi,#ec .ecct').forEach(e=>e.hidden=!e.classList.contains('e'+t))};
