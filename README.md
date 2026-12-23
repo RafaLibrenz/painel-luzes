@@ -8,34 +8,70 @@
 
 ---
 
-**Palco Aceso** é um painel no celular para controlar as luzes **Sutefoto T40C** que a banda usa no palco: duas na frente e duas no fundo, presas no alto. O app da fábrica não mostra a bateria. O Palco Aceso mostra, e avisa quando alguma luz começa a descarregar, antes que ela apague no meio do show.
+**Palco Aceso** é um painel no navegador para controlar as luzes **Sutefoto T40C** que a banda usa no palco: duas na frente e duas no fundo, presas no alto. O app da fábrica não mostra a bateria. O Palco Aceso mostra, avisa quando alguma luz começa a descarregar, e ainda toca cenas e playlists de luz durante o show.
 
 ## O que ele faz
 
-- **Bateria de cada luz**, em números grandes (100, 75, 50, 25), com aviso quando o nível cai. O cartão fica amarelo e depois vermelho, e o vermelho pisca até alguém tocar em "Já cuidei".
-- **Cores e brancos**: botões prontos e um ajuste fino de cor, saturação e brilho, com botões de − e + para mudar de 1 em 1.
-- **Frente, Fundo, Todas ou uma luz só**: muda a cor de um grupo inteiro ou de uma luz específica.
-- **Cenas**: guardam a cor de cada luz e voltam tudo com um toque.
-- **Código das cenas**: quem digita o mesmo código em outro celular vê as mesmas cenas, cores, nomes das luzes e grupos.
-- **Configurações** (⚙): aviso sonoro, que vem desligado, e um editor para criar, mudar e reordenar as cores.
+### As luzes
+
+- **Bateria de cada luz**, com aviso quando o nível cai. O cartão fica amarelo e depois vermelho, e pisca até alguém tocar em "Já cuidei".
+- **Cor atual de cada luz** num quadrado no cartão. Nos brancos aparece a temperatura, como "2800K".
+- **Reconexão automática**: se uma luz desligar ou sair do alcance, o painel tenta de novo sozinho e devolve a cor que ela tinha.
+- **Grupos**: por padrão Frente e Fundo. No ✎ de cada luz dá para mudar o nome dela, trocar o grupo e criar, renomear ou apagar grupos.
+
+### Cores
+
+- **Botões prontos** de cores e brancos, e um **ajuste fino** de cor, saturação e potência, com − e + para mudar de 1 em 1.
+- **Mandar para** um grupo, para todas ou para uma luz só. As luzes escolhidas ficam com a borda destacada.
+- **Limite de 85%**: acima disso a luz esquenta. O painel para em 85% e, se você insistir, pergunta se quer liberar. Dá para desligar o limite nas configurações.
+
+### Cenas e playlists
+
+- **Cenas** guardam a cor de cada luz e voltam tudo com um toque. Aparecem em grade, com uma faixa de cor por grupo, o nome inteiro e o número do atalho.
+- **Playlists** tocam cenas em sequência ou embaralhadas, com tempo de cena e de transição. Cada cena pode ter tempos específicos, e a ordem se muda com ↑ ↓. Tocar numa playlist já começa a tocar.
+- **TAP**: toque no ritmo da música e a playlist passa a trocar de cena a cada 1, 2, 4, 8 ou 16 batidas. O ✕ volta aos tempos da playlist.
+- **Branco do show**: um branco ajustado para o show de hoje, no topo da tela. As cenas que usam "Branco do show" mudam todas juntas quando você ajusta a temperatura ou a potência, até a que está tocando. Vale só para aquele aparelho, porque cada palco pede um branco.
+
+### Durante o show
+
+- **Modo Show**: esconde tudo que edita ou apaga e deixa só os comandos de tocar. **Montagem** mostra tudo de volta.
+- **BLACKOUT** apaga todas as luzes, e o segundo toque devolve o que estava.
+- **FLASH**: enquanto você segura, todas ficam em branco forte. Ao soltar, voltam.
+- **↶ Desfazer** volta as luzes ao que estavam antes do último comando.
+- **Atalhos de teclado**:
+
+  | Tecla | O que faz |
+  |---|---|
+  | Espaço | Tocar ou pausar a playlist |
+  | → | Próxima cena |
+  | 1 a 9 | Chamar uma cena |
+  | B | Blackout, e de novo para voltar |
+  | F (segure) | Flash |
+  | T | TAP |
+  | Ctrl+Z | Desfazer |
+
+### Compartilhar
+
+- **☁ Sincronizar**: quem usa o mesmo código em outro aparelho vê as mesmas cenas, playlists, cores, nomes das luzes e grupos.
+- **Arquivo**: em ⚙, exporte as cenas, playlists, cores e grupos para um arquivo, ou importe de outro aparelho, juntando com as atuais ou substituindo tudo.
 
 ## Como usar
 
 1. Abra o link no **Chrome do Android** ou do computador, com o Bluetooth ligado.
 2. Ligue as luzes e feche o app SS LED, porque cada luz aceita só uma conexão por vez.
 3. Toque em **Adicionar luz** uma vez para cada luz.
-4. Toque no nome de cada luz para dar um nome a ela, e em **⇄** para trocar entre Frente e Fundo.
+4. Toque no **✎** de cada luz para dar um nome e escolher o grupo.
 
 Para o Chrome reconectar sozinho às luzes que você já adicionou, ative estas duas opções em `chrome://flags` e reinicie o Chrome:
 
 - `#enable-web-bluetooth-new-permissions-backend`
 - `#enable-experimental-web-platform-features`
 
-Para experimentar sem as luzes, abra [o modo demonstração](https://rafalibrenz.github.io/palco-aceso/?demo), que tem quatro luzes simuladas.
+Para experimentar sem as luzes, abra [o modo demonstração](https://rafalibrenz.github.io/palco-aceso/?demo), que tem quatro luzes simuladas. Nada do que você faz na demonstração é sincronizado.
 
 ## Limites
 
-- Funciona no Chrome do Android e no computador. No iPhone não funciona, porque o Safari não tem Bluetooth na web.
+- Funciona no Chrome do Android e do computador. No iPhone não funciona, porque o Safari não tem Bluetooth na web.
 - A luz informa o nível de bateria em degraus de 25%, e não informa se está carregando.
 
 ---
