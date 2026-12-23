@@ -21,7 +21,7 @@
 
 ## Como usar
 
-1. Abra o link no **Chrome do Android**, com o Bluetooth ligado.
+1. Abra o link no **Chrome do Android** ou do computador, com o Bluetooth ligado.
 2. Ligue as luzes e feche o app SS LED, porque cada luz aceita só uma conexão por vez.
 3. Toque em **Adicionar luz** uma vez para cada luz.
 4. Toque no nome de cada luz para dar um nome a ela, e em **⇄** para trocar entre Frente e Fundo.
