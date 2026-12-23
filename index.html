@@ -195,7 +195,8 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div class="bt"><button type="button" id="evolta">Cancelar</button><button class="p">Salvar</button></div></form>
 <div id="lc"></div><div class="bt"><button id="nova" class="p">Nova cor</button><button id="padrao">Voltar às cores originais</button></div>
 <h2>Cenas e playlists em arquivo</h2><p>Guarde uma cópia das cenas, playlists, cores e grupos, ou traga de outro aparelho ou de alguém que montou para você. Com ☁ Sincronizar ligado, o que você importar vai para os outros aparelhos também.</p>
-<div class="bt"><button type="button" id="exp">Exportar para arquivo</button><button type="button" id="imp">Importar de arquivo</button></div><input type="file" id="impf" accept=".json,application/json" hidden>
+<div class="bt"><button type="button" id="exp">Exportar para arquivo</button><button type="button" id="imp">Importar de arquivo</button></div>
+<p>Para começar com algo pronto: cenas e playlists de entrada, balada, rock, pop, fala entre músicas e fim de música, com a frente no “Branco do show”.</p><div class="bt"><button type="button" id="kit">Carregar as cenas do kit do iluminador</button></div><input type="file" id="impf" accept=".json,application/json" hidden>
 <h2 id="flags">Para o Chrome lembrar as luzes</h2>
 <p id="estflags"></p>
 <p>Sem isto, cada vez que abrir o painel, vai precisar tocar em “Adicionar luz” de novo. Só funciona no Chrome. O Chrome não abre esses endereços por link: toque em <b>Copiar</b>, cole na barra de endereço e mude a opção para <b>Enabled</b>.</p>
@@ -230,7 +231,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><button id="tg">Ajuste fino ▾</button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.23-6';
+const VERSAO='2026.12.23-7';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
@@ -992,14 +993,19 @@ function aplicaImporte(tudo){const d=importe;importe=null;$('dimp').close();if(!
   const gs=grupos(),novos=d.grupos.filter(g=>!gs.some(x=>x[0]===g[0]));if(novos.length)poeExtra('§grupos',[...gs,...novos].slice(0,8));
   if(P.pl&&!plDef(P.pl))para();salvaLocal();alvo();sincroniza();msg(`Importado: ${d.cenas.length} cenas e ${d.pls.length} playlists.`)}
 $('exp').onclick=exporta;$('imp').onclick=()=>$('impf').click();
+// Kit do iluminador: cenas e playlists prontas, com a frente no "Branco do show"
+const KIT="{\"app\":\"palco-aceso\",\"versao\":1,\"sobre\":\"Kit do iluminador: frente no Branco do show (ajuste no topo do painel) e fundo fazendo o clima. Cenas 'Tudo...' pintam o palco inteiro.\",\"cenas\":[{\"nome\":\"Entrada · frente acesa, fundo roxo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":270,\"s\":100,\"b\":35},\"p\":{\"Entrada do show\":[null,null,0]}},{\"nome\":\"Entrada · frente acesa, fundo azul-noite\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":30},\"p\":{\"Entrada do show\":[null,null,1]}},{\"nome\":\"Fala entre músicas\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"cct\",\"k\":2800,\"b\":0}},{\"nome\":\"Balada · fundo âmbar\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":32,\"s\":100,\"b\":40},\"p\":{\"Balada\":[null,null,0]}},{\"nome\":\"Balada · fundo vinho\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":340,\"s\":100,\"b\":35},\"p\":{\"Balada\":[null,null,1]}},{\"nome\":\"Balada · fundo azul suave\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":215,\"s\":85,\"b\":35},\"p\":{\"Balada\":[null,null,2]}},{\"nome\":\"Balada · fundo âmbar quente\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":22,\"s\":100,\"b\":45},\"p\":{\"Balada\":[null,null,3]}},{\"nome\":\"Rock · fundo vermelho\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,0]}},{\"nome\":\"Rock · fundo laranja\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":22,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,1]}},{\"nome\":\"Rock · fundo branco frio\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"cct\",\"k\":6500,\"b\":60},\"p\":{\"Rock\":[null,null,2]}},{\"nome\":\"Rock · fundo magenta\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":315,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,3]}},{\"nome\":\"Pop · fundo ciano\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":185,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,0]}},{\"nome\":\"Pop · fundo rosa\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":320,\"s\":90,\"b\":60},\"p\":{\"Pop colorido\":[null,null,1]}},{\"nome\":\"Pop · fundo verde-limão\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":95,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,2]}},{\"nome\":\"Pop · fundo amarelo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":50,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,3]}},{\"nome\":\"Pop · fundo roxo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":275,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,4]}},{\"nome\":\"Tudo vermelho (clímax)\",\"Frente\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":60},\"Fundo\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":80}},{\"nome\":\"Tudo azul (momento íntimo)\",\"Frente\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":25},\"Fundo\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":45}},{\"nome\":\"Fim de música · tudo forte\",\"Frente\":{\"m\":\"cct\",\"k\":4500,\"b\":60},\"Fundo\":{\"m\":\"hsi\",\"h\":30,\"s\":100,\"b\":85}},{\"nome\":\"Agradecimento · branco geral\",\"Frente\":{\"m\":\"cct\",\"k\":3200,\"b\":40},\"Fundo\":{\"m\":\"cct\",\"k\":3200,\"b\":40}}],\"playlists\":[{\"nome\":\"Entrada do show\",\"e\":30,\"r\":25,\"o\":\"seq\"},{\"nome\":\"Balada\",\"e\":25,\"r\":15,\"o\":\"seq\"},{\"nome\":\"Rock\",\"e\":4,\"r\":1,\"o\":\"emb\"},{\"nome\":\"Pop colorido\",\"e\":6,\"r\":2,\"o\":\"emb\"}]}";
+function abreImporte(d,titulo,origem){importe=d;$('dimpt').textContent=titulo;
+  $('dimpd').textContent=`${origem} tem ${d.cenas.length} cenas e ${d.pls.length} playlists`+(d.cores.length?` e ${d.cores.length} cores`:'')+'. Os nomes e grupos das luzes deste aparelho não mudam.';
+  $('cfg').close();$('dimp').showModal()}
 $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f)return;const d=leImporte(await f.text());
-  if(!d){alert('Esse arquivo não é de cenas do Palco Aceso.');return}importe=d;
-  $('dimpd').textContent=`O arquivo tem ${d.cenas.length} cenas e ${d.pls.length} playlists`+(d.cores.length?` e ${d.cores.length} cores`:'')+'. Os nomes e grupos das luzes deste aparelho não mudam.';
-  $('cfg').close();$('dimp').showModal()};
+  if(!d){alert('Esse arquivo não é de cenas do Palco Aceso.');return}abreImporte(d,'Importar cenas e playlists','O arquivo')};
+$('kit').onclick=()=>abreImporte(leImporte(KIT),'Kit do iluminador','O kit');
 $('dimpj').onclick=()=>aplicaImporte(false);$('dimps').onclick=()=>{if(confirm('Substituir tudo? As cenas e playlists que não estão no arquivo serão apagadas'+(codigo?' em todos os aparelhos com o código.':'.')))aplicaImporte(true)};
 $('dimpx').onclick=$('dimpv').onclick=()=>{importe=null;$('dimp').close()};
 listaCores();mostraLimite();
 (async()=>{
+  if(DEMO&&localStorage.getItem('demo:cenas')===null){importe=leImporte(KIT);aplicaImporte(true);msg('')}
   if(DEMO){$('avd').hidden=false;document.querySelector('header').append($('avd'));for(let i=0;i<4;i++)await adiciona(await bt.requestDevice({}))}
   if(bt&&bt.getDevices)try{for(const d of await bt.getDevices())await adiciona(d,true)}catch{}
   for(;;){await rodada();const n=luzes.length;for(let t=0;t<CICLO&&luzes.length===n;t+=250)await espera(250)}

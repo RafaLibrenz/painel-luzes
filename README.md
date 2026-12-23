@@ -53,6 +53,7 @@
 ### Compartilhar
 
 - **☁ Sincronizar**: quem usa o mesmo código em outro aparelho vê as mesmas cenas, playlists, cores, nomes das luzes e grupos.
+- **Kit do iluminador**: em ⚙, um botão carrega 20 cenas e 4 playlists prontas (entrada, balada, rock, pop, fala entre músicas, fim de música), com a frente no Branco do show. A demonstração já começa com elas.
 - **Arquivo**: em ⚙, exporte as cenas, playlists, cores e grupos para um arquivo, ou importe de outro aparelho, juntando com as atuais ou substituindo tudo.
 
 ## Como usar
