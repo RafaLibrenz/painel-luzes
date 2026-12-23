@@ -33,6 +33,12 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 #ce{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#ce div{display:flex;gap:2px}#ce .ap{flex:1;min-width:0;overflow-wrap:anywhere;background:#3d4a7a}#ce .de{padding:0;width:44px}
 @keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
 @keyframes piscaL{0%,49%{background:#ff8a1f;color:#151515}50%,100%{background:#4f2600;color:#fff}}.c.pisca.warn{animation-name:piscaL}
+#br{background:linear-gradient(90deg,transparent 0 var(--lim,85%),rgba(196,22,28,.55) var(--lim,85%) 100%);border-radius:10px}
+#lib{margin-top:8px;padding:8px 10px;border-radius:10px;background:#4a1a06;border:1px solid #ff8a1f;color:#ffd9b3;font-size:14px;display:flex;align-items:center;gap:8px}#lib[hidden]{display:none}#lib span{flex:1}#lib button{min-height:40px;font-size:14px}
+.limt{font-size:13px;color:#a9adb7;margin:2px 0 0}
+#trv p{margin:8px 0;color:#e7e8ec;font-size:15px}#trv .bt{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#segura{position:relative;overflow:hidden;background:#5a1a10;touch-action:none;user-select:none;-webkit-user-select:none}#segura i{position:absolute;inset:0;width:0;background:#c4161c;font-style:normal}#segura span{position:relative}
+#segura.enchendo i{width:100%;transition:width 3s linear}
 #vazio{padding:28px 6px;text-align:center;color:#c9ccd3}footer{margin-top:14px;font-size:13px;color:#a9adb7}
 footer h2{font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;color:#f2f2f2;margin:18px 0 6px}footer p{margin:6px 0}
 .flag{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 6px 6px 10px;border-radius:10px;background:#191b21}.flag code{flex:1;min-width:0;overflow-wrap:anywhere;color:#ffe2a8;font-size:13px}.flag button{min-height:40px;font-size:14px;flex:none}
@@ -43,9 +49,16 @@ footer h2{font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;color:#f2f2f2
 </style></head><body>
 <header><h1><img src="logo.svg" alt="" width="34" height="34"><span>Palco <b>Aceso</b></span></h1><button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="info" aria-labelledby="infot"><div class="topo"><h2 id="infot">Luz</h2><button id="infox" aria-label="Fechar">✕</button></div><dl id="infod"></dl><p class="dica">Os dados são do que este painel viu desde que foi aberto.</p></dialog>
+<dialog id="trv" aria-labelledby="trvt"><h2 id="trvt">Brilho acima de <span class="limv">85</span>%</h2>
+<p>Acima de <b><span class="limv">85</span>%</b> as luzes esquentam demais. Use só se for mesmo preciso, e por pouco tempo.</p>
+<p id="trvq"></p>
+<div class="bt"><button type="button" class="p" id="trvn">Manter em <span class="limv">85</span>%</button>
+<button type="button" id="segura"><i></i><span>Segure 3 segundos para liberar por 5 minutos</span></button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
 <h2>Alerta</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
 <p class="dica">Desligado, o cartão só pisca na tela, em laranja com 75% e em vermelho com 50% ou menos, e o celular vibra, se puder.</p><button id="som">Testar som</button>
+<h2>Limite de brilho</h2><div class="li"><label for="climv">Brilho máximo sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
+<p class="dica">Acima disso as luzes esquentam. Para passar do limite é preciso segurar um botão por 3 segundos, e a liberação dura 5 minutos. Vale só para este aparelho.</p>
 <h2>Cores</h2><p class="dica">Os botões de cor do painel. Com o código das cenas aberto, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e Frente/Fundo.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
 <div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
@@ -66,7 +79,7 @@ footer h2{font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;color:#f2f2f2
 <div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
 <div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
 <div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
-<div class="campo "><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"></div>
+<div class="campo "><div class="li"><label for="brn">Brilho</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Brilho" min="0" max="100" step="1" value="50"><p class="limt" id="limt"></p><div id="lib" hidden><span id="libt"></span><button type="button" id="libx">Travar agora</button></div></div>
 </div>
 <h2 style="margin-top:16px">Cenas</h2><div id="ce"></div><button id="sc">Salvar cena (cor de cada luz)</button></section>
 <section id="nu"><h2>Código das cenas</h2>
@@ -149,7 +162,28 @@ const ler=l=>fila(l,async()=>{
     if(!l.cor){l.cor=await troca(l,quadro(cct?2:3),corGuardada,3000).catch(()=>null);espelha()}
     return n}catch(e){solta(l);throw e}
 });
-function pinta(l,c){l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
+// ---- trava de brilho: acima do limite só com liberação (segurar 3 s), que dura 5 min
+let LIM=Math.min(100,Math.max(10,+guarda.get('limite')||85)),liberadoAte=0;const pedidos=new Map();
+const livre=()=>Date.now()<liberadoAte;
+function pinta(l,c){if(c.b>LIM&&!livre()){pedidos.set(l,c);c={...c,b:LIM};pedeLiberacao()}
+  l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
+function pedeLiberacao(){const mx=Math.max(...[...pedidos.values()].map(c=>c.b));
+  $('trvq').textContent=`Você pediu ${mx}%. Por enquanto ${pedidos.size>1?'as luzes ficaram':'a luz ficou'} em ${LIM}%.`;
+  if(+$('br').value>LIM)$('br').value=LIM;mostra();if(!$('trv').open)$('trv').showModal()}
+function mostraLimite(){document.querySelectorAll('.limv').forEach(e=>e.textContent=LIM);$('br').style.setProperty('--lim',LIM+'%');
+  const f=livre();$('lib').hidden=!f;$('limt').textContent=f?'':`Limite: ${LIM}%. Acima disso, a luz esquenta.`;
+  if(f){const s=Math.ceil((liberadoAte-Date.now())/1000);$('libt').textContent=`Acima de ${LIM}% liberado por mais ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}}
+function libera(){liberadoAte=Date.now()+5*60000;const p=[...pedidos];pedidos.clear();$('trv').close();p.forEach(([l,c])=>{if(luzes.includes(l))pinta(l,c)});espelha();mostraLimite()}
+function travaBrilho(){liberadoAte=0;mostraLimite();const altas=luzes.filter(l=>(corDe(l)||{}).b>LIM);
+  altas.forEach(l=>pinta(l,{...corDe(l),b:LIM}));if(+$('br').value>LIM)$('br').value=LIM;espelha();
+  if(altas.length)msg(`Trava ligada. ${altas.map(l=>l.nome()).join(', ')} ${altas.length>1?'baixaram':'baixou'} para ${LIM}%.`)}
+$('trvn').onclick=()=>$('trv').close();
+$('trv').addEventListener('close',()=>{if($('trv').open)return;pedidos.clear();espelha()});   // o aviso de fechar chega depois: se já reabriu, não apaga o pedido novo
+{const b=$('segura');let t=0;const para=()=>{clearTimeout(t);t=0;b.classList.remove('enchendo')};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();para();void b.offsetWidth;b.classList.add('enchendo');t=setTimeout(()=>{para();libera()},3000)});
+  ['pointerup','pointerleave','pointercancel'].forEach(k=>b.addEventListener(k,para));b.addEventListener('contextmenu',e=>e.preventDefault())}
+$('libx').onclick=travaBrilho;
+setInterval(()=>{const f=!$('lib').hidden;if(f&&!livre())travaBrilho();else if(f)mostraLimite()},1000);
 async function envia(l){                       // só a cor mais recente importa
   l.pintando=true;
   try{while(l.quer){const c=l.quer,t0=performance.now();
@@ -171,6 +205,7 @@ function atualiza(l){
   const queda=l.desceu&&(e==='warn'||e==='bad');l.el.className='c '+e+(!l.visto?' pisca':'');l.q('.v').textContent=l.nivel===null||e==='off'?'–':l.nivel+'%';l.q('.s').textContent=l.conf?(e==='off'?'Sem resposta (já vista)':'Esperando o nível subir'):queda?'CAINDO: pode ter parado de carregar':TXT[e];
   l.q('.t').textContent=(l.ok?(e==='off'?'Último nível: '+l.nivel+'%, às ':'Lida às ')+hora(l.ok):'Ainda não lida')+(l.queda?' · '+l.queda:'')+(l.conf?' · você cuidou às '+hora(l.conf):'')+(l.falhas&&e!=='off'?' · tentando de novo':'');
   l.q('.vi').hidden=l.visto;l.q('.se').textContent=l.grupo+' ⇄';
+  const bc=(l.quer||l.cor||{}).b;if(bc>LIM)l.q('.t').textContent+=` · brilho ${bc}%, acima do limite`;
   if(l.quer)l.q('.t').textContent+=' · enviando cor';else if(l.tempo)l.q('.t').textContent+=' · cor em '+(l.tempo/1000).toFixed(1).replace('.',',')+' s';
 }
 async function adiciona(dev,lembrada=false){
@@ -464,9 +499,10 @@ $('eapaga').onclick=()=>{if(confirm('Apagar a cor “'+cores[editando].n+'”?')
 $('evolta').onclick=fechaE;$('nova').onclick=()=>edita(-1);
 $('padrao').onclick=()=>{if(confirm('Voltar às 10 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
 $('csom').onchange=()=>{somLigado=$('csom').checked;guarda.set('som',somLigado?'1':'0');if(somLigado)liga()};
-$('eng').onclick=()=>{$('csom').checked=somLigado;fechaE();$('cfg').showModal()};
+$('climv').value=LIM;$('climv').onchange=()=>{const v=Math.round(+$('climv').value);if(Number.isFinite(v)&&$('climv').value!==''){LIM=Math.min(100,Math.max(10,v));guarda.set('limite',LIM);luzes.forEach(atualiza)}$('climv').value=LIM;mostraLimite()};
+$('eng').onclick=()=>{$('csom').checked=somLigado;$('climv').value=LIM;fechaE();$('cfg').showModal()};
 $('fecha').onclick=()=>$('cfg').close();
-listaCores();
+listaCores();mostraLimite();
 (async()=>{
   if(DEMO)msg('DEMONSTRAÇÃO: luzes simuladas.');
   if(bt&&bt.getDevices)try{for(const d of await bt.getDevices())await adiciona(d,true)}catch{}
