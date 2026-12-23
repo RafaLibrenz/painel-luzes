@@ -34,11 +34,18 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 @keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
 @keyframes piscaL{0%,49%{background:#ff8a1f;color:#151515}50%,100%{background:#4f2600;color:#fff}}.c.pisca.warn{animation-name:piscaL}
 #vazio{padding:28px 6px;text-align:center;color:#c9ccd3}footer{margin-top:14px;font-size:13px;color:#a9adb7}
+footer h2{font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;color:#f2f2f2;margin:18px 0 6px}footer p{margin:6px 0}
+.flag{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 6px 6px 10px;border-radius:10px;background:#191b21}.flag code{flex:1;min-width:0;overflow-wrap:anywhere;color:#ffe2a8;font-size:13px}.flag button{min-height:40px;font-size:14px;flex:none}
+#avf{margin:0 0 10px;padding:12px;border-radius:12px;background:#3b2a05;border:1px solid #f2b705;color:#ffe2a8;font-size:14px}#avf[hidden]{display:none}#avf p{margin:0 0 8px}#avf div{display:flex;gap:6px}#avf button{flex:1;min-height:44px;font-size:14px}
+.c{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}.c.arrasta{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 10px 30px rgba(0,0,0,.6);z-index:2;opacity:.92}
+.a .inf{flex:none;width:44px;font:700 17px Georgia,serif;font-style:italic}
+#info dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}#info dt{color:#a9adb7}#info dd{margin:0;overflow-wrap:anywhere}#info code{color:#ffe2a8;font-size:13px}#info .dica{margin-top:12px}
 </style></head><body>
 <header><h1><img src="logo.svg" alt="" width="34" height="34"><span>Palco <b>Aceso</b></span></h1><button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
+<dialog id="info" aria-labelledby="infot"><div class="topo"><h2 id="infot">Luz</h2><button id="infox" aria-label="Fechar">✕</button></div><dl id="infod"></dl><p class="dica">Os dados são do que este painel viu desde que foi aberto.</p></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
 <h2>Alerta</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
-<p class="dica">Desligado, o cartão só pisca na tela (laranja em 75%, vermelho em 50% ou menos) (e o celular vibra, se puder).</p><button id="som">Testar som</button>
+<p class="dica">Desligado, o cartão só pisca na tela, em laranja com 75% e em vermelho com 50% ou menos, e o celular vibra, se puder.</p><button id="som">Testar som</button>
 <h2>Cores</h2><p class="dica">Os botões de cor do painel. Com o código das cenas aberto, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e Frente/Fundo.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
 <div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
@@ -50,8 +57,10 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 <div class="bt"><button type="button" id="epega">Pegar do painel</button><button type="button" id="eapaga">Apagar</button></div>
 <div class="bt"><button type="button" id="evolta">Cancelar</button><button class="p">Salvar</button></div></form>
 <div id="lc"></div><button id="nova" class="p">Nova cor</button> <button id="padrao">Voltar às cores originais</button></dialog>
+<div id="avf" hidden role="note"><p><b>As luzes não vão ser lembradas neste navegador.</b> Cada vez que abrir o painel, vai precisar tocar em “Adicionar luz” de novo. Para o Chrome reconectar sozinho, ative as duas opções explicadas no fim da página.</p><div><button id="avv">Ver como</button><button id="avo">Agora não</button></div></div>
 <p id="msg" role="status"></p><div id="g"></div>
 <div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.</div>
+<p class="dica" id="dicarr" hidden>Para mudar a ordem dos cartões, segure um cartão e arraste.</p>
 <section id="ctl" hidden><div id="gr"></div><div id="am"></div>
 <div id="aj"><div class="ajt"><span id="ajp"></span><h3>Ajuste fino · <span id="ajg"></span></h3></div>
 <div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
@@ -64,7 +73,14 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 <form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
 <div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
 <p id="ne" role="status"></p></section>
-<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada. O som do alerta vem desligado: ligue na engrenagem ⚙.</footer>
+<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada. O som do alerta vem desligado: ligue na engrenagem ⚙.
+<h2 id="flags">Para o Chrome lembrar as luzes</h2>
+<p>Sem isto, cada vez que abrir o painel, vai precisar tocar em “Adicionar luz” de novo. Só funciona no Chrome. O Chrome não abre esses endereços por link: toque em <b>Copiar</b>, cole na barra de endereço e mude a opção para <b>Enabled</b>.</p>
+<div class="flag"><code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code><button type="button" data-copia>Copiar</button></div>
+<div class="flag"><code>chrome://flags/#enable-experimental-web-platform-features</code><button type="button" data-copia>Copiar</button></div>
+<p>Depois das duas, toque em <b>Relaunch</b> (reiniciar) no rodapé do Chrome e abra o painel de novo.</p>
+<p><b>Atenção:</b> são opções experimentais do Chrome. A segunda liga vários recursos em teste em todos os sites, e algum site pode se comportar diferente. Uma atualização do Chrome pode desligar as opções ou mudar os nomes delas: se as luzes pararem de ser lembradas, confira esta parte de novo. Ative só no aparelho que controla as luzes.</p>
+<p id="estflags"></p></footer>
 <script>
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
@@ -97,10 +113,12 @@ function corGuardada(v){const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLengt
   const n=b[3]*256+b[4];
   return b[1]===2?(n>=2800&&n<=10000?{m:'cct',k:n,b:b[2]}:null):(n<=360&&b[5]<=100?{m:'hsi',h:n,s:b[5],b:b[2]}:null)}
 const confirmou=c=>v=>v.byteLength===5&&v.getUint8(1)===(c.m==='cct'?6:7)&&v.getUint8(2)===1?true:null;
-const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81}};
+const hexa=v=>[...new Uint8Array(v.buffer,v.byteOffset,v.byteLength)].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81,canal:v.getUint8(3),grupo:v.getUint8(4),hex:hexa(v)}};
+const sinal={};   // último anúncio ouvido de cada luz lembrada (força do sinal)
 async function escuta(dev){                    // luz lembrada: o Chrome precisa ouvi-la antes de conectar
   const fim=new AbortController();let ouviu;
-  try{const veio=new Promise(ok=>{ouviu=ok;dev.addEventListener('advertisementreceived',ok)});
+  try{const veio=new Promise(ok=>{ouviu=e=>{sinal[dev.id]={rssi:e.rssi,tx:e.txPower,em:Date.now()};ok()};dev.addEventListener('advertisementreceived',ouviu)});
     await prazo(dev.watchAdvertisements({signal:fim.signal}).then(()=>veio),8000,'sinal da luz')}
   catch(e){console.warn(dev.name,e.message)}
   finally{dev.removeEventListener('advertisementreceived',ouviu);fim.abort()}
@@ -108,11 +126,14 @@ async function escuta(dev){                    // luz lembrada: o Chrome precisa
 async function conecta(l){
   if(l.ch&&l.dev.gatt.connected)return;
   l.ch=null;
-  if(l.lembrada&&l.dev.watchAdvertisements)await escuta(l.dev);
+  let g=null;
+  if(l.lembrada&&l.dev.watchAdvertisements){   // luz lembrada: tenta direto; só espera o sinal dela se não der
+    g=await prazo(l.dev.gatt.connect(),5000,'conexão direta').catch(()=>null);
+    if(!g){solta(l);await escuta(l.dev)}}
   try{
-    const g=await prazo(l.dev.gatt.connect(),12000,'conexão');
+    g=g||await prazo(l.dev.gatt.connect(),12000,'conexão');
     const ch=await prazo(g.getPrimaryService(SVC).then(s=>s.getCharacteristic(CHR)),8000,'serviço');
-    await prazo(ch.startNotifications(),5000,'avisos');l.ch=ch;l.lembrada=false;
+    await prazo(ch.startNotifications(),5000,'avisos');l.ch=ch;l.lembrada=false;l.desde=Date.now();l.conexoes=(l.conexoes||0)+1;
   }catch(e){solta(l);throw e}
 }
 function solta(l){l.ch=null;try{l.dev.gatt.disconnect()}catch{}}
@@ -124,7 +145,7 @@ async function troca(l,envio,le,ms){           // envia e espera a resposta cert
 }
 function fila(l,f){const p=l.fila.then(f);l.fila=p.catch(()=>{});return p}   // um pedido por vez em cada luz
 const ler=l=>fila(l,async()=>{
-  try{await conecta(l);const {n,cct}=await troca(l,PEDIDO,estadoLuz,4000);
+  try{await conecta(l);const r=await troca(l,PEDIDO,estadoLuz,4000),{n,cct}=r;l.resp=r;l.lidas=(l.lidas||0)+1;
     if(!l.cor){l.cor=await troca(l,quadro(cct?2:3),corGuardada,3000).catch(()=>null);espelha()}
     return n}catch(e){solta(l);throw e}
 });
@@ -160,26 +181,30 @@ async function adiciona(dev,lembrada=false){
   const cfg=()=>leExtra(ek)||{};
   if(luzes.some(l=>l.dev.id===dev.id||l.chave===chave)){msg('Essa luz já está no painel.');return}
   const el=document.createElement('section');
-  el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button></div><button class="x" aria-label="Remover do painel">✕</button>';
-  const l={dev,lembrada,el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:cfg().g==='Fundo'||cfg().g==='Frente'?cfg().g:(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
+  el.innerHTML='<button class="n" title="Mudar o nome"></button><div class="v"></div><div class="s"></div><div class="t"></div><div class="a"><button class="se" title="Trocar entre Frente e Fundo"></button><button class="vi">Já cuidei</button><button class="inf" aria-label="Informações da luz" title="Informações">i</button></div><button class="x" aria-label="Remover do painel">✕</button>';
+  const l={dev,lembrada,veioLembrada:lembrada,desdeAdd:Date.now(),el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:cfg().g==='Fundo'||cfg().g==='Frente'?cfg().g:(luzes.filter(x=>x.grupo==='Frente').length<2?'Frente':'Fundo')};
   const nome=()=>cfg().nome||dev.name||'Luz';l.nome=nome;
   l.q('.n').textContent=nome();
   l.q('.n').onclick=()=>{const n=prompt('Nome desta luz (ex.: Frente esquerda)',nome());if(n&&n.trim()){poeExtra(ek,{...cfg(),nome:n.trim().slice(0,40)});l.q('.n').textContent=nome();alvo();sincroniza()}};
   l.q('.se').onclick=()=>{l.grupo=l.grupo==='Frente'?'Fundo':'Frente';poeExtra(ek,{...cfg(),g:l.grupo});atualiza(l);alvo();espelha();sincroniza()};
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
-  l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if(dev.forget)dev.forget().catch(()=>{})}};
-  luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');atualiza(l);alvo();
+  l.q('.inf').onclick=()=>abreInfo(l);l.ek=ek;l.cfg=cfg;arrastavel(l);
+  l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;$('dicarr').hidden=luzes.length<2;if($('info').open&&infoDe===l)$('info').close();if(dev.forget)dev.forget().catch(()=>{})}};
+  luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');ordena();atualiza(l);alvo();
 }
-async function rodada(){           // uma luz por vez
-  for(const l of [...luzes]){
-    if(!luzes.includes(l)||l.pintando)continue;   // mudando de cor: a bateria espera a próxima rodada
+async function rodada(){           // uma luz por vez: o Bluetooth só abre uma conexão de cada vez (testado: juntas fica mais lento)
+  for(const l of [...luzes])await lerUma(l);
+}
+async function lerUma(l){
+  {
+    if(!luzes.includes(l)||l.pintando)return;   // mudando de cor: a bateria espera a próxima rodada
     try{
       const n=await ler(l);
       if(l.nivel!==null&&n<l.nivel)(n<=50?(l.caiu=true,l.pend=0):l.pend=Date.now()),l.queda=`caiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
       if(l.nivel!==null&&n>l.nivel)l.desceu=false,l.visto=true,l.conf=l.pend=0,l.queda=`subiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
       if(l.pend&&Date.now()-l.pend>=CONFIRMA){l.pend=0;l.caiu=true}
       l.nivel=n;l.ok=Date.now();l.falhas=0;if(l.quer&&!l.pintando)envia(l);
-    }catch(e){l.falhas++;console.warn(l.dev.name,e.message)}
+    }catch(e){l.falhas++;l.erros=(l.erros||0)+1;l.ultErro=e.message;console.warn(l.dev.name,e.message)}
     atualiza(l);
   }
 }
@@ -356,7 +381,69 @@ function aplicaExtras(){                       // chegou algo de outro aparelho
   if(editando>=0)atrasado=true;else{cores=coresGuardadas();listaCores()}
   let g=false;luzes.forEach(l=>{l.q('.n').textContent=l.nome();const v=leExtra('§luz:'+l.chave);
     if(v&&(v.g==='Frente'||v.g==='Fundo')&&v.g!==l.grupo){l.grupo=v.g;g=true;atualiza(l)}});
-  if(luzes.length)alvo();if(g)espelha()}
+  ordena();if(luzes.length)alvo();if(g)espelha()}
+// ---- ordem dos cartões (vai junto com o nome da luz, pelo código)
+const posDe=l=>{const p=(l.cfg?l.cfg():{}).p;return Number.isFinite(p)?p:1e6+luzes.indexOf(l)};
+function ordena(){const ant=luzes.map(l=>l.chave).join();luzes.sort((a,b)=>posDe(a)-posDe(b));
+  luzes.forEach(l=>$('g').append(l.el));$('dicarr').hidden=luzes.length<2;if(luzes.map(l=>l.chave).join()!==ant&&luzes.length)alvo()}
+function guardaOrdem(){let mudou=false;luzes.forEach((l,i)=>{if(poeExtra(l.ek,{...l.cfg(),p:i}))mudou=true});if(mudou)sincroniza()}
+function arrastavel(l){const el=l.el;let t=0,x0,y0,arr=false,id=null,soltou=0;
+  const cancela=()=>{clearTimeout(t);t=0};
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('pointerdown',e=>{if(e.button||luzes.length<2)return;x0=e.clientX;y0=e.clientY;id=e.pointerId;cancela();
+    t=setTimeout(()=>{t=0;arr=true;try{el.setPointerCapture(id)}catch{}el.classList.add('arrasta');if(navigator.vibrate)navigator.vibrate(25)},380)});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;
+    if(!arr){if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)cancela();return}
+    e.preventDefault();const alvoEl=[...$('g').children].find(c=>{if(c===el)return false;const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+    if(!alvoEl)return;const filhos=[...$('g').children];
+    if(filhos.indexOf(alvoEl)>filhos.indexOf(el))alvoEl.after(el);else alvoEl.before(el)});
+  el.addEventListener('touchmove',e=>{if(arr)e.preventDefault()},{passive:false});
+  const fim=e=>{if(e.pointerId!==id)return;cancela();id=null;if(!arr)return;arr=false;soltou=Date.now();el.classList.remove('arrasta');
+    const ord=[...$('g').children];luzes.sort((a,b)=>ord.indexOf(a.el)-ord.indexOf(b.el));guardaOrdem();alvo()};
+  el.addEventListener('pointerup',fim);el.addEventListener('pointercancel',fim);
+  el.addEventListener('click',e=>{if(Date.now()-soltou<400){e.stopPropagation();e.preventDefault()}},true)}
+// ---- informações de cada luz
+let infoDe=null;
+const quando=d=>{if(!d)return'—';const s=Math.round((Date.now()-d)/1000);return hora(d)+(s<60?' (agora há pouco)':s<3600?` (há ${Math.round(s/60)} min)`:` (há ${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min)`)};
+const corTexto=c=>!c?'—':c.m==='cct'?`Branco ${c.k}K, brilho ${c.b}%`:`Cor ${c.h}°, saturação ${c.s}%, brilho ${c.b}%`;
+function abreInfo(l){infoDe=l;mostraInfo();$('info').showModal()}
+function mostraInfo(){const l=infoDe;if(!l)return;const d=l.dev,r=l.resp,sg=sinal[d.id],e=estado(l),
+    modelo=/^ST40CRGB/.test(d.name||'')?'Sutefoto T40C RGB':/T40C/.test(d.name||'')?'Sutefoto T40C':'—';
+  $('infot').textContent=l.nome();
+  const linhas=[
+    ['Nome no painel',l.nome()],
+    ['ID da luz (nome de fábrica)','<code>'+(d.name||'—')+'</code>'],
+    ['Modelo',modelo],
+    ['Grupo',l.grupo],
+    ['Bateria',l.nivel===null?'ainda não lida':l.nivel+'% · '+TXT[e]],
+    ['Última leitura',quando(l.ok)],
+    ['Histórico',l.queda||'sem mudança desde que foi aberto'],
+    ['Cor agora',corTexto(l.cor)+(l.quer?' (enviando: '+corTexto(l.quer)+')':'')],
+    ['Modo informado pela luz',r?(r.cct?'branco (CCT)':'cor (HSI)'):'—'],
+    ['Última troca de cor',l.tempo?(l.tempo/1000).toFixed(2).replace('.',',')+' s até a luz confirmar':'nenhuma ainda'],
+    ['Conexão',l.ch&&d.gatt.connected?'conectada desde '+quando(l.desde):'desconectada'+(l.falhas?' · tentando de novo':'')],
+    ['Reconexões',String(Math.max(0,(l.conexoes||0)-1))],
+    ['Leituras',(l.lidas||0)+' certas, '+(l.erros||0)+' sem resposta'+(l.ultErro?' (última: '+l.ultErro+')':'')],
+    ['Sinal Bluetooth',sg?`${sg.rssi} dBm${Number.isFinite(sg.tx)?', potência '+sg.tx+' dBm':''} · ouvido às ${hora(sg.em)}`:'só aparece quando o painel precisa procurar a luz pelo sinal dela'],
+    ['Como entrou no painel',(l.veioLembrada?'lembrada pelo Chrome':'adicionada à mão')+' às '+hora(l.desdeAdd)],
+    ['Canal e grupo gravados na luz',r?r.canal+' e '+r.grupo:'—'],
+    ['Última resposta da luz',r?'<code>'+r.hex+'</code>':'—'],
+    ['ID do Chrome para esta luz','<code>'+d.id+'</code>'],
+  ];
+  const dl=$('infod');dl.replaceChildren();
+  for(const[k,v]of linhas){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;
+    if(/^<code>/.test(v)){const c=document.createElement('code');c.textContent=v.slice(6,-7);dd.append(c)}else dd.textContent=v;dl.append(dt,dd)}}
+$('infox').onclick=()=>$('info').close();$('info').addEventListener('close',()=>infoDe=null);
+setInterval(()=>{if($('info').open)mostraInfo()},1000);
+// ---- aviso e rodapé das opções do Chrome
+document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selecionado'}
+  setTimeout(()=>b.textContent='Copiar',2500)});
+const lembra=!!(navigator.bluetooth&&navigator.bluetooth.getDevices&&window.BluetoothDevice&&'watchAdvertisements' in BluetoothDevice.prototype);
+$('estflags').textContent=!navigator.bluetooth?'Este navegador não tem Bluetooth.':lembra?'Neste aparelho: as duas opções estão ligadas.':'Neste aparelho: '+(navigator.bluetooth.getDevices?'falta a segunda opção.':'falta ativar as opções.');
+$('avf').hidden=DEMO||!navigator.bluetooth||lembra||guarda.get('avisoFlags')==='1';
+$('avv').onclick=()=>$('flags').scrollIntoView({behavior:'smooth'});
+$('avo').onclick=()=>{guarda.set('avisoFlags','1');$('avf').hidden=true};
 let editando=-1;
 const campoE=()=>{const t=$('et').value;document.querySelectorAll('#ec .ehsi,#ec .ecct').forEach(e=>e.hidden=!e.classList.contains('e'+t))};
 const lidoE=()=>{const r=(i,a,b,p=1)=>Math.min(b,Math.max(a,Math.round((+$(i).value||0)/p)*p));const m=$('et').value;
