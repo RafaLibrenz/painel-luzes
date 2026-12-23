@@ -32,12 +32,13 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 #ma{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);border-radius:10px}
 #ce{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#ce div{display:flex;gap:2px}#ce .ap{flex:1;min-width:0;overflow-wrap:anywhere;background:#3d4a7a}#ce .de{padding:0;width:44px}
 @keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
+@keyframes piscaL{0%,49%{background:#ff8a1f;color:#151515}50%,100%{background:#4f2600;color:#fff}}.c.pisca.warn{animation-name:piscaL}
 #vazio{padding:28px 6px;text-align:center;color:#c9ccd3}footer{margin-top:14px;font-size:13px;color:#a9adb7}
 </style></head><body>
 <header><h1><img src="logo.svg" alt="" width="34" height="34"><span>Palco <b>Aceso</b></span></h1><button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
 <h2>Alerta</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
-<p class="dica">Desligado, a luz só pisca em vermelho na tela (e o celular vibra, se puder).</p><button id="som">Testar som</button>
+<p class="dica">Desligado, o cartão só pisca na tela (laranja em 75%, vermelho em 50% ou menos) (e o celular vibra, se puder).</p><button id="som">Testar som</button>
 <h2>Cores</h2><p class="dica">Os botões de cor do painel. Com o código das cenas aberto, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e Frente/Fundo.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
 <div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
@@ -63,7 +64,7 @@ dialog h2{font-size:17px;margin:16px 0 8px}.topo{display:flex;align-items:center
 <form class="li" id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
 <div class="li" id="na" hidden><strong id="nm"></strong><button id="ns">Sair</button></div>
 <p id="ne" role="status"></p></section>
-<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair, a luz pisca em vermelho até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada. O som do alerta vem desligado: ligue na engrenagem ⚙.</footer>
+<footer>Mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Deixe esta página aberta e o celular na tomada. O som do alerta vem desligado: ligue na engrenagem ⚙.</footer>
 <script>
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
@@ -130,10 +131,12 @@ const ler=l=>fila(l,async()=>{
 function pinta(l,c){l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
 async function envia(l){                       // só a cor mais recente importa
   l.pintando=true;
-  try{while(l.quer){const c=l.quer;
+  try{while(l.quer){const c=l.quer,t0=performance.now();
     await fila(l,async()=>{await conecta(l);
-      await troca(l,comando(c),confirmou(c),1500).catch(()=>troca(l,comando(c),confirmou(c),1500))});
-    l.cor=c;if(l.quer===c)l.quer=null}
+      const a=l.cor;   // a luz troca o modo antes do brilho: se for escurecer, escurece primeiro no modo atual
+      if(a&&a.m!==c.m&&c.b<a.b)await troca(l,comando({...a,b:c.b}),confirmou(a),700).catch(()=>{});
+      await troca(l,comando(c),confirmou(c),1000).catch(()=>troca(l,comando(c),confirmou(c),1000))});
+    l.cor=c;l.tempo=Math.round(performance.now()-t0);if(l.quer===c)l.quer=null}
     if(l.avisou){l.avisou=false;if(!luzes.some(x=>x.avisou))msg('')}
   }catch(e){console.warn(l.dev.name,e.message);l.avisou=true;msg(l.q('.n').textContent+' ainda não recebeu a cor. Vou tentar de novo.')}
   l.pintando=false;atualiza(l);
@@ -147,7 +150,7 @@ function atualiza(l){
   const queda=l.desceu&&(e==='warn'||e==='bad');l.el.className='c '+e+(!l.visto?' pisca':'');l.q('.v').textContent=l.nivel===null||e==='off'?'–':l.nivel+'%';l.q('.s').textContent=l.conf?(e==='off'?'Sem resposta (já vista)':'Esperando o nível subir'):queda?'CAINDO: pode ter parado de carregar':TXT[e];
   l.q('.t').textContent=(l.ok?(e==='off'?'Último nível: '+l.nivel+'%, às ':'Lida às ')+hora(l.ok):'Ainda não lida')+(l.queda?' · '+l.queda:'')+(l.conf?' · você cuidou às '+hora(l.conf):'')+(l.falhas&&e!=='off'?' · tentando de novo':'');
   l.q('.vi').hidden=l.visto;l.q('.se').textContent=l.grupo+' ⇄';
-  if(l.quer)l.q('.t').textContent+=' · enviando cor';
+  if(l.quer)l.q('.t').textContent+=' · enviando cor';else if(l.tempo)l.q('.t').textContent+=' · cor em '+(l.tempo/1000).toFixed(1).replace('.',',')+' s';
 }
 async function adiciona(dev,lembrada=false){
   // O Chrome pode dar um id novo à luz a cada visita; o nome de fábrica (ex.: ST40CRGB-XXXXXX) não muda.
@@ -169,7 +172,7 @@ async function adiciona(dev,lembrada=false){
 }
 async function rodada(){           // uma luz por vez
   for(const l of [...luzes]){
-    if(!luzes.includes(l))continue;
+    if(!luzes.includes(l)||l.pintando)continue;   // mudando de cor: a bateria espera a próxima rodada
     try{
       const n=await ler(l);
       if(l.nivel!==null&&n<l.nivel)(n<=50?(l.caiu=true,l.pend=0):l.pend=Date.now()),l.queda=`caiu de ${l.nivel} para ${n} às ${hora(Date.now())}`;
