@@ -40,4 +40,4 @@ Para experimentar sem as luzes, abra [o modo demonstração](https://rafalibrenz
 
 ---
 
-Painel de controle em HTML para as luzes T40C da Sutefoto. Feito pelo meu amigo Cláudio, da Anthropic.
+Feito pelo meu amigo Cláudio, da Anthropic.
