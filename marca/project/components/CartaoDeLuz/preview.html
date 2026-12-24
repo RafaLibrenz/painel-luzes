@@ -1,0 +1,17 @@
+<!-- @dsCard group="Painel" height=190 subtitle="Os quatro estados de uma luz" -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--palco);font-family:var(--font-texto)}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-2)}
+.c{border-radius:var(--raio-g);padding:10px 12px;min-height:170px;display:flex;flex-direction:column;color:#fff}
+.ok{background:var(--ok)}.warn{background:var(--atencao);color:#151515}.bad{background:var(--alerta)}.off{background:#3a3d45;outline:3px dashed #999;outline-offset:-3px}
+.nm{font-weight:600;font-size:16px}.v{font-family:var(--font-display);font-weight:800;font-size:42px;line-height:1.1}
+.s{font-weight:600}.t{font-size:13px;margin-top:4px}
+.a{margin-top:auto;padding-top:8px}.a span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:var(--raio-m);background:rgba(0,0,0,.35);color:#fff;font-size:14px;font-weight:600}
+</style>
+<div class="g">
+  <div class="c ok"><div class="nm">Frente esquerda</div><div class="v">100%</div><div class="s">Tudo certo</div><div class="t">Lida às 21:04</div><div class="a"><span>Frente ⇄</span></div></div>
+  <div class="c warn"><div class="nm">Frente direita</div><div class="v">75%</div><div class="s">Bateria em queda</div><div class="t">Caiu de 100 para 75 às 21:10</div><div class="a"><span>Já cuidei</span></div></div>
+  <div class="c bad"><div class="nm">Fundo esquerda</div><div class="v">50%</div><div class="s">Bateria caiu</div><div class="t">Ponha no carregador</div><div class="a"><span>Já cuidei</span></div></div>
+  <div class="c off"><div class="nm">Fundo direita</div><div class="v">—</div><div class="s">Sem resposta</div><div class="t">Desligada ou longe</div><div class="a"><span>Fundo ⇄</span></div></div>
+</div>
