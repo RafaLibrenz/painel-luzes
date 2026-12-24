@@ -63,7 +63,7 @@ header #avd{order:9;flex:1 1 100%;margin:0}
 #am button.bsb{color:#3a2a10;font-weight:800}
 body.show #aj{display:none}body.show.aj #aj{display:block}body.show #esq{grid-template-columns:1fr}
 .ajt{display:flex;align-items:center;gap:8px;margin-bottom:2px}#ajp{width:20px;height:20px;border-radius:50%;border:2px solid #fff8;flex:none}.ajt h2{font:600 12px Figtree,system-ui,sans-serif;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;margin:0}
-.campo{margin-top:6px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center;gap:6px}.li label{font-size:13.5px}.li span{display:flex;align-items:center;gap:3px}.li i{font-style:normal;min-width:14px;font-size:13px}
+.campo{margin-top:6px}.campo[hidden]{display:none}.li{display:flex;justify-content:space-between;align-items:center;gap:6px}.li label{font-size:13.5px}.chave select{height:32px;margin:0 4px}.li span{display:flex;align-items:center;gap:3px}.li i{font-style:normal;min-width:14px;font-size:13px}
 .pm{width:34px;min-height:32px;padding:0;font-size:18px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .li input{width:66px;height:32px;font:700 16px system-ui;text-align:right;padding:0 6px;border:1px solid #4a5060;border-radius:7px;background:var(--bg);color:#fff}
 input[type=range]{width:100%;height:26px;margin:2px 0 0;accent-color:var(--ac)}
@@ -179,8 +179,8 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div class="bt"><button type="button" id="dplprev">▶ Pré-visualizar (rápido)</button><button type="button" id="dplapaga">Apagar playlist</button></div>
 <div class="bt"><button type="button" id="dplvolta">Cancelar</button><button type="button" class="p" id="dplsalva">Salvar</button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
-<h2>Alerta de bateria</h2><label class="li chave"><span>Tocar som quando a bateria cair</span><input type="checkbox" id="csom"></label>
-<p>O painel mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Desligado o som, o cartão só pisca e o celular vibra, se puder. Deixe esta página aberta e o aparelho na tomada.</p><button id="som">Testar som</button>
+<h2>Tocar som em caso de alerta</h2><label class="li chave"><span>Bateria em <select id="csomn" aria-label="Nível da bateria"><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select> ou menos</span><input type="checkbox" id="csom"></label><label class="li chave"><span>Luz desconectada</span><input type="checkbox" id="csomd"></label>
+<p>O painel mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, ou se a luz parar de responder, pisca em vermelho, até resolver ou você tocar em “Já cuidei”. O cartão sempre pisca e o celular vibra, se puder; o som toca só nos alertas marcados acima. Deixe esta página aberta e o aparelho na tomada.</p><button id="som">Testar som</button>
 <h2>Limite de potência</h2><label class="li chave"><span>Ligar o limite de potência</span><input type="checkbox" id="climon"></label><div class="li"><label for="climv">Potência máxima sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
 <p>Acima disso as luzes esquentam. Arrastar além do limite só trava nele; se insistir, aparece o aviso, e para passar é preciso segurar um botão por 3 segundos (a liberação dura 5 minutos). Vale também para o player. Vale só para este aparelho.</p>
 <h2>Cor do flash</h2><p>A cor que todas as luzes acendem enquanto você segura FLASH, nos 5 LEDs da luz (0 a 100 cada). Se a soma passar do limite de potência, a luz acende proporcionalmente mais fraca. Vale só para este aparelho.</p>
@@ -235,7 +235,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><button id="tg">Ajuste fino ▾</button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.23-8';
+const VERSAO='2026.12.24-1';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
@@ -438,11 +438,16 @@ async function reconecta(l){
   if(luzes.includes(l))atualiza(l);
 }
 setInterval(()=>luzes.forEach(l=>{if(l.rec&&l.rec.fase==='espera')atualiza(l)}),1000);
-let ac,somLigado=guarda.get('som')==='1';
+// som de alerta: bateria (a partir de um nível) e luz desconectada, cada um com sua chave. Quem tinha o som antigo ligado fica com os dois.
+const somAntigo=guarda.get('som')==='1';
+let somBat=guarda.get('somBat')!==null?guarda.get('somBat')==='1':somAntigo,somOff=guarda.get('somOff')!==null?guarda.get('somOff')==='1':somAntigo;
+let somNivel=[75,50,25].includes(+guarda.get('somNivel'))?+guarda.get('somNivel'):75;
+let ac,somLigado=somBat||somOff;
+const tocaSom=l=>l.est==='off'?somOff:(l.est==='warn'||l.est==='bad')&&somBat&&l.nivel!==null&&l.nivel<=somNivel;
 addEventListener('pointerdown',()=>{if(somLigado)liga()},true);   // o navegador só libera o som depois de um toque
-function som(grave){
+function som(grave,comSom=true){
   if(navigator.vibrate)navigator.vibrate(grave?[400,150,400,150,400]:[300]);
-  if(!ac||!somLigado)return;
+  if(!ac||!comSom)return;
   for(let i=0;i<(grave?4:2);i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.3;
     o.type='square';o.frequency.value=grave?1100:700;g.gain.value=.3;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}
 }
@@ -452,7 +457,7 @@ async function acesa(){if(!navigator.wakeLock||document.hidden||(trava&&!trava.r
   try{trava=await navigator.wakeLock.request('screen')}catch{msg('Não consegui manter a tela acesa: ajuste isso no celular.')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&luzes.length)acesa()});
 setInterval(()=>{const p=luzes.filter(l=>!l.visto&&Date.now()-l.alarme>REPETE);
-  if(p.length){som(p.some(l=>l.est!=='warn'||l.desceu));p.forEach(l=>l.alarme=Date.now())}},1000);
+  if(p.length){som(p.some(l=>l.est!=='warn'||l.desceu),p.some(tocaSom));p.forEach(l=>l.alarme=Date.now())}},1000);
 // ---- grupos de luzes: lista [[id, nome], ...] em "§grupos" (vai pelo código). O id não muda quando o nome muda, então as cenas continuam valendo.
 const GRUPOS0=[['Frente','Frente'],['Fundo','Fundo']];
 function grupos(){const v=leExtra('§grupos');return Array.isArray(v)&&v.length&&v.every(g=>Array.isArray(g)&&typeof g[0]==='string'&&typeof g[1]==='string'&&g[0]&&g[1])?v.slice(0,8):GRUPOS0}
@@ -802,7 +807,7 @@ $('add').onclick=async()=>{liga();
   try{await adiciona(await bt.requestDevice({filters:[{namePrefix:'ST40C'},{namePrefix:'T40C'}],optionalServices:[SVC]}))}
   catch(e){if(e.name!=='NotFoundError')msg('Não consegui adicionar: '+e.message)}};
 $('dmo').onclick=()=>{location.href=location.pathname+'?demo'};$('avds').onclick=()=>{location.href=location.pathname};
-$('som').onclick=()=>{liga();const era=somLigado;somLigado=true;som(true);somLigado=era};
+$('som').onclick=()=>{liga();som(true)};
 // ---- configurações e cores editáveis
 const PADRAO=[['Vermelho',0,100],['Laranja',25,100],['Amarelo',55,100],['Verde',120,100],['Ciano',180,100],['Azul',235,100],['Magenta',315,100],['Roxo',275,100]]
   .map(([n,h,s])=>({n,m:'hsi',h,s,b:50})).concat([{n:'Branco quente',m:'cct',k:3200,b:10},{n:'Branco frio',m:'cct',k:5600,b:50}]);
@@ -930,10 +935,12 @@ $('ec').onsubmit=e=>{e.preventDefault();const c=lidoE();
 $('eapaga').onclick=()=>{if(confirm('Apagar a cor “'+cores[editando].n+'”?')){cores.splice(editando,1);salvaCores();fechaE()}};
 $('evolta').onclick=fechaE;$('nova').onclick=()=>edita(-1);
 $('padrao').onclick=()=>{if(confirm('Voltar às 10 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
-$('csom').onchange=()=>{somLigado=$('csom').checked;guarda.set('som',somLigado?'1':'0');if(somLigado)liga()};
+function poeSom(){somBat=$('csom').checked;somOff=$('csomd').checked;somNivel=+$('csomn').value;somLigado=somBat||somOff;
+  guarda.set('somBat',somBat?'1':'0');guarda.set('somOff',somOff?'1':'0');guarda.set('somNivel',somNivel);$('csomn').disabled=!somBat;if(somLigado)liga()}
+$('csom').onchange=$('csomd').onchange=$('csomn').onchange=poeSom;
 $('climv').value=LIM;$('climv').onchange=()=>{const v=Math.round(+$('climv').value);if(Number.isFinite(v)&&$('climv').value!==''){LIM=Math.min(100,Math.max(10,v));guarda.set('limite',LIM);luzes.forEach(atualiza)}$('climv').value=LIM;mostraLimite()};
 $('climon').onchange=()=>{limOn=$('climon').checked;guarda.set('limiteOff',limOn?'0':'1');$('climv').disabled=!limOn;if(limOn)travaBrilho();mostraLimite();luzes.forEach(atualiza)};
-$('eng').onclick=()=>{$('csom').checked=somLigado;$('climv').value=LIM;$('climon').checked=limOn;$('climv').disabled=!limOn;fechaE();$('cfg').showModal()};
+$('eng').onclick=()=>{$('csom').checked=somBat;$('csomd').checked=somOff;$('csomn').value=somNivel;$('csomn').disabled=!somBat;$('climv').value=LIM;$('climon').checked=limOn;$('climv').disabled=!limOn;fechaE();$('cfg').showModal()};
 $('fecha').onclick=()=>$('cfg').close();
 // ---- comandos de show: blackout, flash, desfazer, atalhos e modos
 const fotografa=()=>new Map(luzes.map(l=>{const c=corDaLuz(l)||corDe(l);return[l,{c:c?{...c}:null,show:!!l.ehShow}]}));
