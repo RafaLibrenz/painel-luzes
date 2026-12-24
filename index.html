@@ -96,6 +96,7 @@ input[type=range]{width:100%;height:26px;margin:2px 0 0;accent-color:var(--ac)}
 #pbl{display:none}
 .tap{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--tx2);font-size:13px;flex-wrap:wrap}.tap b{color:var(--tx);font-size:20px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 #tapb{min-width:84px}.tap select{height:32px;font-size:12.5px}#tapx{min-height:32px;width:32px;padding:0}
+.flc{display:flex;gap:12px;align-items:flex-start}.flc>div{flex:1;display:flex;flex-direction:column;gap:4px}#flq{width:56px;height:56px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px #fff3;margin-top:4px}
 #tapb.bate{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
 /* barra de ação, sempre embaixo */
 #acoes{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:10px;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 22%);margin-top:10px}#acoes[hidden]{display:none}
@@ -182,6 +183,9 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <p>O painel mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, pisca em vermelho, até subir ou você tocar em “Já cuidei”. Desligado o som, o cartão só pisca e o celular vibra, se puder. Deixe esta página aberta e o aparelho na tomada.</p><button id="som">Testar som</button>
 <h2>Limite de potência</h2><label class="li chave"><span>Ligar o limite de potência</span><input type="checkbox" id="climon"></label><div class="li"><label for="climv">Potência máxima sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
 <p>Acima disso as luzes esquentam. Arrastar além do limite só trava nele; se insistir, aparece o aviso, e para passar é preciso segurar um botão por 3 segundos (a liberação dura 5 minutos). Vale também para o player. Vale só para este aparelho.</p>
+<h2>Cor do flash</h2><p>A cor que todas as luzes acendem enquanto você segura FLASH, nos 5 LEDs da luz (0 a 100 cada). Se a soma passar do limite de potência, a luz acende proporcionalmente mais fraca. Vale só para este aparelho.</p>
+<div class="flc"><i id="flq"></i><div><div class="li"><label for="fl0">Vermelho</label><span><input type="number" inputmode="numeric" id="fl0" min="0" max="100" step="1"></span></div><div class="li"><label for="fl1">Verde</label><span><input type="number" inputmode="numeric" id="fl1" min="0" max="100" step="1"></span></div><div class="li"><label for="fl2">Azul</label><span><input type="number" inputmode="numeric" id="fl2" min="0" max="100" step="1"></span></div><div class="li"><label for="fl3">Branco frio</label><span><input type="number" inputmode="numeric" id="fl3" min="0" max="100" step="1"></span></div><div class="li"><label for="fl4">Branco quente</label><span><input type="number" inputmode="numeric" id="fl4" min="0" max="100" step="1"></span></div></div></div>
+<p class="limt" id="flt"></p><div class="bt"><button type="button" id="flx">Segure para testar</button><button type="button" id="flp">Voltar ao padrão</button></div>
 <h2>Cartões das luzes</h2><p>Para mudar a ordem dos cartões, segure um cartão e arraste. Se uma luz parar de responder, o painel tenta reconectar sozinho, cada vez esperando um pouco mais; o cartão mostra os botões “Tentar agora” e “Parar de tentar”.</p>
 <h2>Cores</h2><p>Os botões de cor do painel. Com ☁ Sincronizar ligado, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e grupos.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
@@ -231,7 +235,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><button id="tg">Ajuste fino ▾</button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.23-7';
+const VERSAO='2026.12.23-8';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
@@ -940,7 +944,18 @@ function apagaTudo(c){interno=true;try{luzes.forEach(l=>{const a=corDe(l)||{m:'h
 function blackout(){if(FL)return;
   if(BO){const b=BO;BO=null;devolve(b.foto);if(b.tocava)retoma();acoes();return}
   guardaPasso();ultPasso=0;BO={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo();acoes()}
-function flash(on){if(on){if(FL)return;FL={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo({m:'cct',k:5600,b:teto()});$('fl').classList.add('on')}
+// cor do flash nos 5 LEDs (R, G, B, frio, quente), guardada só neste aparelho
+const FL_PADRAO=[0,0,0,10,40];
+let corFl=(()=>{try{const v=JSON.parse(guarda.get('flash'));if(Array.isArray(v)&&v.length===5&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=100))return v}catch{}return FL_PADRAO.slice()})();
+function corFlash(){const v=corFl.slice(),t=soma(v),m=teto();return t>m?comBrilho({m:'rgb',v,b:t},m):{m:'rgb',v,b:t}}
+function mostraFl(){corFl.forEach((x,i)=>{if(document.activeElement!==$('fl'+i))$('fl'+i).value=x});const t=soma(corFl);
+  $('flq').style.background=t?tom({m:'rgb',v:corFl}):'#000';$('flt').textContent=`Soma: ${t}`+(t>teto()?` (acima do limite de ${teto()}: acende proporcionalmente mais fraca)`:'')}
+[0,1,2,3,4].forEach(i=>$('fl'+i).oninput=()=>{const n=Math.round(+$('fl'+i).value);if(!Number.isFinite(n))return;corFl[i]=Math.min(100,Math.max(0,n));guarda.set('flash',JSON.stringify(corFl));mostraFl()});
+[0,1,2,3,4].forEach(i=>$('fl'+i).onblur=mostraFl);
+$('flp').onclick=()=>{corFl=FL_PADRAO.slice();guarda.set('flash',JSON.stringify(corFl));mostraFl()};
+$('flx').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('flx').addEventListener(t,()=>flash(false)));
+mostraFl();$('eng').addEventListener('click',mostraFl);$('climon').addEventListener('change',mostraFl);$('climv').addEventListener('input',mostraFl);
+function flash(on){if(on){if(FL)return;FL={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo(corFlash());$('fl').classList.add('on')}
   else{if(!FL)return;const f=FL;FL=null;devolve(f.foto);if(f.tocava)retoma();$('fl').classList.remove('on')}}
 function desfaz(){if(FL)return;const f=HIST.pop();if(!f){msg('Nada para desfazer.');return}BO=null;if(P.toca)pausa();devolve(f);cenaManual=null;listaCenas();acoes()}
 function acoes(){const b=$('bo');b.classList.toggle('on',!!BO);b.firstChild.textContent=BO?'VOLTAR':'BLACKOUT';$('un').disabled=!HIST.length}
