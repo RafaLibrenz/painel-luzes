@@ -8,34 +8,36 @@
 
 ---
 
-**Palco Aceso** é um painel no navegador para controlar as luzes **Sutefoto T40C** que a banda usa no palco: duas na frente e duas no fundo, presas no alto. O app da fábrica não mostra a bateria. O Palco Aceso mostra, avisa quando alguma luz começa a descarregar, e ainda toca cenas e playlists de luz durante o show.
+**Palco Aceso** é um painel no navegador para controlar as luzes **Sutefoto T40C** que a banda usa no palco: duas na frente e duas no fundo, presas no alto. O app da fábrica não mostra a bateria. O Palco Aceso mostra, avisa quando a bateria de alguma luz está acabando, e ainda toca cenas e playlists de luz durante o show.
 
 ## O que ele faz
 
 ### As luzes
 
-- **Bateria de cada luz**, com aviso quando o nível cai. O cartão fica amarelo e depois vermelho, e pisca até alguém tocar em "Já cuidei".
+- **Bateria de cada luz**, com aviso só quando importa. Em 50% o cartão fica amarelo; em 25% ele fica vermelho e pisca até alguém tocar em "Já cuidei".
 - **Cor atual de cada luz** num quadrado no cartão. Nos brancos aparece a temperatura, como "2800K".
 - **Reconexão automática**: se uma luz desligar ou sair do alcance, o painel tenta de novo sozinho e devolve a cor que ela tinha.
-- **Grupos**: por padrão Frente e Fundo. No ✎ de cada luz dá para mudar o nome dela, trocar o grupo e criar, renomear ou apagar grupos.
+- **Grupos**: por padrão Frente e Fundo. No ✎ de cada luz dá para mudar o nome dela, escolher um ou mais grupos e criar, renomear ou apagar grupos. Cada grupo tem apagar (B), flash (F) e um fader de potência. Na Montagem, segure e arraste um grupo para mudar a ordem.
 
 ### Cores
 
 - **Botões prontos** de cores e brancos, e um **ajuste fino** de cor, saturação e potência, com − e + para mudar de 1 em 1.
 - **Mandar para** um grupo, para todas ou para uma luz só. As luzes escolhidas ficam com a borda destacada.
-- **Limite de 85%**: acima disso a luz esquenta. O painel para em 85% e, se você insistir, pergunta se quer liberar. Dá para desligar o limite nas configurações.
+- **Limite de 80%**: acima disso a luz esquenta. O painel para em 80% e, se você insistir, pergunta se quer liberar, só para aquela luz. Dá para desligar o limite nas configurações.
 
 ### Cenas e playlists
 
 - **Cenas** guardam a cor de cada luz e voltam tudo com um toque. Aparecem em grade, com uma faixa de cor por grupo, o nome inteiro e o número do atalho.
 - **Playlists** tocam cenas em sequência ou embaralhadas, com tempo de cena e de transição. Cada cena pode ter tempos específicos, e a ordem se muda com ↑ ↓. Tocar numa playlist já começa a tocar.
 - **TAP**: toque no ritmo da música e a playlist passa a trocar de cena a cada 1, 2, 4, 8 ou 16 batidas. O ✕ volta aos tempos da playlist.
-- **Branco do show**: um branco ajustado para o show de hoje, no topo da tela. As cenas que usam "Branco do show" mudam todas juntas quando você ajusta a temperatura ou a potência, até a que está tocando. Vale só para aquele aparelho, porque cada palco pede um branco.
+- **Branco do show**: um branco ajustado para o show de hoje, no topo da tela. Ajuste pela temperatura ou, em RGBCW, misturando os 5 LEDs para um branco mais azulado, mais avermelhado ou até bem colorido. As cenas que usam "Branco do show" mudam todas juntas quando você ajusta a temperatura ou a potência, até a que está tocando. Vale só para aquele aparelho, porque cada palco pede um branco.
 
 ### Durante o show
 
 - **Modo Show**: esconde tudo que edita ou apaga e deixa só os comandos de tocar. **Montagem** mostra tudo de volta.
 - **BLACKOUT** apaga todas as luzes, e o segundo toque devolve o que estava.
+- **Seções que abrem e fecham**: toque no título. Cada modo lembra, no aparelho, o que você deixou aberto.
+- **STROBE** em todas as luzes ou só nas selecionadas.
 - **FLASH**: enquanto você segura, todas ficam em branco forte. Ao soltar, voltam.
 - **↶ Desfazer** volta as luzes ao que estavam antes do último comando.
 - **Atalhos de teclado**:
@@ -47,6 +49,8 @@
   | 1 a 9 | Chamar uma cena |
   | B | Blackout, e de novo para voltar |
   | F (segure) | Flash |
+  | S | Strobe em todas as luzes |
+  | D | Strobe só nas luzes selecionadas |
   | T | TAP |
   | Ctrl+Z | Desfazer |
 
