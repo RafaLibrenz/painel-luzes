@@ -1,0 +1,57 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T21:55:54Z"
+ },
+ "title": "Palco Aceso",
+ "namespace": "PalcoAceso",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "palco-aceso-simbolo.svg",
+    "palco-aceso-simbolo-branco.svg",
+    "palco-aceso-simbolo-preto.svg"
+   ],
+   "files": {
+    "palco-aceso-simbolo.svg": {
+     "name": "palco-aceso-simbolo.svg",
+     "blob": "385b37594ece6d0434a7bd237c186829",
+     "size": 1708,
+     "type": "image/svg+xml"
+    },
+    "palco-aceso-simbolo-branco.svg": {
+     "name": "palco-aceso-simbolo-branco.svg",
+     "blob": "cccf22fbc644c04855562ff0abb52a53",
+     "size": 524,
+     "type": "image/svg+xml"
+    },
+    "palco-aceso-simbolo-preto.svg": {
+     "name": "palco-aceso-simbolo-preto.svg",
+     "blob": "c27fa8db8b5493454215c24a02318a75",
+     "size": 524,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Rafa Librenz",
+  "at": "2026-12-22T21:55:54Z",
+  "via": "Claude Code",
+  "note": "Primeira versão da marca: símbolo, cores, tipografia e manual."
+ }
+}
