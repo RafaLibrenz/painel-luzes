@@ -181,7 +181,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}body>*{min-width:0;fle
 dialog{overscroll-behavior:contain}dialog .bt.fixo{position:sticky;bottom:-14px;background:#191b21;padding:10px 0 14px;margin-bottom:-14px;z-index:2}
 #dbsbo{color:#ff4d5e;border-color:#7a1420;background:#000;font-weight:800}#dbsbo.on{background:#e0141b;color:#fff}
 body:not(.show) #gr .gc:not([data-g=Todas]) .gs::before{content:"⠿";opacity:.45;margin-right:6px;cursor:grab}
-#man{display:block;margin:0 0 10px;padding:12px 14px;border:1px solid var(--ac);border-radius:10px;background:var(--ac2);color:var(--tx);text-decoration:none}#man b{display:block;color:var(--ac)}#man span{font-size:13px}
+#lman{display:block;margin:0 0 10px;padding:12px 14px;border:1px solid var(--ac);border-radius:10px;background:var(--ac2);color:var(--tx);text-decoration:none}#lman b{display:block;color:var(--ac)}#lman span{font-size:13px}
 /* seções retráteis */
 .cab2{cursor:pointer;justify-content:flex-start;user-select:none;-webkit-user-select:none;min-height:28px;border-radius:8px}.cab2 h2{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.cab2>.rs{flex:0 1 auto}#cmd .cab2 h2{flex:none}.cab2 .alvt{min-width:0}
 #esq:has(>#aj.fechado),#esq:has(>#cmd.fechado){grid-template-columns:minmax(0,1fr)}.cab2 .alvt{margin-left:auto}
@@ -264,7 +264,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div class="bt"><button type="button" id="dplprev">▶ Pré-visualizar (rápido)</button><button type="button" id="dplapaga">Apagar playlist</button></div>
 <div class="bt"><button type="button" id="dplvolta">Cancelar</button><button type="button" class="p" id="dplsalva">Salvar</button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
-<a id="man" href="manual.html" target="_blank" rel="noopener"><b>Manual de instruções</b><span>Como usar o painel, do começo ao show. Abre em outra aba.</span></a>
+<a id="lman" href="manual.html" target="_blank" rel="noopener"><b>Manual de instruções</b><span>Como usar o painel, do começo ao show. Abre em outra aba.</span></a>
 <details><summary>Som de alerta <small id="cfgsom"></small></summary><div><label class="li chave"><span>Bateria em <select id="csomn" aria-label="Nível da bateria"><option value="50">50%</option><option value="25">25%</option></select> ou menos</span><input type="checkbox" id="csom"></label><label class="li chave"><span>Luz desconectada</span><input type="checkbox" id="csomd"></label>
 <p>A luz só informa 100, 75, 50 ou 25%. Em 75% está tudo certo. Em 50% o cartão fica amarelo, sem piscar. Em 25%, ou sem resposta, ele pisca em vermelho e o celular vibra. O som toca só nos alertas marcados. Deixe a página aberta e o aparelho na tomada.</p><button id="som">Testar som</button></div></details>
 <details><summary>Limite de potência <small id="cfglim"></small></summary><div><label class="li chave"><span>Ligar o limite de potência</span><input type="checkbox" id="climon"></label><div class="li"><label for="climv">Potência máxima sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
@@ -339,7 +339,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd><small>segure</small></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><div id="mst"><label for="ger">MASTER</label><span class="iluz" aria-hidden="true"></span><input type="range" id="ger" min="0" max="100" step="1" value="100" title="Limita todas as luzes juntas, sem mudar as cores nem as cenas"><button type="button" id="gerv" title="Digitar o valor do MASTER">100%</button></div></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.24-5';
+const VERSAO='2026.12.24-6';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, REPETE=DEMO?4000:30000;
