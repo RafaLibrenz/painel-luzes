@@ -22,7 +22,7 @@ h1{font-weight:800;font-size:19px;letter-spacing:-.02em;margin:0;display:flex;al
 #bsq{width:20px;height:20px;border-radius:6px;border:1px solid #fff5;flex:none}
 .sp{flex:1}
 #eng{width:42px;padding:0;font-size:19px}
-header #avd{order:9;flex:1 1 100%;margin:0}
+header #avd{order:9;flex:1 1 100%;margin:0;min-width:0}
 /* avisos */
 #msg{margin:0 0 8px;color:#ffd479;font-size:14px}#msg:empty{display:none}
 #avn,#avf,#avd{margin:0 0 8px;padding:8px 10px;border-radius:10px;font-size:13.5px;display:flex;gap:10px;align-items:center}#avn[hidden],#avf[hidden],#avd[hidden]{display:none}#avn p,#avf p,#avd p{margin:0;flex:1}#avn button,#avf button,#avd button{min-height:34px;font-size:13px;flex:none}
@@ -107,6 +107,23 @@ input[type=range]{width:100%;height:26px;margin:2px 0 0;accent-color:var(--ac)}
 /* modo Show: some o que edita ou apaga */
 body.show #add,body.show #eng,body.show .c .x,body.show .c .se,body.show #sc,body.show #npl,body.show .ed,body.show #sincb{display:none}
 body.show .n{pointer-events:none}
+/* modo Show: cartões compactos e as cenas primeiro */
+body.show #g{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+body.show .c{padding:6px 8px 6px 52px;min-height:52px}body.show .c .sw{width:36px;height:36px;left:8px;top:8px;font-size:9.5px;border-radius:8px}
+body.show .c .t,body.show .c .inf{display:none}body.show .c .a:not(:has(.vi:not([hidden]))){display:none}
+body.show .n{font-size:13.5px;min-height:20px}body.show .s{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.show #cen{order:-1}
+body.show #avd{padding:4px 10px}body.show #avd p{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}body.show #avd button{min-height:30px}
+.c{cursor:pointer}
+.alvt{font-size:12.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alvt b{color:var(--ac)}
+#bsw .bse{color:var(--tx3);font-size:13px}
+#fl small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.65;margin-top:1px}
+.pc kbd{font-size:10px}
+dialog details{border-top:1px solid #2a2d35}dialog details:last-of-type{border-bottom:1px solid #2a2d35}
+dialog summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif}
+dialog summary::-webkit-details-marker{display:none}dialog summary::after{content:"▾";color:var(--tx3);font-size:14px}dialog details[open] summary::after{content:"▴"}
+dialog summary small{font:500 12.5px Figtree,system-ui,sans-serif;color:var(--tx2);margin-left:auto;text-align:right}
+dialog details>div{padding:0 2px 12px}
 /* janelas */
 dialog{background:#191b21;color:#f2f2f2;border:0;border-radius:14px;padding:14px;width:min(640px,calc(100% - 16px));max-height:calc(100% - 16px)}dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog h2{font-size:16px;margin:16px 0 6px}dialog h3{font:700 14px Figtree,system-ui,sans-serif;margin:14px 0 6px;color:#d6d8de}
@@ -130,13 +147,13 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 .grade input:disabled{opacity:.35}.grade .fora{color:#8a8f9a}.grade .mv{display:flex;gap:3px}.grade .mv button{width:30px;min-height:30px;padding:0;font-size:14px}.grade .mv button:disabled{opacity:.25}.grade .esp{font-size:12.5px;white-space:nowrap;display:flex;align-items:center;gap:5px;cursor:pointer}.grade .esp:has(input:disabled){opacity:.35;cursor:default}
 @media(max-width:560px){.grade{grid-template-columns:auto 1fr auto auto 52px 52px;gap:4px 5px}.grade .esp span{display:none}.grade input[type=number]{width:52px}}.duas{display:flex;gap:10px;flex-wrap:wrap}.duas .li{flex:1 1 220px}
 @media(min-width:1600px) and (min-height:900px){body{zoom:1.15}}
-@media(max-width:1100px){#ctl{grid-template-columns:1fr}#esq{grid-template-columns:1fr}#g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#acoes{grid-template-columns:repeat(3,1fr)}#tg{grid-column:1/-1;min-height:42px!important}}
+@media(max-width:1100px){body.show #esq,body.show #dir{display:contents}body.show #cen{order:1}body.show #pb{order:2}body.show #cmd{order:3}body.show #aj{order:4}body.show #plsec{order:5}#ctl{grid-template-columns:minmax(0,1fr)}#esq{grid-template-columns:1fr}#g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#acoes{grid-template-columns:repeat(3,1fr)}#tg{grid-column:1/-1;min-height:42px!important}}
 @media(max-width:620px){#bsw small{display:none}#ver{display:none}}
-@media(max-width:520px){body{padding:8px 8px 0}h1{font-size:16px;gap:6px}h1 img{width:26px;height:26px}#g{grid-template-columns:1fr}#am .gp{grid-template-columns:repeat(4,minmax(0,1fr))}#ce{grid-template-columns:repeat(2,minmax(0,1fr))}#acoes button{min-height:52px;font-size:14px}#modo button{padding:0 8px}}
+@media(max-width:520px){body{padding:8px 8px 0}h1{font-size:16px;gap:6px}h1 img{width:26px;height:26px}#g{grid-template-columns:1fr}#am .gp{grid-template-columns:repeat(4,minmax(0,1fr))}#ce{grid-template-columns:repeat(2,minmax(0,1fr))}#acoes button{min-height:52px;font-size:14px;letter-spacing:0;padding:0 4px}#am button{white-space:normal;line-height:1.1;font-size:12px}body.show #g{grid-template-columns:repeat(2,minmax(0,1fr))}body.show #ce .ap{min-height:78px}body.show #ce .pv{height:30px}body.show #ce .tt{font-size:13.5px;padding:6px 8px 8px}#modo button{padding:0 8px}}
 </style></head><body>
 <header><h1><img src="logo.svg" alt="" width="32" height="32"><span>Palco <b>Aceso</b></span><small id="ver"></small></h1>
 <div id="modo" role="group" aria-label="Modo do painel"><button id="mMont" title="Montagem: conectar, dar nomes, criar e editar cenas e playlists">Montagem</button><button id="mShow" title="Show: só os comandos de tocar; nada de editar ou apagar">Show</button></div>
-<button id="bsw" title="Branco do show: a luz branca das cenas marcadas com “Branco do show”. Toque para ajustar."><i id="bsq"></i><small>Branco do show</small><b id="bst"></b></button>
+<button id="bsw" title="Branco do show: a luz branca das cenas marcadas com “Branco do show”. Toque para ajustar."><i id="bsq"></i><small>Branco do show</small><b id="bst"></b><span class="bse" aria-hidden="true">✎</span></button>
 <span class="sp"></span>
 <button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="dbs" aria-labelledby="dbst"><div class="topo"><h2 id="dbst">Branco do show</h2><button id="dbsx" aria-label="Fechar">✕</button></div>
@@ -147,6 +164,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <dialog id="dimp" aria-labelledby="dimpt"><div class="topo"><h2 id="dimpt">Importar cenas e playlists</h2><button id="dimpx" aria-label="Fechar">✕</button></div>
 <p class="dica" id="dimpd"></p>
 <div class="bt" style="flex-direction:column"><button type="button" class="p" id="dimpj">Juntar com as atuais (o que tiver o mesmo nome é substituído)</button><button type="button" id="dimps">Substituir tudo (apaga as cenas e playlists que não estão no arquivo)</button><button type="button" id="dimpv">Cancelar</button></div></dialog>
+<dialog id="dq" aria-labelledby="dqt"><h2 id="dqt" style="margin-top:4px"></h2><div class="bt"><button type="button" id="dqn">Cancelar</button><button type="button" class="p" id="dqs">Sim</button></div></dialog>
 <dialog id="info" aria-labelledby="infot"><div class="topo"><h2 id="infot">Luz</h2><button id="infox" aria-label="Fechar">✕</button></div><dl id="infod"></dl><p class="dica">Os dados são do que este painel viu desde que foi aberto.</p></dialog>
 <dialog id="trv" aria-labelledby="trvt"><h2 id="trvt">Potência acima de <span class="limv">85</span>%</h2>
 <p>Acima de <b><span class="limv">85</span>%</b> as luzes esquentam demais. Use só se for mesmo preciso, e por pouco tempo.</p>
@@ -179,15 +197,14 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div class="bt"><button type="button" id="dplprev">▶ Pré-visualizar (rápido)</button><button type="button" id="dplapaga">Apagar playlist</button></div>
 <div class="bt"><button type="button" id="dplvolta">Cancelar</button><button type="button" class="p" id="dplsalva">Salvar</button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
-<h2>Tocar som em caso de alerta</h2><label class="li chave"><span>Bateria em <select id="csomn" aria-label="Nível da bateria"><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select> ou menos</span><input type="checkbox" id="csom"></label><label class="li chave"><span>Luz desconectada</span><input type="checkbox" id="csomd"></label>
-<p>O painel mostra o nível aproximado da bateria (100, 75…), não se a luz está carregando. Se o nível cair para 75, o cartão pisca em laranja; em 50 ou menos, ou se a luz parar de responder, pisca em vermelho, até resolver ou você tocar em “Já cuidei”. O cartão sempre pisca e o celular vibra, se puder; o som toca só nos alertas marcados acima. Deixe esta página aberta e o aparelho na tomada.</p><button id="som">Testar som</button>
-<h2>Limite de potência</h2><label class="li chave"><span>Ligar o limite de potência</span><input type="checkbox" id="climon"></label><div class="li"><label for="climv">Potência máxima sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
-<p>Acima disso as luzes esquentam. Arrastar além do limite só trava nele; se insistir, aparece o aviso, e para passar é preciso segurar um botão por 3 segundos (a liberação dura 5 minutos). Vale também para o player. Vale só para este aparelho.</p>
-<h2>Cor do flash</h2><p>A cor que todas as luzes acendem enquanto você segura FLASH, nos 5 LEDs da luz (0 a 100 cada). Se a soma passar do limite de potência, a luz acende proporcionalmente mais fraca. Vale só para este aparelho.</p>
+<details><summary>Som de alerta <small id="cfgsom"></small></summary><div><label class="li chave"><span>Bateria em <select id="csomn" aria-label="Nível da bateria"><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select> ou menos</span><input type="checkbox" id="csom"></label><label class="li chave"><span>Luz desconectada</span><input type="checkbox" id="csomd"></label>
+<p>O cartão pisca (laranja em 75%, vermelho em 50% ou sem resposta) e o celular vibra. O som toca só nos alertas marcados. Deixe a página aberta e o aparelho na tomada.</p><button id="som">Testar som</button></div></details>
+<details><summary>Limite de potência <small id="cfglim"></small></summary><div><label class="li chave"><span>Ligar o limite de potência</span><input type="checkbox" id="climon"></label><div class="li"><label for="climv">Potência máxima sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
+<p>Acima do limite a luz esquenta. Para passar, é preciso segurar um botão por 3 segundos (vale 5 minutos). Vale também para o player e o flash.</p></div></details>
+<details><summary>Cor do flash</summary><div><p>A cor de todas as luzes enquanto você segura FLASH, nos 5 LEDs (0 a 100 cada).</p>
 <div class="flc"><i id="flq"></i><div><div class="li"><label for="fl0">Vermelho</label><span><input type="number" inputmode="numeric" id="fl0" min="0" max="100" step="1"></span></div><div class="li"><label for="fl1">Verde</label><span><input type="number" inputmode="numeric" id="fl1" min="0" max="100" step="1"></span></div><div class="li"><label for="fl2">Azul</label><span><input type="number" inputmode="numeric" id="fl2" min="0" max="100" step="1"></span></div><div class="li"><label for="fl3">Branco frio</label><span><input type="number" inputmode="numeric" id="fl3" min="0" max="100" step="1"></span></div><div class="li"><label for="fl4">Branco quente</label><span><input type="number" inputmode="numeric" id="fl4" min="0" max="100" step="1"></span></div></div></div>
-<p class="limt" id="flt"></p><div class="bt"><button type="button" id="flx">Segure para testar</button><button type="button" id="flp">Voltar ao padrão</button></div>
-<h2>Cartões das luzes</h2><p>Para mudar a ordem dos cartões, segure um cartão e arraste. Se uma luz parar de responder, o painel tenta reconectar sozinho, cada vez esperando um pouco mais; o cartão mostra os botões “Tentar agora” e “Parar de tentar”.</p>
-<h2>Cores</h2><p>Os botões de cor do painel. Com ☁ Sincronizar ligado, valem para todos os aparelhos com o mesmo código, assim como os nomes das luzes e grupos.</p>
+<p class="limt" id="flt"></p><div class="bt"><button type="button" id="flx">Segure para testar</button><button type="button" id="flp">Voltar ao padrão</button></div></div></details>
+<details><summary>Botões de cor</summary><div><p>Toque numa cor para mudar. Com ☁ Sincronizar, valem em todos os aparelhos do mesmo código.</p>
 <form id="ec" hidden novalidate><div id="ev">Prévia</div>
 <div class="li"><label for="en">Nome</label><input class="larga" id="en" maxlength="30" autocomplete="off"></div>
 <div class="li"><label for="et">Tipo</label><select class="larga" id="et"><option value="hsi">Cor</option><option value="cct">Branco</option></select></div>
@@ -197,17 +214,19 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div class="li"><label for="eb">Intensidade (%)</label><input type="number" inputmode="numeric" id="eb" min="0" max="100" step="1"></div>
 <div class="bt"><button type="button" id="epega">Pegar do painel</button><button type="button" id="eapaga">Apagar</button></div>
 <div class="bt"><button type="button" id="evolta">Cancelar</button><button class="p">Salvar</button></div></form>
-<div id="lc"></div><div class="bt"><button id="nova" class="p">Nova cor</button><button id="padrao">Voltar às cores originais</button></div>
-<h2>Cenas e playlists em arquivo</h2><p>Guarde uma cópia das cenas, playlists, cores e grupos, ou traga de outro aparelho ou de alguém que montou para você. Com ☁ Sincronizar ligado, o que você importar vai para os outros aparelhos também.</p>
+<div id="lc"></div><div class="bt"><button id="nova" class="p">Nova cor</button><button id="padrao">Voltar às cores originais</button></div></div></details>
+<details><summary>Cenas e playlists em arquivo</summary><div><p>Guarde uma cópia ou traga de outro aparelho ou de quem montou para você.</p>
 <div class="bt"><button type="button" id="exp">Exportar para arquivo</button><button type="button" id="imp">Importar de arquivo</button></div>
-<p>Para começar com algo pronto: cenas e playlists de entrada, balada, rock, pop, fala entre músicas e fim de música, com a frente no “Branco do show”.</p><div class="bt"><button type="button" id="kit">Carregar as cenas do kit do iluminador</button></div><input type="file" id="impf" accept=".json,application/json" hidden>
-<h2 id="flags">Para o Chrome lembrar as luzes</h2>
+<p>Para começar com algo pronto (entrada, balada, rock, pop, fala e fim, com a frente no Branco do show):</p><div class="bt"><button type="button" id="kit">Carregar as cenas do kit do iluminador</button></div><input type="file" id="impf" accept=".json,application/json" hidden></div></details>
+<details id="dflags"><summary id="flags">Para o Chrome lembrar as luzes</summary><div>
 <p id="estflags"></p>
-<p>Sem isto, cada vez que abrir o painel, vai precisar tocar em “Adicionar luz” de novo. Só funciona no Chrome. O Chrome não abre esses endereços por link: toque em <b>Copiar</b>, cole na barra de endereço e mude a opção para <b>Enabled</b>.</p>
+<p>Sem isto, a cada vez que abrir o painel, é preciso tocar em “Adicionar luz” de novo. Toque em <b>Copiar</b>, cole na barra de endereço do Chrome e mude para <b>Enabled</b>:</p>
 <div class="flag"><code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code><button type="button" data-copia>Copiar</button></div>
 <div class="flag"><code>chrome://flags/#enable-experimental-web-platform-features</code><button type="button" data-copia>Copiar</button></div>
-<p>Depois das duas, toque em <b>Relaunch</b> (reiniciar) no rodapé do Chrome e abra o painel de novo.</p>
-<p><b>Atenção:</b> são opções experimentais do Chrome. A segunda liga vários recursos em teste em todos os sites, e algum site pode se comportar diferente. Uma atualização do Chrome pode desligar as opções ou mudar os nomes delas: se as luzes pararem de ser lembradas, confira esta parte de novo. Ative só no aparelho que controla as luzes.</p></dialog>
+<p>Depois, toque em <b>Relaunch</b> no rodapé do Chrome.</p>
+<p class="dica">São opções experimentais: a segunda liga recursos em teste em todos os sites. Uma atualização do Chrome pode desligá-las. Ative só no aparelho que controla as luzes.</p></div></details>
+<p class="dica" style="margin-top:10px">Para mudar a ordem dos cartões das luzes, segure um cartão e arraste. Toque no cartão para mandar cores só para aquela luz.</p>
+</dialog>
 <div id="avn" hidden role="status"><p></p><button id="avna">Atualizar</button></div>
 <div id="avf" hidden role="note"><p><b>As luzes não vão ser lembradas neste navegador.</b> A cada vez que abrir o painel, vai precisar tocar em “Adicionar luz”. Dá para resolver ativando duas opções do Chrome.</p><button id="avv">Ver como</button><button id="avo">Agora não</button></div>
 <p id="msg" role="status"></p><div id="g"></div>
@@ -215,7 +234,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div id="avd" hidden role="note"><p><b>Modo de demonstração:</b> 4 luzes simuladas (2 na frente, 2 no fundo). Teste cores, cenas e playlists à vontade. Nada aqui é sincronizado.</p><button id="avds">Sair da demonstração</button></div>
 <main id="ctl" hidden>
 <div id="esq">
-<section class="col" id="cmd"><div class="h2l"><h2>Mandar para</h2></div><div id="gr"></div><div id="am"></div></section>
+<section class="col" id="cmd"><div class="h2l"><h2>Mandar para</h2><span class="alvt" id="alvt"></span></div><div id="gr"></div><div id="am"></div></section>
 <section class="col" id="aj"><div class="ajt"><span id="ajp"></span><h2>Ajuste fino · <span id="ajg"></span></h2></div>
 <div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
 <div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
@@ -227,15 +246,15 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <aside id="dir">
 <section class="col" id="pb" aria-label="Player de playlists"><div class="h2l"><h2>Player</h2></div>
 <div id="pbi"><span id="pbc">Player parado</span><span id="pbt">Escolha uma playlist</span><div id="pbg"><i></i></div></div>
-<div class="pc"><button id="pbp" aria-label="Tocar" title="Tocar / pausar (Espaço)">▶</button><button id="pbn" aria-label="Próxima cena" title="Próxima cena (→)">⏭</button></div><select id="pbl" aria-label="Playlist"></select>
+<div class="pc"><button id="pbp" aria-label="Tocar" title="Tocar / pausar (Espaço)">▶</button><button id="pbn" aria-label="Próxima cena" title="Próxima cena (→)">⏭<kbd>→</kbd></button></div><select id="pbl" aria-label="Playlist"></select>
 <div class="tap"><button id="tapb" title="Toque no ritmo da música (tecla T)">TAP<kbd>T</kbd></button><b id="bpm">—</b><span>BPM</span><select id="tapn" aria-label="Batidas por cena"><option value="1">troca a cada batida</option><option value="2">a cada 2 batidas</option><option value="4">a cada 4 batidas</option><option value="8">a cada 8 batidas</option><option value="16">a cada 16 batidas</option></select><button id="tapx" title="Voltar aos tempos da playlist" aria-label="Desligar o ritmo">✕</button></div></section>
-<section class="col"><div class="h2l"><h2>Playlists</h2></div><div id="pls"></div><button id="npl" class="add2">＋ Nova playlist</button></section>
+<section class="col" id="plsec"><div class="h2l"><h2>Playlists</h2></div><div id="pls"></div><button id="npl" class="add2">＋ Nova playlist</button></section>
 </aside>
 </main>
-<footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><button id="tg">Ajuste fino ▾</button></footer>
+<footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd><small>segure</small></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><button id="tg">Ajuste fino ▾</button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.24-1';
+const VERSAO='2026.12.24-2';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
@@ -253,6 +272,10 @@ const leExtra=n=>{const e=extras[n];if(!e||e.j==='x')return null;try{return JSON
 function poeExtra(n,v,t){const j=v===null?'x':JSON.stringify(v),e=extras[n];if(e&&e.j===j)return false;
   extras[n]={t:t??Math.max(Date.now(),(e?e.t:0)+1),j};salvaExtras();return true}
 const msg=t=>{$('msg').textContent=t||''};
+// pergunta e aviso dentro do painel (o confirm() do navegador trava a página e some em alguns navegadores)
+function pergunta(t,sim='Sim',nao='Cancelar'){return new Promise(ok=>{const d=$('dq');let r=false;$('dqt').textContent=t;$('dqs').textContent=sim;$('dqn').textContent=nao||'';$('dqn').hidden=!nao;
+  $('dqs').onclick=()=>{r=true;d.close()};$('dqn').onclick=()=>d.close();d.onclose=()=>ok(r);d.showModal();$('dqs').focus()})}
+const avisa=t=>pergunta(t,'OK',null);
 function prazo(p,ms,o){let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(Error('tempo esgotado: '+o)),ms))]).finally(()=>clearTimeout(t))}
 // Resposta: FA 01 xx canal grupo BATERIA MODO ... soma 8A (14 bytes)
 function bateria(v){
@@ -319,7 +342,9 @@ function insistiu(){const agora=Date.now();if(!bateu){bateu={g:gesto,t:agora};re
   if(bateu.g!==gesto&&agora-bateu.t>=500)return true;if(bateu.g===gesto)bateu.t=agora;return false}
 let BO=null,FL=null;const HIST=[];let ultPasso=0;
 let interno=false;   // comandos do próprio painel (blackout, flash, desfazer) não contam como mexida do operador
-function pinta(l,c,doPlayer){if(!doPlayer&&!interno){guardaPasso();if(BO){BO=null;acoes()}}if(!doPlayer&&P.toca)pausa();if(parou(l))return;l.ehShow=false;
+function pinta(l,c,doPlayer){const mao=!doPlayer&&!interno;
+  if(mao){guardaPasso();if(BO){BO.foto.delete(l);BO.tocava=false;if(![...BO.foto.values()].some(v=>v.c&&v.c.b>0))BO=null;acoes()}}   // no blackout, a luz que recebeu cor sai dele; as outras continuam esperando o VOLTAR
+  if(!doPlayer&&P.toca)pausa();if(mao&&cenaManual!==null){cenaManual=null;listaCenas()}if(parou(l))return;l.ehShow=false;
   if(c.b>LIM&&!livre()){pedidos.set(l,c);c=comBrilho(c,LIM);if(insistiu())pedeLiberacao();else{if(+$('br').value>LIM)$('br').value=LIM;mostra()}}
   else if(!doPlayer&&c.b<LIM){bateu=null;pedidos.delete(l)}
   l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
@@ -357,8 +382,10 @@ async function envia(l){                       // só a cor mais recente importa
 const parou=l=>!!(l.rec&&l.rec.fase==='parou');
 const estado=l=>parou(l)?'parou':l.rec||l.falhas>=FALHAS?'off':l.nivel===null?'nova':l.nivel>=100?'ok':l.nivel>50?'warn':'bad';
 const TXT={off:'SEM RESPOSTA: confira a luz',nova:'Lendo…',ok:'Tudo certo',warn:'Abaixo de 100%',bad:'BATERIA BAIXA: agir agora',parou:'Desisti de conectar'};
+const tomLuz=c=>{if(c.m==='show')c=resolve(c);return c.m==='hsi'?`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.5)}%)`:tom(c)};   // cor saturada de verdade (os botões usam tom, mais claro, para o texto aparecer)
+const luzB=b=>`brightness(${(.3+.7*Math.min(1,b/60)).toFixed(2)})`;   // potência baixa: quadradinho mais escuro
 function pintaTitulo(l){const c=corDe(l),el=l.q('.sw');if(!el)return;   // o quadradinho mostra a cor que a luz está agora
-  el.style.background=!c?'#1d1f24':c.b===0?'#000':tom(c);el.title=c?corTexto(c):'';el.textContent=c?kDe(c):''}
+  el.style.background=!c?'#1d1f24':c.b===0?'#000':tomLuz(c);el.style.filter=c&&c.b>0?luzB(c.b):'';el.title=c?corTexto(c):'';el.textContent=c?kDe(c):''}
 const kDe=c=>{if(c.m==='cct')return c.b>0?c.k+'K':'';if(c.m!=='rgb')return'';const v=c.v,w=v[3]+v[4];   // no player (5 LEDs): branco puro também mostra a temperatura
   return w>0&&v[0]+v[1]+v[2]<.5?Math.round((2800+3700*v[3]/w)/100)*100+'K':''}
 function atualiza(l){
@@ -389,12 +416,13 @@ async function adiciona(dev,lembrada=false){
   const l={dev,lembrada,veioLembrada:lembrada,desdeAdd:Date.now(),el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',caiu:false,desceu:false,pend:0,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,grupo:grupoOk(cfg().g)?cfg().g:grupoPadrao()};
   const nome=()=>cfg().nome||dev.name||'Luz';l.nome=nome;
   l.q('.n').textContent=nome();
-  l.q('.n').onclick=l.q('.se').onclick=()=>abreLuz(l);
+  l.q('.se').onclick=()=>abreLuz(l);l.q('.n').title='Escolher só esta luz';
+  el.addEventListener('click',e=>{if(e.target.closest('button:not(.n)'))return;foco=foco==='luz:'+chave?(grupoOk(l.grupo)?l.grupo:'Todas'):'luz:'+chave;alvo();espelha()});   // tocar no cartão escolhe só esta luz; de novo, volta ao grupo
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();atualiza(l)};
   l.q('.inf').onclick=()=>abreInfo(l);l.ek=ek;l.cfg=cfg;arrastavel(l);
   l.q('.ra').onclick=()=>{if(parou(l)){l.rec=null;reconecta(l)}else if(l.rec&&l.rec.pula)l.rec.pula()};
   l.q('.rp').onclick=()=>{if(!l.rec)return;l.rec.fase='parou';if(l.rec.pula)l.rec.pula();solta(l);atualiza(l);alvo()};
-  l.q('.x').onclick=()=>{if(confirm('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);if(l.rec)l.rec.fase='parou';solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if($('info').open&&infoDe===l)$('info').close();if(dev.forget)dev.forget().catch(()=>{})}};
+  l.q('.x').onclick=async()=>{if(await pergunta('Remover '+nome()+' do painel?')){luzes.splice(luzes.indexOf(l),1);if(l.rec)l.rec.fase='parou';solta(l);el.remove();alvo();$('vazio').hidden=!!luzes.length;if($('info').open&&infoDe===l)$('info').close();if(dev.forget)dev.forget().catch(()=>{})}};
   luzes.push(l);$('g').append(el);$('vazio').hidden=true;msg('');ordena();atualiza(l);alvo();
 }
 async function rodada(){           // uma luz por vez: o Bluetooth só abre uma conexão de cada vez (testado: juntas fica mais lento)
@@ -454,7 +482,7 @@ function som(grave,comSom=true){
 function liga(){ac=ac||new AudioContext();ac.resume();acesa()}
 let trava;
 async function acesa(){if(!navigator.wakeLock||document.hidden||(trava&&!trava.released))return;
-  try{trava=await navigator.wakeLock.request('screen')}catch{msg('Não consegui manter a tela acesa: ajuste isso no celular.')}}
+  try{trava=await navigator.wakeLock.request('screen')}catch{msg('O navegador não deixou manter a tela acesa. No celular, aumente o tempo para a tela apagar e desligue a economia de bateria.')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&luzes.length)acesa()});
 setInterval(()=>{const p=luzes.filter(l=>!l.visto&&Date.now()-l.alarme>REPETE);
   if(p.length){som(p.some(l=>l.est!=='warn'||l.desceu),p.some(tocaSom));p.forEach(l=>l.alarme=Date.now())}},1000);
@@ -476,13 +504,13 @@ function mostraLuz(){const conta=id=>luzes.filter(x=>x!==eg.l&&x.grupo===id).len
   $('dlzng').hidden=eg.lista.length>=8}
 $('dlzng').onclick=()=>{const id='g'+Date.now().toString(36);eg.lista.push([id,'']);eg.sel=id;mostraLuz();const ts=$('dlzg').querySelectorAll('input[type=text]');ts[ts.length-1].focus()};
 $('dlzx').onclick=$('dlzvolta').onclick=()=>$('dlz').close();
-$('dlzsalva').onclick=()=>{const l=eg.l,nome=$('dlzn').value.trim().slice(0,40);
+$('dlzsalva').onclick=async()=>{const l=eg.l,nome=$('dlzn').value.trim().slice(0,40);
   eg.lista.forEach(g=>g[1]=g[1].trim().slice(0,20));
-  if(eg.lista.some(g=>!g[1])){alert('Dê um nome para cada grupo (ou apague com ✕).');return}
-  const nomes=eg.lista.map(g=>g[1].toLowerCase());if(new Set(nomes).size!==nomes.length){alert('Dois grupos estão com o mesmo nome.');return}
+  if(eg.lista.some(g=>!g[1])){avisa('Dê um nome para cada grupo (ou apague com ✕).');return}
+  const nomes=eg.lista.map(g=>g[1].toLowerCase());if(new Set(nomes).size!==nomes.length){avisa('Dois grupos estão com o mesmo nome.');return}
   const antes=JSON.stringify(grupos()),novo=JSON.stringify(eg.lista);
   if(novo!==antes){const fica=new Set(eg.lista.map(g=>g[0])),apagados=grupos().filter(g=>!fica.has(g[0])),vao=luzes.filter(x=>x!==l&&!fica.has(x.grupo));
-    if(vao.length&&!confirm(`${vao.length===1?'1 luz está':vao.length+' luzes estão'} em grupo apagado (${apagados.map(g=>g[1]).join(', ')}) e vai para “${eg.lista[0][1]}”. Continuar?`))return;
+    if(vao.length&&!await pergunta(`${vao.length===1?'1 luz está':vao.length+' luzes estão'} em grupo apagado (${apagados.map(g=>g[1]).join(', ')}) e vai para “${eg.lista[0][1]}”. Continuar?`))return;
     poeExtra('§grupos',novo===JSON.stringify(GRUPOS0)?null:eg.lista);
     vao.forEach(x=>{x.grupo=eg.lista[0][0];poeExtra(x.ek,{...x.cfg(),g:x.grupo})})}
   l.grupo=eg.sel;poeExtra(l.ek,{...l.cfg(),...(nome?{nome}:{}),g:l.grupo});l.q('.n').textContent=l.nome();
@@ -500,7 +528,7 @@ function alvo(){$('ctl').hidden=!luzes.length;
   const gg=document.createElement('div'),gu=document.createElement('div');gg.className='gg';gu.className='gu';
   gg.append(...grupos().map(([id,n])=>bt(id,`${n} (${luzes.filter(l=>l.grupo===id).length})`)),bt('Todas',`Todas (${luzes.length})`));
   gu.append(...luzes.map(l=>bt('luz:'+l.chave,l.nome())));
-  $('gr').replaceChildren(gg,...(luzes.length>1?[gu]:[]));luzes.forEach(l=>l.el.classList.toggle('sel',alvos().includes(l)));$('acoes').hidden=!luzes.length;mostra()}
+  $('gr').replaceChildren(gg,...(luzes.length>1?[gu]:[]));{const n=foco==='Todas'?'todas as luzes':ehLuz(foco)?(luzDoFoco()?luzDoFoco().nome():''):nomeGrupo(foco);$('alvt').replaceChildren('as cores vão para ',Object.assign(document.createElement('b'),{textContent:n}))}luzes.forEach(l=>l.el.classList.toggle('sel',alvos().includes(l)));$('acoes').hidden=!luzes.length;mostra()}
 const CAMPOS=['ma','ke','sa','br'];
 function mostra(){CAMPOS.forEach(i=>{const n=$(i+'n');if(document.activeElement!==n)n.value=$(i).value});
   document.querySelectorAll('.hsi,.cct').forEach(e=>e.hidden=!e.classList.contains(modo));
@@ -533,13 +561,14 @@ const corCrua=(c,l)=>(c.luzes&&c.luzes[l.chave])||c[l.grupo]||null;
 const corNaCena=(c,l)=>resolve(corCrua(c,l));
 const corDaLuz=l=>{const c=corDe(l);return c&&c.m==='rgb'?(l.cena||null):c};   // no player a luz está em RGBCW: vale a cor da cena
 const tempoNovo=nome=>Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t||0)+1,(apagadas[nome]||0)+1);
-function aplicaCena(c){luzes.forEach(l=>{const k=corCrua(c,l);if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}});cenaManual=c.nome;espelha();listaCenas();msg('')}
+function aplicaCena(c){if(ehLuz(foco)){const l=luzDoFoco();foco=l&&grupoOk(l.grupo)?l.grupo:'Todas';alvo()}   // a escolha de uma luz só era um retoque: a cena devolve o alvo ao grupo
+  luzes.forEach(l=>{const k=corCrua(c,l);if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}});cenaManual=c.nome;espelha();listaCenas();msg('')}
 let cenaManual=null;
 function faixa(c){const pv=document.createElement('span');pv.className='pv';   // uma faixa por grupo, na ordem dos grupos
   pv.append(...grupos().map(([id])=>{const l=luzes.find(x=>x.grupo===id),k=l?corCrua(c,l):c[id],r=resolve(k),sp=document.createElement('span');
-    if(!r)sp.className='nada';else{sp.style.background=r.b===0?'#000':tom(r);if(r.m==='cct'&&r.b>0)sp.textContent=r.k+'K'}return sp}));return pv}
+    if(!r)sp.className='nada';else{sp.style.background=r.b===0?'#000':tomLuz(r);if(r.b>0)sp.style.filter=luzB(r.b);if(r.m==='cct'&&r.b>0)sp.textContent=r.k+'K'}return sp}));return pv}
 function listaCenas(){$('ce').replaceChildren(...cenas.map((c,i)=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button'),tt=document.createElement('span');
-  const ativa=P.pl&&P.cena?P.cena.nome===c.nome:!P.pl&&cenaManual===c.nome;
+  const ativa=P.toca&&P.cena?P.cena.nome===c.nome:cenaManual===c.nome;
   d.className='cn';a.className='ap'+(ativa?' agora':'');tt.className='tt';tt.textContent=c.nome;a.append(faixa(c),tt);
   if(i<9){const k=document.createElement('kbd');k.textContent=i+1;a.append(k)}a.title=c.nome+(i<9?' (tecla '+(i+1)+')':'');a.onclick=()=>aplicaCena(c);
   x.className='ed';x.textContent='✎';x.title='Editar a cena';x.setAttribute('aria-label','Editar a cena '+c.nome);x.onclick=()=>abreCena(c.nome);
@@ -570,10 +599,10 @@ function mostraCena(){
 $('dcepega').onclick=()=>{ed.cores=pegaCores();ed.Frente=ed.Fundo=null;mostraCena()};
 $('dcever').onclick=()=>{luzes.forEach(l=>{const k=ed.cores[l.chave]||ed[l.grupo];if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}});espelha()};
 $('dcex').onclick=$('dcevolta').onclick=()=>$('dce').close();
-$('dcesalva').onclick=()=>{const nome=$('dcen').value.trim().replace(/^§+/,'').trim().slice(0,60);
-  if(!nome){alert('Dê um nome para a cena.');$('dcen').focus();return}
-  if(!Object.keys(ed.cores).length&&!ed.Frente&&!ed.Fundo){alert('A cena não tem nenhuma cor.');return}
-  const outra=cenas.find(c=>c.nome===nome&&c.nome!==ed.orig);if(outra&&!confirm('Já existe “'+nome+'”. Substituir?'))return;
+$('dcesalva').onclick=async()=>{const nome=$('dcen').value.trim().replace(/^§+/,'').trim().slice(0,60);
+  if(!nome){avisa('Dê um nome para a cena.');$('dcen').focus();return}
+  if(!Object.keys(ed.cores).length&&!ed.Frente&&!ed.Fundo){avisa('A cena não tem nenhuma cor.');return}
+  const outra=cenas.find(c=>c.nome===nome&&c.nome!==ed.orig);if(outra&&!await pergunta('Já existe “'+nome+'”. Substituir?'))return;
   const grupo=g=>{const l=luzes.find(l=>l.grupo===g&&ed.cores[l.chave]);return l?{...ed.cores[l.chave]}:ed[g]||null};
   const nova={nome,Frente:grupo('Frente'),Fundo:grupo('Fundo'),luzes:{...ed.cores},t:tempoNovo(nome)};if(Object.keys(ed.p).length)nova.p={...ed.p};
   if(!Object.keys(nova.luzes).length)delete nova.luzes;
@@ -581,7 +610,7 @@ $('dcesalva').onclick=()=>{const nome=$('dcen').value.trim().replace(/^§+/,'').
   delete apagadas[nome];const i=cenas.findIndex(c=>c.nome===nome);if(i>=0)cenas[i]=nova;else cenas.push(nova);
   if(P.cena&&P.cena.nome===ed.orig)P.cena=nova;
   $('dce').close();salvaLocal();sincroniza()};
-$('dceapaga').onclick=()=>{const c=cenas.find(x=>x.nome===ed.orig);if(!c||!confirm('Apagar a cena “'+c.nome+'”?'))return;
+$('dceapaga').onclick=async()=>{const c=cenas.find(x=>x.nome===ed.orig);if(!c||!await pergunta('Apagar a cena “'+c.nome+'”?'))return;
   cenas=cenas.filter(y=>y!==c);if(c.t)apagadas[c.nome]=Math.max(Date.now(),c.t+1);$('dce').close();salvaLocal();sincroniza()};
 $('sc').onclick=()=>abreCena(null);
 // ---- playlists: o grupo de cenas que o player toca. Tempos padrão em "§pl:nome"; quem entra e as exceções ficam em cada cena (c.p)
@@ -594,7 +623,7 @@ function tempos(c,def){const o=c.p&&c.p[def.nome];return{e:Array.isArray(o)?numO
 const seg=x=>(Math.round(x*10)/10).toString().replace('.',',')+' s';
 function listaPls(){const nomes=nomesPl();
   $('pls').replaceChildren(...nomes.map(n=>{const def=plDef(n),d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button'),sm=document.createElement('small');
-    a.className='pn'+(P.pl===n?' agora':'');a.textContent=(P.pl===n&&P.toca?'▶ ':'')+n;sm.textContent=`${cenasDe(n).length} cenas · ${seg(def.e)} + ${seg(def.r)}${def.o==='emb'?' · embaralhada':''}`;a.append(sm);
+    a.className='pn'+(P.pl===n?' agora':'');a.textContent=(P.pl===n&&P.toca?'▶ ':'')+n;sm.textContent=`${cenasDe(n).length} cenas · ${seg(def.e)} cada · transição ${seg(def.r)}${def.o==='emb'?' · embaralhada':''}`;a.append(sm);
     a.title='Tocar esta playlist';a.onclick=()=>toca(n);x.className='ed';x.textContent='✎';x.title='Editar a playlist';x.setAttribute('aria-label','Editar a playlist '+n);x.onclick=()=>abrePl(n);d.append(a,x);return d}));
   if(!nomes.length){const p=document.createElement('p');p.className='vazio2';p.textContent='Nenhuma playlist ainda. Uma playlist é um conjunto de cenas que o player vai trocando sozinho.';$('pls').append(p)}
   const sel=$('pbl'),atual=P.pl||sel.value;sel.replaceChildren(new Option(nomes.length?'Escolha a playlist':'Sem playlists',''),...nomes.map(n=>new Option(n,n)));sel.value=nomes.includes(atual)?atual:'';
@@ -628,9 +657,9 @@ function mostraPl(){const g=$('dplc'),cab=t=>{const e=document.createElement('sp
 const defDoForm=()=>({nome:$('dpln').value.trim().replace(/^§+/,'').trim().slice(0,40),e:numOk($('dple').value,20,3600),r:numOk($('dplr').value,5,600),o:$('dplo').value==='emb'?'emb':'seq'});
 const exc=(L,pos)=>{const e=!L.esp||L.e===''?null:numOk(L.e,null,3600),r=!L.esp||L.r===''?null:numOk(L.r,null,600);return[e,r,pos]};
 const posEd=n=>ep.ordem.filter(x=>ep.linhas[x].on).indexOf(n);
-$('dplsalva').onclick=()=>{const def=defDoForm();
-  if(!def.nome){alert('Dê um nome para a playlist.');$('dpln').focus();return}
-  if(def.nome!==ep.orig&&plDef(def.nome)&&!confirm('Já existe a playlist “'+def.nome+'”. Substituir?'))return;
+$('dplsalva').onclick=async()=>{const def=defDoForm();
+  if(!def.nome){avisa('Dê um nome para a playlist.');$('dpln').focus();return}
+  if(def.nome!==ep.orig&&plDef(def.nome)&&!await pergunta('Já existe a playlist “'+def.nome+'”. Substituir?'))return;
   if(ep.orig&&ep.orig!==def.nome)poeExtra('§pl:'+ep.orig,null);
   poeExtra('§pl:'+def.nome,{e:def.e,r:def.r,o:def.o});
   cenas.forEach(c=>{const L=ep.linhas[c.nome],antes=JSON.stringify(c.p||{}),p={...(c.p||{})};
@@ -643,13 +672,13 @@ function recarregaPl(nome){P.pl=nome;P.def=plDef(nome);P.lista0=null;if(!P.def){
   if(c){P.cena=c;const i=P.ordem.indexOf(c.nome);if(i>0)P.i=i;else if(i<0){P.ordem.unshift(c.nome);P.i=0}else P.i=0;
     const t=temposMs(c);P.tr=t.r*P.fator;P.est=t.e*P.fator}else P.i=-1;
   listaPls();listaCenas()}
-$('dplapaga').onclick=()=>{const n=ep.orig;if(!n||!confirm('Apagar a playlist “'+n+'”? As cenas continuam existindo.'))return;
+$('dplapaga').onclick=async()=>{const n=ep.orig;if(!n||!await pergunta('Apagar a playlist “'+n+'”? As cenas continuam existindo.'))return;
   if(P.pl===n)para();poeExtra('§pl:'+n,null);
   cenas.forEach(c=>{if(c.p&&n in c.p){delete c.p[n];if(!Object.keys(c.p).length)delete c.p;c.t=tempoNovo(c.nome)}});
   $('dpl').close();salvaLocal();sincroniza()};
 $('dplprev').onclick=()=>{const def=defDoForm();def.nome=def.nome||'(nova)';
   const lista=ep.ordem.filter(n=>ep.linhas[n].on).map(n=>cenas.find(c=>c.nome===n)).filter(Boolean).map(c=>({...c,p:{[def.nome]:exc(ep.linhas[c.nome],posEd(c.nome))}}));
-  if(!lista.length){alert('Marque pelo menos uma cena.');return}toca(def.nome,{def,lista,prev:true})};
+  if(!lista.length){avisa('Marque pelo menos uma cena.');return}toca(def.nome,{def,lista,prev:true})};
 $('dplx').onclick=$('dplvolta').onclick=()=>$('dpl').close();
 $('dpl').addEventListener('close',()=>{if(P.prev)para()});
 $('npl').onclick=()=>abrePl(null);
@@ -710,13 +739,13 @@ function retoma(){if(!P.pl||!P.def)return;if(!P.lista0&&!plDef(P.pl)){para();ret
   P.toca=true;P.ult.clear();const c=P.cena&&listaDoPlayer().find(x=>x.nome===P.cena.nome);
   if(c)iniciaTrans(c);else{P.ordem=geraOrdem();P.i=0;iniciaTrans(listaDoPlayer().find(x=>x.nome===P.ordem[0]))}
   if(!P.timer)P.timer=setInterval(tique,PASSO);listaPls()}
-function pausa(){if(!P.toca)return;P.toca=false;clearInterval(P.timer);P.timer=0;
+function pausa(){if(!P.toca)return;P.toca=false;clearInterval(P.timer);P.timer=0;if(P.cena)cenaManual=P.cena.nome;
   luzes.forEach(l=>{const k=P.ult.get(l);if(k){const v=k.split(',').map(Number);l.cor={m:'rgb',v,b:soma(v)}}});
   if(P.prev){P.prev=false;P.lista0=null;P.pl=null;P.cena=null}listaPls();listaCenas()}
 function para(){pausa();P.pl=null;P.cena=null;P.lista0=null;P.prev=false;listaPls();listaCenas()}
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function barra(){const pb=$('pb');pb.classList.toggle('toca',P.toca);pb.classList.toggle('prev',P.prev);
-  $('pbp').textContent=P.toca?'❚❚':'▶';$('pbp').setAttribute('aria-label',P.toca?'Pausar':'Tocar');$('pbn').disabled=!P.pl&&!$('pbl').value;
+  $('pbp').innerHTML=(P.toca?'❚❚':'▶')+'<kbd>Espaço</kbd>';$('pbp').setAttribute('aria-label',P.toca?'Pausar':'Tocar');$('pbn').disabled=!P.pl&&!$('pbl').value;
   if(!P.pl||!P.cena){$('pbc').textContent='Player parado';$('pbt').textContent=nomesPl().length?'Toque numa playlist abaixo para tocar':'Crie uma playlist em “＋ Nova playlist”';$('pbg').firstChild.style.width='0';return}
   const tot=P.tr+P.est,dt=performance.now()-P.t0,feito=P.fase==='trans'?dt:P.tr+dt;
   const prox=P.def.o==='emb'&&P.i+1>=P.ordem.length?'(sorteio)':P.ordem[(P.i+1)%P.ordem.length];
@@ -914,7 +943,7 @@ confereVersao();setInterval(confereVersao,5*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereVersao()});
 $('estflags').textContent=!navigator.bluetooth?'Este navegador não tem Bluetooth.':lembra?'Neste aparelho: as duas opções estão ligadas.':'Neste aparelho: '+(navigator.bluetooth.getDevices?'falta a segunda opção.':'falta ativar as opções.');
 $('avf').hidden=DEMO||!navigator.bluetooth||lembra||guarda.get('avisoFlags')==='1';
-$('avv').onclick=()=>{$('eng').click();setTimeout(()=>$('flags').scrollIntoView({behavior:'smooth'}),60)};
+$('avv').onclick=()=>{$('eng').click();$('dflags').open=true;setTimeout(()=>$('flags').scrollIntoView({behavior:'smooth'}),60)};
 $('avo').onclick=()=>{guarda.set('avisoFlags','1');$('avf').hidden=true};
 let editando=-1;
 const campoE=()=>{const t=$('et').value;document.querySelectorAll('#ec .ehsi,#ec .ecct').forEach(e=>e.hidden=!e.classList.contains('e'+t))};
@@ -928,31 +957,32 @@ const fechaE=()=>{$('ec').hidden=true;$('lc').hidden=$('nova').hidden=$('padrao'
 $('ec').oninput=previa;
 $('epega').onclick=()=>{const c=modo==='cct'?{m:'cct',k:+$('ke').value}:{m:'hsi',h:+$('ma').value,s:+$('sa').value};preenche({n:$('en').value,h:0,s:100,k:3200,...c,b:+$('br').value})};
 $('ec').onsubmit=e=>{e.preventDefault();const c=lidoE();
-  if(!c.n){alert('Dê um nome para a cor.');$('en').focus();return}
-  if(cores.some((x,i)=>i!==editando&&x.n.toLowerCase()===c.n.toLowerCase())){alert('Já existe uma cor chamada “'+c.n+'”.');return}
+  if(!c.n){avisa('Dê um nome para a cor.');$('en').focus();return}
+  if(cores.some((x,i)=>i!==editando&&x.n.toLowerCase()===c.n.toLowerCase())){avisa('Já existe uma cor chamada “'+c.n+'”.');return}
   if(atrasado){const ant=editando>=0&&cores[editando].n;cores=coresGuardadas();editando=ant?cores.findIndex(x=>x.n===ant):-1;atrasado=false}
   if(editando<0)cores.push(c);else cores[editando]=c;salvaCores();fechaE()};
-$('eapaga').onclick=()=>{if(confirm('Apagar a cor “'+cores[editando].n+'”?')){cores.splice(editando,1);salvaCores();fechaE()}};
+$('eapaga').onclick=async()=>{if(await pergunta('Apagar a cor “'+cores[editando].n+'”?')){cores.splice(editando,1);salvaCores();fechaE()}};
 $('evolta').onclick=fechaE;$('nova').onclick=()=>edita(-1);
-$('padrao').onclick=()=>{if(confirm('Voltar às 10 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
-function poeSom(){somBat=$('csom').checked;somOff=$('csomd').checked;somNivel=+$('csomn').value;somLigado=somBat||somOff;
+$('padrao').onclick=async()=>{if(await pergunta('Voltar às 10 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
+function poeSom(){setTimeout(mostraResumo);somBat=$('csom').checked;somOff=$('csomd').checked;somNivel=+$('csomn').value;somLigado=somBat||somOff;
   guarda.set('somBat',somBat?'1':'0');guarda.set('somOff',somOff?'1':'0');guarda.set('somNivel',somNivel);$('csomn').disabled=!somBat;if(somLigado)liga()}
 $('csom').onchange=$('csomd').onchange=$('csomn').onchange=poeSom;
-$('climv').value=LIM;$('climv').onchange=()=>{const v=Math.round(+$('climv').value);if(Number.isFinite(v)&&$('climv').value!==''){LIM=Math.min(100,Math.max(10,v));guarda.set('limite',LIM);luzes.forEach(atualiza)}$('climv').value=LIM;mostraLimite()};
-$('climon').onchange=()=>{limOn=$('climon').checked;guarda.set('limiteOff',limOn?'0':'1');$('climv').disabled=!limOn;if(limOn)travaBrilho();mostraLimite();luzes.forEach(atualiza)};
-$('eng').onclick=()=>{$('csom').checked=somBat;$('csomd').checked=somOff;$('csomn').value=somNivel;$('csomn').disabled=!somBat;$('climv').value=LIM;$('climon').checked=limOn;$('climv').disabled=!limOn;fechaE();$('cfg').showModal()};
+$('climv').value=LIM;$('climv').onchange=()=>{const v=Math.round(+$('climv').value);if(Number.isFinite(v)&&$('climv').value!==''){LIM=Math.min(100,Math.max(10,v));guarda.set('limite',LIM);luzes.forEach(atualiza)}$('climv').value=LIM;mostraLimite();mostraResumo()};
+$('climon').onchange=()=>{limOn=$('climon').checked;setTimeout(mostraResumo);guarda.set('limiteOff',limOn?'0':'1');$('climv').disabled=!limOn;if(limOn)travaBrilho();mostraLimite();luzes.forEach(atualiza)};
+$('eng').onclick=()=>{$('csom').checked=somBat;$('csomd').checked=somOff;$('csomn').value=somNivel;$('csomn').disabled=!somBat;$('climv').value=LIM;$('climon').checked=limOn;$('climv').disabled=!limOn;fechaE();mostraResumo();$('cfg').showModal()};
+function mostraResumo(){$('cfgsom').textContent=[somBat&&'bateria em '+somNivel+'%',somOff&&'luz desconectada'].filter(Boolean).join(' · ')||'desligado';$('cfglim').textContent=limOn?LIM+'%':'desligado'}
 $('fecha').onclick=()=>$('cfg').close();
 // ---- comandos de show: blackout, flash, desfazer, atalhos e modos
 const fotografa=()=>new Map(luzes.map(l=>{const c=corDaLuz(l)||corDe(l);return[l,{c:c?{...c}:null,show:!!l.ehShow}]}));
 function guardaPasso(){const t=Date.now(),junto=t-ultPasso<1200;ultPasso=t;if(junto)return;   // um passo por gesto (arrastar conta como um)
-  HIST.push(fotografa());if(HIST.length>30)HIST.shift();acoes()}
+  HIST.push({m:fotografa(),bo:BO?{foto:new Map(BO.foto)}:null});if(HIST.length>30)HIST.shift();acoes()}
 function devolve(foto){interno=true;try{foto.forEach((v,l)=>{if(v.c&&luzes.includes(l)){pinta(l,{...v.c},true);l.ehShow=v.show}})}finally{interno=false}espelha()}
 function apagaTudo(c){interno=true;try{luzes.forEach(l=>{const a=corDe(l)||{m:'hsi',h:0,s:100,b:0};pinta(l,c||comBrilho(a.m==='rgb'?a:{...a},0),true)})}finally{interno=false}}
 function blackout(){if(FL)return;
   if(BO){const b=BO;BO=null;devolve(b.foto);if(b.tocava)retoma();acoes();return}
-  guardaPasso();ultPasso=0;BO={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo();acoes()}
+  ultPasso=0;guardaPasso();ultPasso=0;BO={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo();acoes()}
 // cor do flash nos 5 LEDs (R, G, B, frio, quente), guardada só neste aparelho
-const FL_PADRAO=[0,0,0,10,40];
+const FL_PADRAO=[0,0,0,17,68];   // 85 no total, na mesma mistura de frio e quente
 let corFl=(()=>{try{const v=JSON.parse(guarda.get('flash'));if(Array.isArray(v)&&v.length===5&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=100))return v}catch{}return FL_PADRAO.slice()})();
 function corFlash(){const v=corFl.slice(),t=soma(v),m=teto();return t>m?comBrilho({m:'rgb',v,b:t},m):{m:'rgb',v,b:t}}
 function mostraFl(){corFl.forEach((x,i)=>{if(document.activeElement!==$('fl'+i))$('fl'+i).value=x});const t=soma(corFl);
@@ -962,14 +992,15 @@ function mostraFl(){corFl.forEach((x,i)=>{if(document.activeElement!==$('fl'+i))
 $('flp').onclick=()=>{corFl=FL_PADRAO.slice();guarda.set('flash',JSON.stringify(corFl));mostraFl()};
 $('flx').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('flx').addEventListener(t,()=>flash(false)));
 mostraFl();$('eng').addEventListener('click',mostraFl);$('climon').addEventListener('change',mostraFl);$('climv').addEventListener('input',mostraFl);
-function flash(on){if(on){if(FL)return;FL={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo(corFlash());$('fl').classList.add('on')}
-  else{if(!FL)return;const f=FL;FL=null;devolve(f.foto);if(f.tocava)retoma();$('fl').classList.remove('on')}}
-function desfaz(){if(FL)return;const f=HIST.pop();if(!f){msg('Nada para desfazer.');return}BO=null;if(P.toca)pausa();devolve(f);cenaManual=null;listaCenas();acoes()}
+function flash(on){if(on){if(FL){clearTimeout(FL.solta);FL.solta=0;return}FL={foto:fotografa(),tocava:P.toca,t0:Date.now()};if(P.toca)pausa();apagaTudo(corFlash());$('fl').classList.add('on')}
+  else{if(!FL||FL.solta)return;const falta=350-(Date.now()-FL.t0);if(falta>0){FL.solta=setTimeout(()=>{FL.solta=0;flash(false)},falta);return}   // um toque rápido ainda dá um flash visível
+    const f=FL;FL=null;devolve(f.foto);if(f.tocava)retoma();$('fl').classList.remove('on')}}
+function desfaz(){if(FL)return;const f=HIST.pop();if(!f){msg('Nada para desfazer.');return}BO=null;if(P.toca)pausa();devolve(f.m);BO=f.bo?{foto:new Map(f.bo.foto),tocava:false}:null;cenaManual=null;listaCenas();acoes()}   // voltou para o blackout: o botão volta a dizer VOLTAR
 function acoes(){const b=$('bo');b.classList.toggle('on',!!BO);b.firstChild.textContent=BO?'VOLTAR':'BLACKOUT';$('un').disabled=!HIST.length}
 $('bo').onclick=blackout;$('un').onclick=desfaz;
 $('fl').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('fl').addEventListener(t,()=>flash(false)));
 $('fl').oncontextmenu=e=>e.preventDefault();
-$('tg').onclick=()=>{const on=document.body.classList.toggle('aj');$('tg').textContent=on?'Ajuste fino ▴':'Ajuste fino ▾'};
+$('tg').onclick=()=>{const on=document.body.classList.toggle('aj');$('tg').textContent=on?'Ajuste fino ▴':'Ajuste fino ▾';if(on)requestAnimationFrame(()=>$('aj').scrollIntoView({behavior:'smooth',block:'center'}))};
 function poeModo(m){const sh=m==='show';guarda.set('modo',sh?'show':'mont');document.body.classList.toggle('show',sh);$('mMont').setAttribute('aria-pressed',!sh);$('mShow').setAttribute('aria-pressed',sh)}
 $('mMont').onclick=()=>poeModo('mont');$('mShow').onclick=()=>poeModo('show');poeModo(guarda.get('modo')==='show'?'show':'mont');
 const digitando=e=>{const t=e.target;return document.querySelector('dialog[open]')||t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&t.type!=='range')};
@@ -985,7 +1016,7 @@ function mostraBS(){$('bst').textContent=BS.k+'K · '+BS.b+'%';$('bsq').style.ba
 function mudaBS(k,b){BS={k:Math.min(6500,Math.max(2800,Math.round(k/100)*100)),b:Math.min(100,Math.max(0,Math.round(b)))};guarda.set('bshow',JSON.stringify(BS));mostraBS();
   if(P.toca&&P.cena)luzesPlayer().forEach(l=>{const k=corCrua(P.cena,l);if(k&&k.m==='show'){const r=resolve(k);P.para.set(l,rgbDe(r));l.cena=r}});
   else luzes.forEach(l=>{if(l.ehShow){interno=true;try{pinta(l,resolve({m:'show'}),true)}finally{interno=false}l.ehShow=true}});
-  listaCenas();listaCores()}
+  listaCenas();listaCores();espelha()}
 $('bsw').onclick=()=>{mostraBS();$('dbs').showModal()};$('dbsx').onclick=$('dbsok').onclick=()=>$('dbs').close();
 $('dbsk').oninput=()=>mudaBS(+$('dbsk').value,BS.b);$('dbsb').oninput=()=>mudaBS(BS.k,+$('dbsb').value);
 $('dbsm').onclick=()=>mudaBS(BS.k,BS.b-1);$('dbsp').onclick=()=>mudaBS(BS.k,BS.b+1);
@@ -1021,9 +1052,9 @@ function abreImporte(d,titulo,origem){importe=d;$('dimpt').textContent=titulo;
   $('dimpd').textContent=`${origem} tem ${d.cenas.length} cenas e ${d.pls.length} playlists`+(d.cores.length?` e ${d.cores.length} cores`:'')+'. Os nomes e grupos das luzes deste aparelho não mudam.';
   $('cfg').close();$('dimp').showModal()}
 $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f)return;const d=leImporte(await f.text());
-  if(!d){alert('Esse arquivo não é de cenas do Palco Aceso.');return}abreImporte(d,'Importar cenas e playlists','O arquivo')};
+  if(!d){avisa('Esse arquivo não é de cenas do Palco Aceso.');return}abreImporte(d,'Importar cenas e playlists','O arquivo')};
 $('kit').onclick=()=>abreImporte(leImporte(KIT),'Kit do iluminador','O kit');
-$('dimpj').onclick=()=>aplicaImporte(false);$('dimps').onclick=()=>{if(confirm('Substituir tudo? As cenas e playlists que não estão no arquivo serão apagadas'+(codigo?' em todos os aparelhos com o código.':'.')))aplicaImporte(true)};
+$('dimpj').onclick=()=>aplicaImporte(false);$('dimps').onclick=async()=>{if(await pergunta('Substituir tudo? As cenas e playlists que não estão no arquivo serão apagadas'+(codigo?' em todos os aparelhos com o código.':'.')))aplicaImporte(true)};
 $('dimpx').onclick=$('dimpv').onclick=()=>{importe=null;$('dimp').close()};
 listaCores();mostraLimite();
 (async()=>{
