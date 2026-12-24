@@ -1,0 +1,29 @@
+<!-- @dsCard height=320 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+.capa{position:relative;width:960px;height:320px;background:var(--palco);overflow:hidden}
+svg{position:absolute;inset:0}
+.ambar{fill:var(--ambar)}.claro{fill:var(--ambar-claro)}.magenta{fill:var(--magenta)}.roxo{fill:var(--roxo)}.sup{fill:var(--palco-3)}.luz{fill:var(--texto)}
+.bloco{rx:var(--raio-g)}.pill{rx:12px}
+.txt{position:absolute;left:48px;bottom:40px;max-width:440px}
+h1{margin:0;font-family:var(--font-display);font-weight:800;font-size:120px;line-height:.95;letter-spacing:-.02em;color:var(--texto)}
+p{margin:12px 0 0;font-family:var(--font-texto);font-size:14px;color:var(--texto-suave)}
+</style>
+<div class="capa">
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+  <!-- blocos: ambar 160×264 (laje alta), magenta 136×216, roxo 72×144, ambar-claro 48×88, palco-3 como chão 480×48; cantos raio-g -->
+  <!-- arranjo: uma laje alta com satélites, todas sangrando pela borda de baixo, como fachos que chegam ao chão do palco -->
+  <!-- padrão: motivo literal (refletor) → pílulas de 24 de altura, raio 12, sobre cada laje: a marca é a luz que cai do alto -->
+  <!-- passos: espaco-4 (16) entre lajes, espaco-6 (24) acima; raios raio-g e metade da altura da pílula -->
+  <rect class="sup" x="480" y="272" width="480" height="48"/>
+  <rect class="bloco claro" x="496" y="232" width="48" height="104"/>
+  <rect class="bloco ambar" x="560" y="56" width="160" height="280"/>
+  <rect class="bloco magenta" x="736" y="104" width="136" height="232"/>
+  <rect class="bloco roxo" x="888" y="176" width="88" height="160"/>
+  <rect class="pill luz" x="608" y="24" width="64" height="24"/>
+  <rect class="pill luz" x="772" y="72" width="64" height="24"/>
+  <rect class="pill luz" x="900" y="144" width="48" height="24"/>
+</svg>
+<div class="txt"><h1>Palco<br>Aceso</h1><p>Nenhuma luz apaga no meio do show.</p></div>
+</div>
