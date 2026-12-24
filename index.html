@@ -150,11 +150,11 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 .grade{display:grid;grid-template-columns:auto 1fr auto auto 64px 64px;gap:4px 8px;align-items:center;font-size:13.5px}.grade .cab{font-size:12px;color:#a9adb7}.grade input[type=number]{width:72px;height:32px;font:600 14px system-ui;text-align:right;padding:0 6px;border:1px solid #4a5060;border-radius:7px;background:#0c0d10;color:#fff}.grade input[type=checkbox]{width:18px;height:18px;accent-color:#ffc85c}
 .grade input:disabled{opacity:.35}.grade .fora{color:#8a8f9a}.grade .mv{display:flex;gap:3px}.grade .mv button{width:30px;min-height:30px;padding:0;font-size:14px}.grade .mv button:disabled{opacity:.25}.grade .esp{font-size:12.5px;white-space:nowrap;display:flex;align-items:center;gap:5px;cursor:pointer}.grade .esp:has(input:disabled){opacity:.35;cursor:default}
 @media(max-width:560px){.grade{grid-template-columns:auto 1fr auto auto 52px 52px;gap:4px 5px}.grade .esp span{display:none}.grade input[type=number]{width:52px}}.duas{display:flex;gap:10px;flex-wrap:wrap}.duas .li{flex:1 1 220px}
-@media(min-width:1600px) and (min-height:900px){body{zoom:1.15}}
+@media(min-width:1600px) and (min-height:900px){body{zoom:1.15;min-height:calc(100dvh/1.15)!important}}
 #dcek{flex:0 1 62%;min-width:0;width:62%}
 @media(max-width:560px){.luzc{flex-wrap:wrap}.luzc b:not(.pc2){flex:1 1 30%}.luzc select{flex:1 1 45%}.luzc input{flex:1 1 70%}}
 @media(max-width:1100px){body.show #esq,body.show #dir{display:contents}body.show #cmd,body.show #aj{order:0}body.show #cen{order:1}body.show #pb,body.show #plsec{order:2}body.show #efe{order:3}#ctl{grid-template-columns:minmax(0,1fr)}#esq{grid-template-columns:1fr}#g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#acoes{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:620px){#bsw small{display:none}#ver{display:none}}
+@media(max-width:620px){#bsw small span{display:none}#ver{display:none}}
 @media(max-width:520px){body{padding:8px 8px 0}h1{font-size:16px;gap:6px}h1 img{width:26px;height:26px}#g{grid-template-columns:1fr}#am .gp{grid-template-columns:repeat(4,minmax(0,1fr))}#ce{grid-template-columns:repeat(2,minmax(0,1fr))}#acoes button{min-height:52px;font-size:14px;letter-spacing:0;padding:0 4px}#am button{white-space:normal;line-height:1.1;font-size:12px}body.show #g{grid-template-columns:repeat(2,minmax(0,1fr))}body.show #ce .ap{min-height:78px}body.show #ce .pv{height:30px}body.show #ce .tt{font-size:13.5px;padding:6px 8px 8px}#modo button{padding:0 8px}}
 :is(#aba,#dbsa){display:flex;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:3px;gap:2px;margin:6px 0 8px}:is(#aba,#dbsa) button{flex:1;border:0;background:transparent;color:var(--tx2);border-radius:7px;min-height:38px;padding:0 4px;line-height:1.1}:is(#aba,#dbsa) small{display:block;font-size:10px;font-weight:600;opacity:.7;letter-spacing:.04em}:is(#aba,#dbsa) [aria-pressed=true]{background:var(--ac2);color:var(--ac)}
 #aj input[type=range],#cbr input[type=range]{color-scheme:dark}
@@ -169,11 +169,19 @@ body.simples #am [data-t]{display:none}body.simples #am .rot{display:none!import
 body.simples #am button{min-height:40px}body.simples #limt{display:none}
 body.simples .c:not(.sel){opacity:.6}
 body.simples #aj .campo:not([hidden]){display:flex;align-items:center;gap:8px;margin-top:6px}body.simples #aj .li{display:contents}body.simples #aj .li label{flex:0 0 120px;order:0}body.simples #aj .campo input[type=range]{order:1;flex:1;min-width:0;width:auto;margin:0;height:34px}body.simples #aj .li span{order:2;flex:none}body.simples #aj .li input{width:66px}body #aj .li #ken{width:76px}
-@media(max-width:520px){body.simples #am{grid-template-columns:repeat(4,minmax(0,1fr))}header{gap:6px}#modo button{padding:0 7px;font-size:13px}body.simples h1 span{display:none}body.simples #add{font-size:0;width:44px;padding:0}body.simples #add::before{content:"＋";font-size:20px}body.simples #modo{flex:1}body.simples #modo button{flex:1}
+@media(max-width:520px){body.simples #am{grid-template-columns:repeat(4,minmax(0,1fr))}header{gap:6px}#modo button{padding:0 7px;font-size:13px}body.simples h1 span{display:none}#add{font-size:0;width:44px;padding:0}#add::before{content:"＋";font-size:20px}body.simples #modo{flex:1}body.simples #modo button{flex:1}
 body.simples .col{padding:8px 10px}body.simples #ctl,body.simples #esq{gap:8px}body.simples #aba{margin-top:0}
 body.simples #aj .campo .pm{display:none}body.simples #aj .li label{flex-basis:92px;font-size:13px}
 body.simples #acoes{gap:8px}body.simples #acoes>button{min-height:50px}}
 #infod dd{white-space:pre-line}
+/* rodapé sempre no pé da tela, mesmo com pouca coisa aberta */
+body{min-height:100dvh;display:flex;flex-direction:column}body>*{min-width:0;flex:none}body>#acoes{margin-top:auto;width:100%}
+#ir{display:none}@media(max-width:1100px){body.show:not(.simples) #ir{display:flex;order:-1;position:sticky;top:0;z-index:6;gap:4px;padding:6px 0;background:var(--bg)}#ir button{flex:1;min-width:0;padding:0 2px;font-size:13px;min-height:42px}body.show #ctl .col{scroll-margin-top:60px}}
+#pbc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbt{height:2.7em;line-height:1.35;overflow:hidden}#tapx[hidden]{display:inline-block;visibility:hidden}.tap{flex-wrap:nowrap}.tap select{flex:1;min-width:0}#tapx{flex:none}
+dialog{overscroll-behavior:contain}dialog .bt.fixo{position:sticky;bottom:-14px;background:#191b21;padding:10px 0 14px;margin-bottom:-14px;z-index:2}
+#dbsbo{color:#ff4d5e;border-color:#7a1420;background:#000;font-weight:800}#dbsbo.on{background:#e0141b;color:#fff}
+body:not(.show) #gr .gc:not([data-g=Todas]) .gs::before{content:"⠿";opacity:.45;margin-right:6px;cursor:grab}
+#man{display:block;margin:0 0 10px;padding:12px 14px;border:1px solid var(--ac);border-radius:10px;background:var(--ac2);color:var(--tx);text-decoration:none}#man b{display:block;color:var(--ac)}#man span{font-size:13px}
 /* seções retráteis */
 .cab2{cursor:pointer;justify-content:flex-start;user-select:none;-webkit-user-select:none;min-height:28px;border-radius:8px}.cab2 h2{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.cab2>.rs{flex:0 1 auto}#cmd .cab2 h2{flex:none}.cab2 .alvt{min-width:0}
 #esq:has(>#aj.fechado),#esq:has(>#cmd.fechado){grid-template-columns:minmax(0,1fr)}.cab2 .alvt{margin-left:auto}
@@ -190,8 +198,8 @@ body.simples #acoes{gap:8px}body.simples #acoes>button{min-height:50px}}
 @keyframes mst{0%,100%{background-color:hsl(var(--h) 95% 45%/var(--a))}50%{background-color:hsl(var(--h) 95% 45%/.08)}}
 .al#mst,#gr .gc.al{border-color:hsl(var(--h) 95% 55%);color:#fff;animation:mst var(--d) ease-in-out infinite}
 /* o número é o motivo do alerta: acende junto com a piscada */
-@keyframes mstn{0%,100%{background-color:#fff;color:#16171b;transform:scale(1.12)}50%{background-color:#0006;color:#fff;transform:none}}
-#mst.al #gerv,#gr .gc.al .gp1{font-weight:900;font-size:15px;border-color:#fff;animation:mstn var(--d) ease-in-out infinite}
+@keyframes mstn{0%,100%{transform:scale(1.14)}50%{transform:none}}
+#mst.al #gerv,#gr .gc.al .gp1{font-weight:900;font-size:15px;border-color:#fff;background:#fff;color:#16171b;animation:mstn var(--d) ease-in-out infinite}
 .iluz{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;vertical-align:-4px;-webkit-mask:var(--iluz) center/contain no-repeat;mask:var(--iluz) center/contain no-repeat;--iluz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 22h4M8.5 14.7A6.5 6.5 0 1 1 15.5 14.7C14.9 15.2 14.5 16 14.5 17h-5c0-1-.4-1.8-1-2.3z'/%3E%3C/svg%3E")}.li label .iluz{display:inline-block;margin-right:5px}.li label{white-space:nowrap}.iluz{color:var(--ac)}.al .iluz{color:#fff}.luzc .iluz{color:var(--ac)}.luzc .rl{display:flex;align-items:center;gap:6px;flex:1 1 130px;min-width:0}.luzc .rl input{flex:1;min-width:0}@media(max-width:560px){.luzc .rl{flex:1 1 70%}}
 #dbsq{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid #fff8;vertical-align:-4px;margin-right:8px}#dbsl[hidden]{display:none}.lbs{display:flex;align-items:center;gap:10px;min-height:38px}.lbs label{flex:0 0 124px;font-size:14px}.lbs label::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}.lbs input{flex:1;min-width:0}
 .npot{min-height:30px;min-width:50px;padding:0 4px;font-size:13.5px;font-variant-numeric:tabular-nums}#brn{cursor:pointer}
@@ -201,20 +209,21 @@ body.simples #acoes{gap:8px}body.simples #acoes>button{min-height:50px}}
 .c.warn .bf button{background:rgba(0,0,0,.14);border-color:#0003}.bf .b1[aria-pressed=true]{background:#e0141b!important;border-color:#fff8!important;color:#fff}.bf .f1.on{background:#fff!important;color:#000}
 body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.show .c .l2 .v{margin-left:auto}body.show .c.ok .s{display:none}body.show .c:not(.ok) .s{flex-basis:100%}
 @media(pointer:coarse){.bf button{width:40px;min-height:34px}}
-@media(max-width:520px){body.show .bf{gap:3px}body.show .bf button{width:29px;min-height:32px}body.show .c{padding-right:6px}body.show .c .l2{gap:3px}body.show .c .l2 .v{font-size:11.5px;gap:3px}body.show .v::before{width:14px;height:8px;border-width:1px}}
+@media(max-width:520px){body.show .bf{gap:6px}body.show .bf button{width:29px;min-height:36px}body.show .c{padding-right:6px}body.show .c .l2{gap:3px}body.show .c .l2 .v{font-size:11.5px;gap:3px}body.show .v::before{width:14px;height:8px;border-width:1px}}
 </style></head><body>
 <header><h1><img src="logo.svg" alt="" width="32" height="32"><span>Palco <b>Aceso</b></span><small id="ver"></small></h1>
 <div id="modo" role="group" aria-label="Modo do painel"><button id="mSimp" title="Simples: só escolher as luzes, a cor e a potência">Simples</button><button id="mMont" title="Montagem: conectar, dar nomes, criar e editar cenas e playlists">Montagem</button><button id="mShow" title="Show: só os comandos de tocar; nada de editar ou apagar">Show</button></div>
-<button id="bsw" title="Branco do show: a luz branca das cenas marcadas com “Branco do show”. Toque para ajustar."><i id="bsq"></i><small>Branco do show</small><b id="bst"></b><span class="bse" aria-hidden="true">✎</span></button>
+<button id="bsw" title="Branco do show: a luz branca das cenas marcadas com “Branco do show”. Toque para ajustar."><i id="bsq"></i><small>Branco<span> do show</span></small><b id="bst"></b><span class="bse" aria-hidden="true">✎</span></button>
 <span class="sp"></span>
 <button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="dbs" aria-labelledby="dbst"><div class="topo"><h2 id="dbst"><span id="dbsq"></span>Branco do show</h2><button id="dbsx" aria-label="Fechar">✕</button></div>
-<p class="dica">A luz branca das cenas marcadas com “Branco do show”. Mudou aqui, mudam todas essas cenas na hora, até a que está tocando. Vale só para este aparelho: ajuste a cada show conforme o local.</p>
+<p class="dica">A luz branca das cenas marcadas com “Branco do show”. Mudou aqui, mudam todas essas cenas na hora, até a que está tocando. Com o código de sincronização, muda também nos outros aparelhos.</p>
 <div id="dbsa" role="group" aria-label="Como ajustar o Branco do show"><button type="button" data-m="cct">Temperatura<small>2800K a 6500K</small></button><button type="button" data-m="led">5 LEDs<small>RGBCW</small></button></div>
 <div class="campo" id="dbsct"><div class="li"><label for="dbsk">Temperatura</label><span><b id="dbskv"></b><i>K</i></span></div><input type="range" id="dbsk" min="2800" max="6500" step="100"></div>
 <div id="dbsl" hidden></div>
 <div class="campo"><div class="li"><label for="dbsb"><span class="iluz" aria-hidden="true"></span>Potência</label><span><button type="button" class="pm" id="dbsm" aria-label="Diminuir">−</button><button type="button" class="npot" id="dbsbv" title="Digitar a potência"></button><button type="button" class="pm" id="dbsp" aria-label="Aumentar">+</button></span></div><input type="range" id="dbsb" min="0" max="100" step="1"></div>
-<div class="bt"><button type="button" class="p" id="dbsok">Pronto</button></div></dialog>
+<p class="limt" id="dbslim"></p>
+<div class="bt"><button type="button" id="dbsbo">BLACKOUT</button><button type="button" id="dbsun">↶ Desfazer</button><button type="button" class="p" id="dbsok">Pronto</button></div></dialog>
 <dialog id="dimp" aria-labelledby="dimpt"><div class="topo"><h2 id="dimpt">Importar cenas e playlists</h2><button id="dimpx" aria-label="Fechar">✕</button></div>
 <p class="dica" id="dimpd"></p>
 <div class="bt" style="flex-direction:column"><button type="button" class="p" id="dimpj">Juntar com as atuais (o que tiver o mesmo nome é substituído)</button><button type="button" id="dimps">Substituir tudo (apaga as cenas e playlists que não estão no arquivo)</button><button type="button" id="dimpv">Cancelar</button></div></dialog>
@@ -229,7 +238,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div class="bt"><button type="button" class="p" id="trvn">Manter em <span class="limv">80</span>%</button>
 <button type="button" id="segura"><i></i><span>Segure 3 segundos para liberar por 5 minutos</span></button></div></dialog>
 <dialog id="sincd" aria-labelledby="sinct"><div class="topo"><h2 id="sinct">☁ Sincronizar</h2><button id="sincx" aria-label="Fechar">✕</button></div>
-<p class="dica">Com um código, as cenas, playlists, cores, nomes das luzes e grupos ficam iguais em todos os aparelhos que usarem o mesmo código.</p>
+<p class="dica">Com um código, as cenas, playlists, cores, nomes das luzes, grupos e o Branco do show ficam iguais em todos os aparelhos que usarem o mesmo código.</p>
 <form id="nf"><input id="nc" aria-label="Código das cenas" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: banda-azul-4821"><button class="p">Abrir</button></form>
 <div class="li" id="na" hidden><span>Código: <strong id="nm"></strong></span><button id="ns">Sair</button></div>
 <p id="ne" role="status"></p></dialog>
@@ -244,7 +253,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <h3>Cor e potência de cada luz</h3><div id="dcel"></div>
 <div class="bt"><button type="button" id="dcepega">Pegar as cores que as luzes estão agora</button><button type="button" id="dcever">Mostrar esta cena nas luzes</button></div>
 <h3>Em quais playlists</h3><div class="marca" id="dcep"></div><p class="dica" id="dcepd"></p>
-<div class="bt"><button type="button" id="dceapaga">Apagar cena</button><button type="button" id="dcevolta">Cancelar</button><button type="button" class="p" id="dcesalva">Salvar</button></div></dialog>
+<div class="bt fixo"><button type="button" id="dceapaga">Apagar cena</button><button type="button" id="dcevolta">Cancelar</button><button type="button" class="p" id="dcesalva">Salvar</button></div></dialog>
 <dialog id="dpl" aria-labelledby="dplt"><div class="topo"><h2 id="dplt">Playlist</h2><button id="dplx" aria-label="Fechar">✕</button></div>
 <div class="li" style="margin-top:10px"><label for="dpln">Nome</label><input class="larga" id="dpln" maxlength="40" autocomplete="off" placeholder="ex.: Calminho"></div>
 <h3>Tempos padrão</h3><div class="duas">
@@ -255,6 +264,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div class="bt"><button type="button" id="dplprev">▶ Pré-visualizar (rápido)</button><button type="button" id="dplapaga">Apagar playlist</button></div>
 <div class="bt"><button type="button" id="dplvolta">Cancelar</button><button type="button" class="p" id="dplsalva">Salvar</button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
+<a id="man" href="manual.html" target="_blank" rel="noopener"><b>Manual de instruções</b><span>Como usar o painel, do começo ao show. Abre em outra aba.</span></a>
 <details><summary>Som de alerta <small id="cfgsom"></small></summary><div><label class="li chave"><span>Bateria em <select id="csomn" aria-label="Nível da bateria"><option value="50">50%</option><option value="25">25%</option></select> ou menos</span><input type="checkbox" id="csom"></label><label class="li chave"><span>Luz desconectada</span><input type="checkbox" id="csomd"></label>
 <p>A luz só informa 100, 75, 50 ou 25%. Em 75% está tudo certo. Em 50% o cartão fica amarelo, sem piscar. Em 25%, ou sem resposta, ele pisca em vermelho e o celular vibra. O som toca só nos alertas marcados. Deixe a página aberta e o aparelho na tomada.</p><button id="som">Testar som</button></div></details>
 <details><summary>Limite de potência <small id="cfglim"></small></summary><div><label class="li chave"><span>Ligar o limite de potência</span><input type="checkbox" id="climon"></label><div class="li"><label for="climv">Potência máxima sem liberar</label><span><input type="number" inputmode="numeric" id="climv" min="10" max="100" step="1"><i>%</i></span></div>
@@ -296,6 +306,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.<br><button id="dmo" style="margin-top:12px">Experimentar no modo de demonstração (4 luzes simuladas)</button></div>
 <div id="avd" hidden role="note"><p><b>Modo de demonstração:</b> 4 luzes simuladas (2 na frente, 2 no fundo). Teste cores, cenas e playlists à vontade. Nada aqui é sincronizado.</p><button id="avds">Sair da demonstração</button></div>
 <main id="ctl" hidden>
+<nav id="ir" aria-label="Ir para"><button data-ir="cmd">Cores</button><button data-ir="cen">Cenas</button><button data-ir="pb">Player</button><button data-ir="plsec">Playlists</button><button data-ir="efe">Efeitos</button></nav>
 <div id="esq">
 <section class="col" id="cmd"><div class="h2l"><h2 id="cmdt">Mandar para</h2><span class="alvt" id="alvt"></span></div><div id="gr"></div><div id="am"></div></section>
 <section class="col" id="aj"><div class="ajt"><span id="ajp"></span><h2>Ajuste fino · <span id="ajg"></span></h2></div>
@@ -328,7 +339,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd><small>segure</small></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><div id="mst"><label for="ger">MASTER</label><span class="iluz" aria-hidden="true"></span><input type="range" id="ger" min="0" max="100" step="1" value="100" title="Limita todas as luzes juntas, sem mudar as cores nem as cenas"><button type="button" id="gerv" title="Digitar o valor do MASTER">100%</button></div></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.24-4';
+const VERSAO='2026.12.24-5';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, REPETE=DEMO?4000:30000;
@@ -419,7 +430,8 @@ const livre=l=>!limOn||!!l&&Date.now()<(l.livreAte||0);   // a liberação vale 
 let gesto=0,bateu=null;addEventListener('pointerdown',()=>gesto++,true);addEventListener('keydown',()=>gesto++,true);
 function insistiu(){const agora=Date.now();if(!bateu){bateu={g:gesto,t:agora};return false}
   if(bateu.g!==gesto&&agora-bateu.t>=500)return true;if(bateu.g===gesto)bateu.t=agora;return false}
-let BO=null,FL=null;const HIST=[];let ultPasso=0;
+let BO=null,FL=null;const HIST=[];let ultPasso=0,ultTipo='';   // BO: {t0, h}. O blackout só tampa a saída: cores, cenas e player ficam guardados por baixo, com o relógio parado
+const relogio=()=>BO?BO.t0:performance.now(),avisoBO=()=>msg(BO?'Blackout ligado: a mudança já está pronta e aparece quando você tocar em VOLTAR.':'');
 // ---- saída: potência geral, fade, efeitos e flash só mudam o que é enviado; a cor escolhida de cada luz continua guardada, então desligar devolve tudo
 let TR=null,cruzando=false;   // transição de uma cena tocada na mão: {t0,T,de:Map(luz → 5 LEDs)}; só muda a saída, a cor da cena já fica guardada
 const cruzado=(l,v)=>{const a=TR&&TR.de.get(l);if(!a)return v;const f=Math.min(1,(performance.now()-TR.t0)/TR.T);return v.map((x,i)=>a[i]+(x-a[i])*f)};
@@ -427,7 +439,7 @@ const NG=new Map();   // fader de cada grupo (%), só enquanto o painel está ab
 let GER=100,FD=1,FT=0,EF=null,assT=0;   // potência geral (%), fator e relógio do fade, efeito ligado, confirmação no fim
 const nivel=l=>l.gs.reduce((a,g)=>a*(NG.get(g)??100)/100,GER/100);   // MASTER × fader de cada grupo da luz
 const ganho=l=>nivel(l)*FD*(EF?EF.g(l):1);
-const saida=(l,v)=>{if(FL||l.fl)return corFlash(l).v.map(x=>x*GER/100);if(l.apg)return[0,0,0,0,0];   // F e B do cartão valem só na saída desta luz: a cor escolhida, a cena e o player seguem por baixo
+const saida=(l,v)=>{if(FL||l.fl)return corFlash(l).v.map(x=>x*GER/100);if(BO||l.apg)return[0,0,0,0,0];   // F e B do cartão valem só na saída desta luz: a cor escolhida, a cena e o player seguem por baixo
   v=cruzado(l,v);const g=ganho(l);return g===1?v:v.map(x=>x*g)};
 const envioRGB=(l,c)=>comandoRGB({v:saida(l,rgbDe(c))});
 function rapido(l){                          // envio sem esperar resposta, em 5 LEDs: um comando só, sempre com o estado mais novo
@@ -443,8 +455,8 @@ function assenta(){clearTimeout(assT);assT=setTimeout(()=>{if(P.toca||FL||EF||FT
   luzes.forEach(l=>{if(l.cor&&!l.quer&&!l.pintando&&!parou(l)){l.quer={...l.cor};envia(l)}})},400)}
 let interno=false;   // comandos do próprio painel (blackout, flash, desfazer) não contam como mexida do operador
 function pinta(l,c,doPlayer){const mao=!doPlayer&&!interno;if(TR&&!cruzando)TR.de.delete(l);
-  if(mao&&FT)cancelaFade();if(mao)l.apg=false;   // escolher uma cor ou cena acende de novo a luz apagada no B
-  if(mao){guardaPasso();if(BO){BO.foto.delete(l);BO.tocava=false;if(![...BO.foto.values()].some(v=>v.c&&v.c.b>0))BO=null;acoes()}}   // no blackout, a luz que recebeu cor sai dele; as outras continuam esperando o VOLTAR
+  if(mao&&FT)cancelaFade();if(mao&&!cruzando)l.apg=false;   // escolher uma cor acende de novo a luz apagada no B; cena e player respeitam o B
+  if(mao){guardaPasso();if(BO)avisoBO()}
   if(!doPlayer&&P.toca)pausa();if(mao&&cenaManual!==null){cenaManual=null;listaCenas()}if(parou(l))return;l.ehShow=false;
   if(c.b>LIM&&!livre(l)&&cruzando)c=comBrilho(c,LIM);   // cena guardada acima do limite: entra no limite, sem perguntar
   else if(c.b>LIM&&!livre(l)){pedidos.set(l,c);c=comBrilho(c,LIM);if(insistiu())pedeLiberacao();else{if(+$('br').value>LIM)$('br').value=LIM;mostra()}}
@@ -487,7 +499,7 @@ const TXT={off:'SEM RESPOSTA: confira a luz',nova:'Lendo…',ok:'Tudo certo',war
 const tomLuz=c=>{if(c.m==='show')c=resolve(c);return c.m==='hsi'?`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.5)}%)`:tom(c)};   // cor saturada de verdade (os botões usam tom, mais claro, para o texto aparecer)
 const luzB=b=>`brightness(${(.3+.7*Math.min(1,b/60)).toFixed(2)})`, veu=b=>{const a=(.7-.7*Math.min(1,b/60)).toFixed(2);return`linear-gradient(rgb(0 0 0/${a}),rgb(0 0 0/${a})),`};   // potência baixa: quadradinho mais escuro
 function pintaTitulo(l){const c=l.fl?corFlash(l):corDe(l),el=l.q('.sw');if(!el)return;   // o quadradinho mostra a cor que a luz está agora
-  const b=!c||l.apg&&!l.fl?0:l.fl?c.b*GER/100:(c.m==='show'?resolve(c):c).b*nivel(l);
+  const b=!c||(BO||l.apg)&&!l.fl?0:l.fl?c.b*GER/100:(c.m==='show'?resolve(c):c).b*nivel(l);
   el.style.background=!c?'#1d1f24':b<=0?'#000':veu(b)+tomLuz(c);el.style.color=b<30?'#fff':'';el.title=c?corTexto(c):'';el.textContent=c&&b>0?kDe(c):'';
   if(c){const p=document.createElement('b');p.textContent=(b>0&&b<1?1:Math.round(b))+'%';el.append(p)}}   // potência que a luz está fazendo agora
 const kDe=c=>{if(c.m==='cct')return c.b>0?c.k+'K':'';if(c.m!=='rgb'&&c.m!=='led'||c.b<=0)return'';const v=c.v,w=v[3]+v[4];   // no player (5 LEDs): branco puro também mostra a temperatura
@@ -649,6 +661,7 @@ const ehLuz=f=>f.startsWith('luz:'),luzDoFoco=()=>luzes.find(l=>'luz:'+l.chave==
 const alvos=()=>luzes.filter(l=>!parou(l)&&(foco==='Todas'||(foco==='sel'?!SEL||SEL.has(l.chave):ehLuz(foco)?'luz:'+l.chave===foco:l.gs.includes(foco))));
 const corDe=l=>l.quer||l.cor, corGrupo=g=>{const l=luzes.find(l=>l.gs.includes(g)&&corDe(l));return l?{...corDe(l)}:null};
 function espelha(){const l=alvos().find(corDaLuz);if(l){const c=corDaLuz(l);pend=false;modo=c.m;poeControles(c);$('br').value=c.b}mostra()}
+const ficaNaAba=m=>{if(simples()&&modo!==m){poeAba(m);pend=false;mostra()}};   // trocar as luzes escolhidas não troca Branco/Cor/5 LEDs: os botões ficam no lugar
 function poeControles(c){if(c.m==='cct')$('ke').value=c.k;else if(c.m==='hsi'){$('ma').value=c.h;$('sa').value=c.s}else{if(soma(c.v))mix=c.v.slice();poeLeds(rgbDe(c))}}
 function poeLeds(v){LEDS.forEach((i,j)=>$(i).value=Math.round(v[j]))}
 const corPainel=()=>{const b=+$('br').value;return modo==='cct'?{m:'cct',k:+$('ke').value,b}:modo==='hsi'?{m:'hsi',h:+$('ma').value,s:+$('sa').value,b}:{m:'led',v:mix.slice(),b}};
@@ -661,7 +674,7 @@ function poeAba(m){if(m===modo)return;const c=corPainel(),v=rgbDe({...c,b:c.b||5
   modo=m;pend=true;mostra()}
 function arredonda(v){const t=Math.round(soma(v)),r=v.map(Math.floor);let f=t-soma(r);v.map((x,i)=>[x-r[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(f>0){r[i]++;f--}});return r}   // inteiros com a mesma soma
 document.querySelectorAll('#aba button').forEach(b=>b.onclick=()=>poeAba(b.dataset.m));
-function escolhe(s){SEL=s&&s.size===luzes.length?null:s;if($('msg').textContent.startsWith('Toque nas'))msg('');alvo();espelha()}   // null = todas, inclusive as que conectarem depois
+function escolhe(s){SEL=s&&s.size===luzes.length?null:s;if($('msg').textContent.startsWith('Toque nas'))msg('');const m=modo;alvo();espelha();ficaNaAba(m)}   // null = todas, inclusive as que conectarem depois
 // Cada grupo tem nome (escolhe), B, F e um fader só dele. Os elementos só são refeitos quando a lista muda, para não soltar o fader no meio do gesto
 let grKey='';
 const iluz=()=>{const i=document.createElement('span');i.className='iluz';i.setAttribute('aria-hidden','true');return i};
@@ -673,10 +686,10 @@ function poeNG(id,v){NG.set(id,Math.min(100,Math.max(0,Math.round(v))));mostraGr
 // ordem dos cards dos grupos (só na tela; vai pelo código): fica fora de "§grupos" porque aquela ordem decide qual grupo vale primeiro nas cenas
 function gruposNaTela(){const o=leExtra('§ordgr'),a=Array.isArray(o)?o:[],pos=g=>{const i=a.indexOf(g[0]);return i<0?99:i};return grupos().slice().sort((x,y)=>pos(x)-pos(y))}
 function ordemGrupos(){const ids=[...document.querySelectorAll('#gr .gg>.gc')].map(d=>d.dataset.g).filter(i=>i!=='Todas');grKey='';if(poeExtra('§ordgr',ids))sincroniza();mostraGrupos()}
-function mostraGrupos(){const key=JSON.stringify([foco==='sel',gruposNaTela(),luzes.map(l=>[l.chave,l.nome()])]);
+function mostraGrupos(){const key=JSON.stringify([simples(),gruposNaTela(),luzes.map(l=>[l.chave,l.nome()])]);
   if(key!==grKey&&!(arrastando&&grKey)){grKey=key;const E=(t,c,x)=>Object.assign(document.createElement(t),{className:c||'',textContent:x||''});
     const gg=E('div','gg'),cel=([id,n])=>{const d=E('div','gc'),s=E('button','gs');s.append(E('span','',n));d.dataset.g=id;
-      s.onclick=()=>{if(foco==='sel')escolhe(new Set(vivasDo(id).map(l=>l.chave)));else{foco=id;alvo();espelha()}};d.append(s);
+      s.onclick=()=>{if(simples())escolhe(new Set(vivasDo(id).map(l=>l.chave)));else{foco=id;alvo();espelha()}};d.append(s);
       if(id!=='Todas'){const bf=E('span','bf'),b=E('button','b1','B'),f=E('button','f1','F'),r=E('input','gf'),p=E('button','gp1');
         b.title='Apaga só o grupo '+n+'; toque de novo para voltar';f.title='Flash só no grupo '+n+' enquanto segurar';b.setAttribute('aria-label','Apagar o grupo '+n);f.setAttribute('aria-label','Flash no grupo '+n);
         b.onclick=()=>{const v=vivasDo(id),on=!v.every(l=>l.apg);v.forEach(l=>{l.apg=on;reenviaUma(l)});assenta()};
@@ -688,7 +701,7 @@ function mostraGrupos(){const key=JSON.stringify([foco==='sel',gruposNaTela(),lu
       return d};
     const gu=E('div','gu');gg.append(...gruposNaTela().map(cel),cel(['Todas','Todas']));
     gu.append(...luzes.map(l=>{const b=E('button','',l.nome());b.dataset.f='luz:'+l.chave;b.onclick=()=>{foco=b.dataset.f;alvo();espelha()};return b}));
-    $('gr').replaceChildren(gg,...(luzes.length>1&&foco!=='sel'?[gu]:[]))}
+    $('gr').replaceChildren(gg,...(luzes.length>1&&!simples()?[gu]:[]))}
   $('gr').querySelectorAll('.gc').forEach(d=>{const id=d.dataset.g,v=vivasDo(id),s=d.querySelector('.gs');s.setAttribute('aria-pressed',marcado(id));s.disabled=!v.length;
     s.dataset.n=id==='Todas'?luzes.length:luzes.filter(l=>l.gs.includes(id)).length;if(id==='Todas')return;
     const b=d.querySelector('.b1'),f=d.querySelector('.f1'),n=NG.get(id)??100;b.disabled=f.disabled=!v.length;b.setAttribute('aria-pressed',v.length>0&&v.every(l=>l.apg));f.classList.toggle('on',v.length>0&&v.every(l=>l.fl));
@@ -703,10 +716,10 @@ function mostra(){CAMPOS.forEach(i=>{const n=$(i+'n');if(document.activeElement!
   document.querySelectorAll('.hsi,.cct,.led').forEach(e=>e.hidden=!e.classList.contains(modo));
   $('ajg').textContent=nomeFoco();$('ajp').style.background=tom({...corPainel(),b:50})}
 function semLuz(){if(alvos().length)return false;msg(foco==='sel'?'Toque nas luzes que você quer mudar.':'Nenhuma luz em “'+nomeFoco()+'”.');return true}
-const bDe=l=>{const f=BO&&BO.foto.get(l),c=resolve(f&&f.c||corDaLuz(l)||corDe(l));return c?Math.round(c.b):0};   // potência da luz agora (no blackout, a de antes dele)
+const bDe=l=>{const c=resolve(corDaLuz(l)||corDe(l));return c?Math.round(c.b):0};   // potência escolhida da luz (o blackout não mexe nela)
 function aplica(soBrilho){const b=+$('br').value;mostra();if(semLuz())return;if($('msg').textContent.startsWith('Toque nas'))msg('');
   const c=corPainel(),so=soBrilho&&!pend;pend=false;
-  alvos().forEach(l=>pinta(l,so&&corDe(l)?comBrilho(corDaLuz(l)||corDe(l),b):{...c,b:soBrilho?b:bDe(l)||b}));if(modo==='led')espelha()}
+  alvos().forEach(l=>pinta(l,so&&corDe(l)?comBrilho(corDaLuz(l)||corDe(l),b):{...c,b:soBrilho?b:bDe(l)||b}));if(modo==='led'){espelha();ficaNaAba('led')}}
 function aplicaLed(j){if(semLuz()){espelha();return}const v=LEDS.map(i=>+$(i).value);v[j]=Math.max(0,Math.min(v[j],100-soma(v)+v[j]));   // a luz não passa de 100 na soma
   const b=soma(v);if(b)mix=v;pend=false;$('br').value=b;alvos().forEach(l=>pinta(l,b?{m:'led',v:v.slice(),b,i:j}:{m:'led',v:mix.slice(),b:0}));espelha()}
 const mexe=i=>{const j=LEDS.indexOf(i);if(j>=0)aplicaLed(j);else aplica(i==='br')};
@@ -741,10 +754,13 @@ try{cenas=JSON.parse(guarda.get('cenas'))||[{nome:EXEMPLO,Frente:{m:'cct',k:3200
 try{apagadas=JSON.parse(guarda.get('apagadas'))||{}}catch{}
 cenas.forEach(c=>{if(typeof c.t!=='number')c.t=c.nome===EXEMPLO?0:1});
 const salvaLocal=()=>{cenas.sort((a,b)=>(a.ord??1e6)-(b.ord??1e6));guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas();listaPls()};
-// "Branco do show": a cor {m:'show'} numa cena vira o branco ajustado para o show de hoje (só neste aparelho)
-let BS=(()=>{try{const v=JSON.parse(guarda.get('bshow'));if(v&&v.k>=2800&&v.k<=10000&&v.b>=0&&v.b<=100){const o={k:Math.round(v.k),b:Math.round(v.b)};
-  if(Array.isArray(v.v)&&v.v.length===5&&v.v.every(x=>Number.isInteger(x)&&x>=0&&x<=100)&&v.v.some(x=>x)){o.v=v.v;o.led=!!v.led}return o}}catch{}return{k:2800,b:12}})();   // k: temperatura; v: mistura dos 5 LEDs, que vale quando led está ligado; b: potência nos dois
-const corBS=()=>BS.led?{m:'led',v:BS.v.slice(),b:BS.b}:{m:'cct',k:BS.k,b:BS.b},textoBS=()=>(BS.led?'RGBCW':BS.k+'K')+' · '+BS.b+'%';
+// "Branco do show": a cor {m:'show'} numa cena vira o branco ajustado para o show de hoje (um só para todos os aparelhos com o mesmo código)
+// k: temperatura; b: potência; v: mistura dos 5 LEDs, que vale com led ligado; o: potência do outro modo
+const bsOk=v=>{if(!v||typeof v!=='object'||!(v.k>=2800&&v.k<=10000&&v.b>=0&&v.b<=100))return null;const o={k:Math.round(v.k),b:Math.round(v.b)};
+  if(Array.isArray(v.v)&&v.v.length===5&&v.v.every(x=>Number.isInteger(x)&&x>=0&&x<=100)&&v.v.some(x=>x)){o.v=v.v.slice();o.led=!!v.led;if(v.o>=0&&v.o<=100)o.o=Math.round(v.o)}return o};
+let BS=(()=>{try{return bsOk(leExtra('§bs'))||bsOk(JSON.parse(guarda.get('bshow')))}catch{}})()||{k:2800,b:12};
+const topoBS=()=>limOn?LIM:100,bBS=()=>Math.min(BS.b,topoBS());   // o número mostrado é o que sai na luz: nunca passa do limite
+const corBS=()=>BS.led?{m:'led',v:BS.v.slice(),b:bBS()}:{m:'cct',k:BS.k,b:bBS()},textoBS=()=>(BS.led?'RGBCW':BS.k+'K')+' · '+bBS()+'%';
 const resolve=c=>c&&c.m==='show'?corBS():c;
 const corCrua=(c,l)=>(c.luzes&&c.luzes[l.chave])||l.gs.map(g=>c[g]).find(Boolean)||null;
 const corNaCena=(c,l)=>resolve(corCrua(c,l));
@@ -753,7 +769,7 @@ const tempoNovo=nome=>Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t|
 function aplicaCena(c){if(ehLuz(foco)){const l=luzDoFoco();foco=l&&grupoOk(l.grupo)?l.grupo:'Todas';alvo()}   // a escolha de uma luz só era um retoque: a cena devolve o alvo ao grupo
   const T=1000*$('trc').value,de=new Map();if(T)luzes.forEach(l=>{const c0=corDe(l);if(c0&&corCrua(c,l))de.set(l,cruzado(l,P.toca?vetorAtual(l):rgbDe(c0)))});
   paraTR();if(T&&de.size){const t=TR={t0:performance.now(),T,de};t.timer=setInterval(()=>{if(TR!==t)return;if(performance.now()-t.t0>=T){paraTR();reenvia();assenta()}else reenvia()},PASSO)}
-  cruzando=true;try{luzes.forEach(l=>{const k=corCrua(c,l);if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}})}finally{cruzando=false}cenaManual=c.nome;espelha();listaCenas();msg('')}
+  cruzando=true;try{luzes.forEach(l=>{const k=corCrua(c,l);if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}})}finally{cruzando=false}cenaManual=c.nome;espelha();listaCenas();avisoBO()}
 let cenaManual=null;
 function paraTR(){if(TR)clearInterval(TR.timer);TR=null}
 $('trc').value=guarda.get('trc')||'0';if(!$('trc').value)$('trc').value='0';$('trc').onchange=()=>guarda.set('trc',$('trc').value);
@@ -764,8 +780,9 @@ let arrastando=false;
 function ordemCenas(){const els=[...$('ce').children],nova=els.map(e=>cenas.find(c=>c.nome===e.dataset.nome)).filter(Boolean);
   nova.forEach((c,i)=>{if(c.ord!==i){c.ord=i;if(c.t)c.t=tempoNovo(c.nome);else c.t=1}});salvaLocal();sincroniza()}
 function faixa(c){const pv=document.createElement('span');pv.className='pv';   // uma faixa por grupo, na ordem dos grupos
-  pv.append(...grupos().filter(([id])=>luzes.some(x=>x.grupo===id)||!luzes.some(x=>x.gs.includes(id))).map(([id])=>{const l=luzes.find(x=>x.grupo===id),k=l?corCrua(c,l):c[id],r=resolve(k),sp=document.createElement('span');
-    if(!r)sp.className='nada';else{sp.style.background=r.b===0?'#000':tomLuz(r);if(r.b>0)sp.style.filter=luzB(r.b);if(r.m==='cct'&&r.b>0)sp.textContent=r.k+'K'}return sp}));return pv}
+  pv.append(...grupos().filter(([id])=>luzes.some(x=>x.grupo===id)||!luzes.some(x=>x.gs.includes(id))).map(([id])=>{const l=luzes.find(x=>x.grupo===id),k=l?corCrua(c,l):c[id],r=resolve(k),sp=document.createElement('span'),
+      fs=[...new Set(luzes.filter(x=>x.grupo===id).map(x=>{const q=resolve(corCrua(c,x));return!q?'#1b1e24':q.b?tomLuz(q):'#000'}))];   // luzes diferentes no mesmo grupo: a faixa se divide
+    if(!r)sp.className='nada';else{sp.style.background=r.b===0?'#000':tomLuz(r);if(r.b>0)sp.style.filter=luzB(r.b);if(r.m==='cct'&&r.b>0)sp.textContent=r.k+'K';if(fs.length>1){sp.textContent='';sp.style.filter='';sp.style.background='linear-gradient(90deg,'+fs.map((f,i)=>f+' '+100*i/fs.length+'% '+100*(i+1)/fs.length+'%').join(',')+')'}}return sp}));return pv}
 function listaCenas(){if(arrastando)return;const tc=teclas();$('ce').replaceChildren(...cenas.map((c,i)=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button'),tt=document.createElement('span');
   const ativa=P.toca&&P.cena?P.cena.nome===c.nome:cenaManual===c.nome;
   d.className='cn';a.className='ap'+(ativa?' agora':'');tt.className='tt';tt.textContent=c.nome;a.append(faixa(c),tt);
@@ -784,7 +801,10 @@ function abreCena(nome){const c=nome?cenas.find(x=>x.nome===nome):null;if(nome&&
   ed={orig:c?c.nome:null,cores,p:{...(c&&c.p||{})},Frente:c&&c.Frente,Fundo:c&&c.Fundo,k:c&&Number.isInteger(c.k)?c.k:null};
   $('dcek').replaceChildren(new Option('Automática',''),...[1,2,3,4,5,6,7,8,9,0].map(k=>{const d=cenas.find(x=>x.k===k&&x!==c);return new Option(k+(d?' (hoje: '+d.nome.slice(0,24)+')':''),k)}));$('dcek').value=ed.k===null?'':ed.k;
   $('dcet').textContent=c?'Editar cena':'Nova cena';$('dcen').value=c?c.nome:'';$('dceapaga').hidden=!c;
-  mostraCena();$('dce').showModal();if(!c)$('dcen').focus()}
+  mostraCena();ed.foto=fotoEd();$('dce').showModal();if(!c)$('dcen').focus()}
+const fotoEd=()=>JSON.stringify([ed.cores,ed.p,$('dcen').value,$('dcek').value]);
+async function fechaCena(){if(fotoEd()!==ed.foto&&!await pergunta('Descartar as mudanças desta cena?','Descartar','Continuar editando'))return;$('dce').close()}
+$('dce').addEventListener('cancel',e=>{e.preventDefault();fechaCena()});
 function mostraCena(){
   $('dcel').replaceChildren(...Object.entries(ed.cores).map(([k,c])=>{const d=document.createElement('div'),i=document.createElement('i'),b=document.createElement('b');
     d.className='luzc';b.textContent=tituloLuz(k)+(luzes.some(l=>l.chave===k)?'':' (não conectada)');
@@ -805,7 +825,7 @@ function mostraCena(){
   $('dcepd').textContent=nomes.length?'Cenas em “Nenhuma” continuam funcionando no botão, só não entram no player.':'Ainda não há playlists. Crie uma em “＋ Nova playlist”.'}
 $('dcepega').onclick=()=>{ed.cores=pegaCores();ed.Frente=ed.Fundo=null;mostraCena()};
 $('dcever').onclick=()=>{luzes.forEach(l=>{const k=ed.cores[l.chave]||ed[l.grupo];if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}});espelha()};
-$('dcex').onclick=$('dcevolta').onclick=()=>$('dce').close();
+$('dcex').onclick=$('dcevolta').onclick=fechaCena;
 $('dcesalva').onclick=async()=>{const nome=$('dcen').value.trim().replace(/^§+/,'').trim().slice(0,60);
   if(!nome){avisa('Dê um nome para a cena.');$('dcen').focus();return}
   if(!Object.keys(ed.cores).length&&!ed.Frente&&!ed.Fundo){avisa('A cena não tem nenhuma cor.');return}
@@ -931,7 +951,7 @@ function bate(){const t=performance.now();TAP.taps=TAP.taps.filter(x=>t-x<2500);
 function mostraTap(){$('bpm').textContent=TAP.bpm||'—';$('tapx').hidden=!TAP.bpm;$('tapn').value=String(TAP.n);barra();noRitmo()}
 $('tapb').onclick=bate;$('tapx').onclick=()=>{TAP.bpm=0;TAP.taps=[];if(P.toca&&P.cena)iniciaTrans(P.cena);mostraTap()};
 $('tapn').onchange=()=>{TAP.n=+$('tapn').value;guarda.set('tapn',TAP.n);if(P.toca&&P.cena&&TAP.bpm)iniciaTrans(P.cena);mostraTap()};
-function tique(){if(!P.toca)return;const agora=performance.now(),dt=agora-P.t0;
+function tique(){if(!P.toca)return;const agora=relogio(),dt=Math.max(0,agora-P.t0);
   if(P.fase==='trans'){const f=P.tr?Math.min(1,dt/P.tr):1;
     P.para.forEach((b,l)=>{if(!luzes.includes(l)||parou(l))return;const a=P.de.get(l);manda(l,capa(a&&b?a.map((x,i)=>x+(b[i]-x)*f):b||a||[0,0,0,0,0],l))});
     if(f>=1){P.fase='est';P.t0=agora}}
@@ -956,7 +976,7 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+'
 function barra(){const pb=$('pb');pb.classList.toggle('toca',P.toca);pb.classList.toggle('prev',P.prev);
   $('pbp').innerHTML=(P.toca?'❚❚':'▶')+'<kbd>Espaço</kbd>';$('pbp').setAttribute('aria-label',P.toca?'Pausar':'Tocar');$('pbn').disabled=!P.pl&&!$('pbl').value;
   if(!P.pl||!P.cena){$('pbc').textContent='Player parado';$('pbt').textContent=nomesPl().length?'Toque numa playlist abaixo para tocar':'Crie uma playlist em “＋ Nova playlist”';$('pbg').firstChild.style.width='0';return}
-  const tot=P.tr+P.est,dt=performance.now()-P.t0,feito=P.fase==='trans'?dt:P.tr+dt;
+  const tot=P.tr+P.est,dt=Math.max(0,relogio()-P.t0),feito=P.fase==='trans'?dt:P.tr+dt;
   const prox=P.def.o==='emb'&&P.i+1>=P.ordem.length?'(sorteio)':P.ordem[(P.i+1)%P.ordem.length];
   $('pbc').textContent=(P.toca?'':'Pausado · ')+P.pl+(P.prev?' (pré-visualização)':'')+' · '+P.cena.nome;
   $('pbt').textContent=P.toca?`${P.fase==='trans'?'Transição':'Estática'} · troca em ${mmss(tot-feito)}${TAP.bpm&&!P.prev?' · no ritmo ('+TAP.bpm+' BPM)':''} · depois: ${prox}`:'Toque ▶ para continuar. Mexer numa cor ou cena pausa o player.';
@@ -1016,15 +1036,23 @@ async function sincroniza(entrando){
   }while(deNovo&&codigo)})();
   try{await ocupado}finally{ocupado=null}
 }
-function telaCodigo(){$('nf').hidden=!!codigo;$('na').hidden=!codigo;$('nm').textContent=codigo;$('sincb').textContent=codigo?'☁ '+codigo:'☁ Sincronizar';$('sincb').classList.toggle('on',!!codigo);
+let VIVO=null,vivoDe='';
+const conhece=r=>!r||typeof r.n!=='string'||typeof r.t!=='number'||(r.n[0]==='§'?(extras[r.n]||{t:-1}).t>=r.t:Math.max((cenas.find(c=>c.nome===r.n)||{t:-1}).t,apagadas[r.n]??-1)>=r.t);
+async function aoVivo(){const quer=codigo&&!document.hidden?codigo:'';if(quer===vivoDe&&(!quer||VIVO&&VIVO.readyState!==2))return;
+  if(VIVO)VIVO.close();VIVO=null;vivoDe=quer;if(!quer||typeof EventSource==='undefined')return;
+  const h=await hash('painel-luzes:'+quer);if(vivoDe!==quer||VIVO)return;const f=VIVO=new EventSource(BANCO+'/cenas/'+h+'.json');
+  const veio=e=>{if(VIVO!==f)return;let d;try{d=JSON.parse(e.data)}catch{return}if(!d||d.data===null)return;
+    const rs=d.path==='/'?Object.values(d.data):/^\/[^/]+$/.test(d.path)?[d.data]:null;if(!rs||!rs.every(conhece))sincroniza()};   // o que este aparelho mandou volta como aviso: já é conhecido
+  f.addEventListener('put',veio);f.addEventListener('patch',veio);['cancel','auth_revoked'].forEach(t=>f.addEventListener(t,()=>f.close()))}
+function telaCodigo(){aoVivo();$('nf').hidden=!!codigo;$('na').hidden=!codigo;$('nm').textContent=codigo;$('sincb').textContent=codigo?'☁ '+codigo:'☁ Sincronizar';$('sincb').classList.toggle('on',!!codigo);
   if(!codigo)$('ne').textContent='Digite o mesmo código em outro aparelho para ver as mesmas cenas, cores, nomes das luzes e grupos. Quem souber o código pode mudar ou apagar as cenas.'}
 $('nf').onsubmit=e=>{e.preventDefault();const c=arruma($('nc').value);
   if(c.length<8){$('ne').textContent='Use pelo menos 8 caracteres, e nada fácil de adivinhar.';return}
   codigo=c;guarda.set('codigo',c);$('nc').value='';telaCodigo();$('ne').textContent='Buscando cenas…';sincroniza(true)};
 $('ns').onclick=()=>{codigo='';guarda.set('codigo','');telaCodigo()};
 $('sincb').hidden=!BANCO;$('sincb').onclick=()=>{telaCodigo();$('sincd').showModal()};$('sincx').onclick=()=>$('sincd').close();telaCodigo();sincroniza();
-addEventListener('online',()=>sincroniza());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincroniza()});
-setInterval(()=>{if(!document.hidden)sincroniza()},60000);
+addEventListener('online',()=>sincroniza());document.addEventListener('visibilitychange',()=>{aoVivo();if(!document.hidden)sincroniza()});
+setInterval(()=>{aoVivo();if(!document.hidden)sincroniza()},60000);
 function bluetoothFalso(){          // ?demo: mesmas mensagens da luz real
   const N=['Frente esquerda','Frente direita','Fundo esquerda','Fundo direita'];let i=0;window.demo={};
   return{requestDevice:async()=>{const k=i++,d={bat:100,ligada:true};window.demo[k]=d;
@@ -1063,8 +1091,9 @@ let cores=coresGuardadas();
 {const i=cores.findIndex(c=>c.n==='Âmbar'&&c.m==='hsi'&&c.h===38&&c.s===90&&c.b===50);if(i>=0){cores[i]={...PADRAO.find(c=>c.n==='Âmbar')};poeExtra('§cor:Âmbar',{...cores[i],n:undefined,o:i})}}   // o âmbar padrão antigo vira a mistura achada no palco (só se ninguém mexeu nele)
 function mistura(a,b,f){f=Math.min(1,Math.max(0,f));return'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('')}
 function tom(c){if(c.m==='show')c=resolve(c);if(c.m==='rgb'||c.m==='led'){const v=c.v,m=Math.max(1,...v),w=v[3]+v[4],z=x=>Math.round(255*Math.min(1,x/m)**(c.m==='led'?1/2.2:1));return`rgb(${z(v[0]+w*.9)},${z(v[1]+w*.8)},${z(v[2]+v[3]*.9+v[4]*.4)})`}return c.m==='cct'?(c.k<=5600?mistura('#ffc27a','#f6f7ff',(c.k-2800)/2800):mistura('#f6f7ff','#c9d8ff',(c.k-5600)/4400)):`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.35)}%)`}
+const corLetra=(()=>{const x=document.createElement('canvas').getContext('2d');return f=>{x.fillStyle='#000';x.fillStyle=f;const h=x.fillStyle,L=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255*.88;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*L[0]+.7152*L[1]+.0722*L[2]<.24?'#fff':'#111'}})();
 function listaCores(){
-  const bota=c=>{const b=document.createElement('button');b.textContent=c.n;b.style.background=tom(c);
+  const bota=c=>{const b=document.createElement('button');b.textContent=c.n;b.style.background=tom(c);b.style.color=corLetra(tom(c));
     b.onclick=()=>{if(semLuz())return;if($('msg').textContent.startsWith('Toque nas'))msg('');const{n,...x}=c;modo=c.m;pend=false;poeControles(c);
       alvos().forEach(l=>pinta(l,comBrilho(x,bDe(l)||c.b||50)));espelha()};return b};   // troca só a cor: cada luz fica na potência em que estava (a da cor só vale se a luz estiver em 0%)
   $('am').replaceChildren(...[['Cores','hsi'],['5 LEDs (RGBCW)','led'],['Brancos','cct']].flatMap(([t,m])=>{const l=cores.filter(c=>c.m===m);
@@ -1087,7 +1116,7 @@ function aplicaExtras(){                       // chegou algo de outro aparelho
   if(editando>=0)atrasado=true;else{cores=coresGuardadas();listaCores()}
   let g=false;luzes.forEach(l=>{l.q('.n').textContent=l.nome();const v=leExtra('§luz:'+l.chave);
     const a=gruposDe(v)||l.gs.filter(grupoOk),ng=a.length?a:[grupos()[0][0]];if(ng.join()!==l.gs.join()){l.gs=ng;g=true}atualiza(l)});
-  ordena();if(luzes.length)alvo();if(g)espelha();listaPls()}
+  ordena();if(luzes.length)alvo();if(g)espelha();listaPls();recebeBS()}
 // ---- ordem dos cartões (vai junto com o nome da luz, pelo código)
 const posDe=l=>{const p=(l.cfg?l.cfg():{}).p;return Number.isFinite(p)?p:1e6+luzes.indexOf(l)};
 function ordena(){const ant=luzes.map(l=>l.chave).join();luzes.sort((a,b)=>posDe(a)-posDe(b));
@@ -1125,7 +1154,7 @@ addEventListener('blur',()=>luzes.forEach(l=>flashUma(l,false)));
 // ---- informações de cada luz
 let infoDe=null;
 const quando=d=>{if(!d)return'—';const s=Math.round((Date.now()-d)/1000);return hora(d)+(s<60?' (agora há pouco)':s<3600?` (há ${Math.round(s/60)} min)`:` (há ${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min)`)};
-const corTexto=c=>!c?'—':c.m==='show'?`Branco do show (hoje: ${BS.led?'RGBCW '+nomeLed(corBS()):BS.k+'K'}, ${BS.b}%)`:c.m==='rgb'?`Modo 5 LEDs (player): vermelho ${c.v[0]}, verde ${c.v[1]}, azul ${c.v[2]}, frio ${c.v[3]}, quente ${c.v[4]}`:c.m==='led'?`RGBCW: ${nomeLed(c)}, potência ${c.b}%`:c.m==='cct'?`Branco ${c.k}K, potência ${c.b}%`:`Cor ${c.h}°, saturação ${c.s}%, potência ${c.b}%`;
+const corTexto=c=>!c?'—':c.m==='show'?`Branco do show (hoje: ${BS.led?'RGBCW '+nomeLed(corBS()):BS.k+'K'}, ${bBS()}%)`:c.m==='rgb'?`Modo 5 LEDs (player): vermelho ${c.v[0]}, verde ${c.v[1]}, azul ${c.v[2]}, frio ${c.v[3]}, quente ${c.v[4]}`:c.m==='led'?`RGBCW: ${nomeLed(c)}, potência ${c.b}%`:c.m==='cct'?`Branco ${c.k}K, potência ${c.b}%`:`Cor ${c.h}°, saturação ${c.s}%, potência ${c.b}%`;
 function abreInfo(l){infoDe=l;mostraInfo();$('info').showModal()}
 function mostraInfo(){const l=infoDe;if(!l)return;const d=l.dev,r=l.resp,sg=sinal[d.id],e=estado(l),
     modelo=/^ST40CRGB/.test(d.name||'')?'Sutefoto T40C RGB':/T40C/.test(d.name||'')?'Sutefoto T40C':'—';
@@ -1205,13 +1234,13 @@ function mostraResumo(){$('cfgsom').textContent=[somBat&&'bateria em '+somNivel+
 $('fecha').onclick=()=>$('cfg').close();
 // ---- comandos de show: blackout, flash, desfazer, atalhos e modos
 const fotografa=()=>new Map(luzes.map(l=>{const c=corDaLuz(l)||corDe(l);return[l,{c:c?{...c}:null,show:!!l.ehShow}]}));
-function guardaPasso(){const t=Date.now(),junto=t-ultPasso<1200;ultPasso=t;if(junto)return;   // um passo por gesto (arrastar conta como um)
-  HIST.push({m:fotografa(),bo:BO?{foto:new Map(BO.foto)}:null});if(HIST.length>30)HIST.shift();acoes()}
-function devolve(foto){interno=true;try{foto.forEach((v,l)=>{if(v.c&&luzes.includes(l)){pinta(l,{...v.c},true);l.ehShow=v.show}})}finally{interno=false}espelha()}
-function apagaTudo(c){interno=true;try{luzes.forEach(l=>{const a=corDe(l)||{m:'hsi',h:0,s:100,b:0};pinta(l,c||comBrilho(a.m==='rgb'?a:{...a},0),true)})}finally{interno=false}}
-function blackout(){if(FL)return;
-  if(BO){const b=BO;BO=null;devolve(b.foto);if(b.tocava)retoma();acoes();return}
-  ultPasso=0;guardaPasso();ultPasso=0;BO={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();clearInterval(FT);FT=0;paraEf(true);apagaTudo();FD=1;mostraEf();acoes()}
+function guardaPasso(tipo='cor'){const t=Date.now(),junto=t-ultPasso<1200&&tipo===ultTipo;ultPasso=t;ultTipo=tipo;if(junto)return;   // um passo por gesto (arrastar conta como um)
+  HIST.push(tipo==='bs'?{bs:{...BS}}:{m:fotografa()});if(HIST.length>30){HIST.shift();if(BO)BO.h--}acoes()}
+function devolve(foto){interno=true;try{foto.forEach((v,l)=>{if(v.c&&luzes.includes(l)){pinta(l,v.show?corBS():{...v.c},true);l.ehShow=v.show}})}finally{interno=false}espelha()}
+function blackout(){if(FL)return;ultPasso=0;
+  if(BO){const b=BO;BO=null;if(P.toca)P.t0=performance.now()-Math.max(0,b.t0-P.t0);msg('')}   // o player continua do ponto em que parou
+  else{clearInterval(FT);FT=0;FD=1;paraEf(true);paraTR();BO={t0:performance.now(),h:HIST.length};msg('')}
+  mostraEf();acoes();luzes.forEach(atualiza);reenvia();assenta()}
 // cor do flash nos 5 LEDs (R, G, B, frio, quente), guardada só neste aparelho
 const FL_PADRAO=[0,0,0,16,64];   // 80 no total, na mesma mistura de frio e quente
 let corFl=(()=>{try{const v=JSON.parse(guarda.get('flash'));if(Array.isArray(v)&&v.length===5&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=100))return v}catch{}return FL_PADRAO.slice()})();
@@ -1250,9 +1279,12 @@ $('ger').oninput=()=>poeGer(+$('ger').value);$('gerv').onclick=()=>abrePot('MAST
 $('efs').onclick=()=>alternaEf('strobe');$('efss').onclick=()=>alternaEf('strobeS');$('efc').onclick=()=>alternaEf('chase');$('eff').onclick=fade;
 $('efsn').onchange=()=>{if(EF&&EF.tipo.startsWith('strobe'))ligaEf(EF.tipo,EF.L)};
 mostraGer();mostraEf();
-function desfaz(){if(FL)return;if(FT)cancelaFade();const f=HIST.pop();if(!f){msg('Nada para desfazer.');return}BO=null;if(P.toca)pausa();devolve(f.m);BO=f.bo?{foto:new Map(f.bo.foto),tocava:false}:null;cenaManual=null;listaCenas();acoes()}   // voltou para o blackout: o botão volta a dizer VOLTAR
-function acoes(){const b=$('bo');b.classList.toggle('on',!!BO);b.firstChild.textContent=BO?'VOLTAR':simples()?'APAGAR':'BLACKOUT';$('un').disabled=!HIST.length}
-$('bo').onclick=blackout;$('un').onclick=desfaz;
+// Desfazer: no blackout, desfaz primeiro o que foi mudado nele; sem nada mudado, acende de novo. Nunca volta para dentro de um blackout
+function desfaz(){if(FL)return;if(FT)cancelaFade();if(BO&&HIST.length<=BO.h){blackout();return}
+  const f=HIST.pop();ultPasso=0;if(!f){msg('Nada para desfazer.');return}
+  if(f.bs)trocaBS(f.bs,'desfaz');else{if(P.toca)pausa();devolve(f.m);cenaManual=null;listaCenas()}acoes()}
+function acoes(){const b=$('bo'),t=BO?'VOLTAR':simples()?'APAGAR':'BLACKOUT';b.classList.toggle('on',!!BO);b.firstChild.textContent=t;$('dbsbo').textContent=t;$('dbsbo').classList.toggle('on',!!BO);$('un').disabled=$('dbsun').disabled=!HIST.length&&!BO}
+$('bo').onclick=$('dbsbo').onclick=blackout;$('un').onclick=$('dbsun').onclick=desfaz;
 $('fl').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('fl').addEventListener(t,()=>flash(false)));
 $('fl').oncontextmenu=e=>e.preventDefault();
 // ---- seções retráteis: tocar no título abre ou fecha; cada modo lembra o seu jeito (neste aparelho)
@@ -1271,18 +1303,25 @@ function resumos(){const poe=(id,t)=>{const e=$(id).querySelector('.rs');if(e&&e
   const c=P.toca?P.cena&&P.cena.nome:cenaManual;poe('cen',c||'');poe('pb',P.pl&&P.cena?(P.toca?'▶ ':'⏸ ')+P.pl:'');poe('plsec',P.toca&&P.pl?P.pl:'');
   poe('efe',FT?'Fade':EF?{strobe:'STROBE: TODAS',strobeS:'STROBE: SELECIONADAS',chase:'Chase'}[EF.tipo]:'')}
 setInterval(resumos,500);
+document.querySelectorAll('#ir button').forEach(b=>b.onclick=()=>{const id=b.dataset.ir;if(fechada(id))$(id).firstElementChild.click();$(id).scrollIntoView({behavior:'smooth',block:'start'})});
 // Simples: escolher luzes, a cor e a potência. Usa as regras do Show (nada de editar) e esconde também cenas, player, playlists e efeitos
 function poeModo(m){const si=m==='simples',sh=si||m==='show',B=document.body.classList;guarda.set('modo',m);
   if(si){flash(false);if(FT)cancelaFade();paraEf();if(P.toca)pausa()}
   if(si&&foco!=='sel'){SEL=null;if(foco!=='Todas'){const s=new Set(alvos().map(l=>l.chave));if(s.size&&s.size<luzes.length)SEL=s}foco='sel'}
-  else if(!si&&foco==='sel')foco=grupoOk('Fundo')?'Fundo':'Todas';
+  else if(!si&&foco==='sel'){const a=alvos(),j=x=>x.map(l=>l.chave).sort().join(),g=grupos().find(([id])=>vivasDo(id).length&&j(vivasDo(id))===j(a));   // sai do Simples com as mesmas luzes escolhidas
+    if(!SEL||!a.length)foco='Todas';else if(g)foco=g[0];else if(a.length===1)foco='luz:'+a[0].chave}
   B.toggle('show',sh);B.toggle('simples',si);if(si)$('aba').after($('am'));else $('cmd').append($('am'))
   $('cmdt').textContent=si?'Quais luzes':'Mandar para';
   [['mSimp','simples'],['mMont','mont'],['mShow','show']].forEach(([i,x])=>$(i).setAttribute('aria-pressed',x===m));acoes();retrai();alvo();espelha()}
 $('mSimp').onclick=()=>poeModo('simples');$('mMont').onclick=()=>poeModo('mont');$('mShow').onclick=()=>poeModo('show');
 {let m=null;try{m=localStorage.getItem((DEMO?'demo:':'')+'modo')}catch{}poeModo(['simples','mont','show'].includes(m)?m:DEMO?'mont':'simples')}   // primeira visita: Simples; na demonstração, tudo à mostra
 const digitando=e=>{const t=e.target;return document.querySelector('dialog[open]')||t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&t.type!=='range')};
-addEventListener('keydown',e=>{if(digitando(e)||e.altKey)return;const k=e.key.toLowerCase();
+// com uma janela aberta, B e F continuam valendo (menos ao digitar num campo); na do Branco do show, também o Ctrl+Z
+addEventListener('pointerup',e=>{const t=e.target;if(t&&t.type==='range'&&!t.closest('dialog'))setTimeout(()=>t.blur())},true);   // solta o fader depois do uso: a seta → volta a ser do player
+addEventListener('keydown',e=>{const k=e.key.toLowerCase(),t=e.target,campo=t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&!/^(range|checkbox)$/.test(t.type));
+  if(document.querySelector('dialog[open]')&&!campo&&!e.altKey&&luzes.length){const c=e.ctrlKey||e.metaKey;
+    if(c&&k==='z'&&$('dbs').open){e.preventDefault();desfaz();return}if(!c&&k==='b'){if(!e.repeat)blackout();return}if(!c&&k==='f'&&!simples()){if(!e.repeat)flash(true);return}}
+  if(digitando(e)||e.altKey)return;
   if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();desfaz();return}if(e.ctrlKey||e.metaKey)return;if(simples()&&k!=='b')return;
   if(e.key===' '){e.preventDefault();if(!e.repeat)$('pbp').click()}else if(k==='b'){if(!e.repeat)blackout()}else if(k==='f'){if(!e.repeat)flash(true)}
   else if(k==='t'){if(!e.repeat)bate()}else if(k==='s'){if(!e.repeat)alternaEf('strobe')}else if(k==='d'){if(!e.repeat)alternaEf('strobeS')}else if(k==='c'){if(!e.repeat)alternaEf('chase')}else if(k==='p'){if(!e.repeat)fade()}else if(e.key==='ArrowRight'&&e.target.type!=='range'){$('pbn').click()}else if(/^[0-9]$/.test(e.key)){const t=[...teclas()].find(x=>x[1]===+e.key);if(t&&!e.repeat)aplicaCena(t[0])}});
@@ -1292,22 +1331,28 @@ acoes();mostraTap();
 // ---- Branco do show: ajuste do dia
 function mostraBS(){$('bst').textContent=textoBS();$('bsq').style.background=$('dbsq').style.background=tom(corBS());
   $('dbsct').hidden=!!BS.led;$('dbsl').hidden=!BS.led;document.querySelectorAll('#dbsa button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='led')===!!BS.led));
-  if(BS.led)ledsBS().forEach((x,i)=>{const d=$('dbsl').children[i];d.querySelector('input').value=x;d.querySelector('button').textContent=x+'%'});$('dbsk').value=BS.k;$('dbsb').value=BS.b;$('dbskv').textContent=BS.k;$('dbsbv').textContent=BS.b+'%'}
+  if(BS.led)ledsBS().forEach((x,i)=>{const d=$('dbsl').children[i];d.querySelector('input').value=x;d.querySelector('button').textContent=x+'%'});$('dbsk').value=BS.k;$('dbsb').max=topoBS();$('dbsb').value=bBS();$('dbskv').textContent=BS.k;$('dbsbv').textContent=bBS()+'%';$('dbslim').textContent=limOn?'Vai até '+LIM+'%, o limite de potência (⚙).':''}
 const ledsBS=()=>rgbDe(corBS()).map(Math.round);
 // Do branco para RGBCW começa na mesma luz, para não dar salto; se já havia mistura e a temperatura não mudou depois, ela volta (dá para comparar as duas)
-function modoBS(led){if(led===!!BS.led)return;let v=BS.v;if(led&&!v)v=rgbDe({m:'cct',k:BS.k,b:BS.b||50}).map(Math.round);mudaBS(BS.k,BS.b,{led,v})}
-function ledBS(j,x){const v=ledsBS();v[j]=0;v[j]=Math.max(0,Math.min(Math.round(x),100-soma(v)));const b=soma(v);mudaBS(BS.k,b,{led:true,v:b?v:BS.v})}   // os 5 somam até 100, como na aba 5 LEDs; tudo em 0 guarda a última mistura
-function mudaBS(k,b,op){const k0=BS.k,ant=op||{led:BS.led,v:BS.v};k=Math.min(6500,Math.max(2800,Math.round(k/100)*100));
-  BS={k,b:Math.min(100,Math.max(0,Math.round(b))),...(ant.v&&(ant.led||k===k0)?{v:ant.v,led:!!ant.led}:{})};guarda.set('bshow',JSON.stringify(BS));mostraBS();
+function modoBS(led){if(led===!!BS.led)return;const novo=led&&!BS.v,v=BS.v||rgbDe({m:'cct',k:BS.k,b:bBS()||50}).map(Math.round);
+  trocaBS({k:BS.k,b:novo?bBS():BS.o??bBS(),v,led,o:bBS()})}
+function ledBS(j,x){const v=ledsBS();v[j]=0;v[j]=Math.max(0,Math.min(Math.round(x),topoBS()-soma(v)));const b=soma(v);trocaBS({...BS,led:true,v:b?v:BS.v,b})}   // a soma para no limite; tudo em 0 guarda a última mistura
+function mudaBS(k,b){k=Math.min(6500,Math.max(2800,Math.round(k/100)*100));b=Math.min(topoBS(),Math.max(0,Math.round(b)));
+  trocaBS(BS.led||k===BS.k?{...BS,k,b}:{k,b})}   // temperatura nova: a mistura antiga não vale mais
+// de: vazio = o operador mexeu; 'desfaz' = Desfazer; 'outro' = veio de outro aparelho (não entra no Desfazer nem volta para o banco)
+let bsT=0;
+function trocaBS(n,de){if(!de)guardaPasso('bs');BS=n;guarda.set('bshow',JSON.stringify(BS));mostraBS();
+  if(de!=='outro'){clearTimeout(bsT);bsT=setTimeout(()=>{bsT=0;if(poeExtra('§bs',BS))sincroniza()},300)}   // só manda depois de soltar o fader
   if(P.toca&&P.cena)luzesPlayer().forEach(l=>{const k=corCrua(P.cena,l);if(k&&k.m==='show'){const r=resolve(k);P.para.set(l,rgbDe(r));l.cena=r}});
-  else luzes.forEach(l=>{if(l.ehShow){interno=true;try{pinta(l,resolve({m:'show'}),true)}finally{interno=false}l.ehShow=true}});
-  listaCenas();listaCores();espelha()}
+  else luzes.forEach(l=>{if(l.ehShow){interno=true;try{pinta(l,corBS(),true)}finally{interno=false}l.ehShow=true}});
+  listaCenas();listaCores();const m=modo;espelha();ficaNaAba(m)}
+function recebeBS(){if(bsT)return;const v=bsOk(leExtra('§bs'));if(v&&JSON.stringify(v)!==JSON.stringify(bsOk(BS)))trocaBS(v,'outro')}
 $('bsw').onclick=()=>{mostraBS();$('dbs').showModal()};$('dbsx').onclick=$('dbsok').onclick=()=>$('dbs').close();
-$('dbsk').oninput=()=>mudaBS(+$('dbsk').value,BS.b);$('dbsb').oninput=()=>mudaBS(BS.k,+$('dbsb').value);
-$('dbsbv').onclick=()=>abrePot('Branco do show',()=>BS.b,v=>mudaBS(BS.k,v));$('dbsm').onclick=()=>mudaBS(BS.k,BS.b-1);$('dbsp').onclick=()=>mudaBS(BS.k,BS.b+1);
+$('dbsk').oninput=()=>mudaBS(+$('dbsk').value,bBS());$('dbsb').oninput=()=>mudaBS(BS.k,+$('dbsb').value);
+$('dbsbv').onclick=()=>abrePot('Branco do show',bBS,v=>mudaBS(BS.k,v),{max:topoBS()});$('dbsm').onclick=()=>mudaBS(BS.k,bBS()-1);$('dbsp').onclick=()=>mudaBS(BS.k,bBS()+1);
 [['Vermelho','#f33'],['Verde','#2d5'],['Azul','#48f'],['Branco frio','#dbe8ff'],['Branco quente','#ffc27a']].forEach(([n,cor],i)=>{const d=document.createElement('div'),t=document.createElement('label'),a=document.createElement('input'),p=document.createElement('button');
   d.className='lbs';t.textContent=n;t.htmlFor=a.id='dbl'+i;t.style.setProperty('--c',cor);a.type='range';a.min=0;a.max=100;a.step=1;a.oninput=()=>ledBS(i,+a.value);p.type='button';p.className='npot';p.title='Digitar o valor';p.setAttribute('aria-label','Digitar o valor de '+n);
-  p.onclick=()=>{const v=ledsBS();abrePot('Branco do show · '+n,()=>ledsBS()[i],x=>ledBS(i,x),{max:100-soma(v)+v[i]})};d.append(t,a,p);$('dbsl').append(d)});
+  p.onclick=()=>{const v=ledsBS();abrePot('Branco do show · '+n,()=>ledsBS()[i],x=>ledBS(i,x),{max:topoBS()-soma(v)+v[i]})};d.append(t,a,p);$('dbsl').append(d)});
 document.querySelectorAll('#dbsa button').forEach(b=>b.onclick=()=>modoBS(b.dataset.m==='led'));
 mostraBS();
 // ---- cenas e playlists em arquivo
@@ -1336,7 +1381,7 @@ function aplicaImporte(tudo){const d=importe;importe=null;$('dimp').close();if(!
   if(P.pl&&!plDef(P.pl))para();salvaLocal();alvo();sincroniza();msg(`Importado: ${d.cenas.length} cenas e ${d.pls.length} playlists.`)}
 $('exp').onclick=exporta;$('imp').onclick=()=>$('impf').click();
 // Kit do iluminador: cenas e playlists prontas, com a frente no "Branco do show"
-const KIT="{\"app\":\"palco-aceso\",\"versao\":1,\"sobre\":\"Kit do iluminador: frente no Branco do show (ajuste no topo do painel) e fundo fazendo o clima. Cenas 'Tudo...' pintam o palco inteiro.\",\"cenas\":[{\"nome\":\"Entrada · frente acesa, fundo roxo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":270,\"s\":100,\"b\":35},\"p\":{\"Entrada do show\":[null,null,0]}},{\"nome\":\"Entrada · frente acesa, fundo azul-noite\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":30},\"p\":{\"Entrada do show\":[null,null,1]}},{\"nome\":\"Fala entre músicas\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"cct\",\"k\":2800,\"b\":0}},{\"nome\":\"Balada · fundo âmbar\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":32,\"s\":100,\"b\":40},\"p\":{\"Balada\":[null,null,0]}},{\"nome\":\"Balada · fundo vinho\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":340,\"s\":100,\"b\":35},\"p\":{\"Balada\":[null,null,1]}},{\"nome\":\"Balada · fundo azul suave\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":215,\"s\":85,\"b\":35},\"p\":{\"Balada\":[null,null,2]}},{\"nome\":\"Balada · fundo âmbar quente\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":22,\"s\":100,\"b\":45},\"p\":{\"Balada\":[null,null,3]}},{\"nome\":\"Rock · fundo vermelho\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,0]}},{\"nome\":\"Rock · fundo laranja\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":22,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,1]}},{\"nome\":\"Rock · fundo branco frio\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"cct\",\"k\":6500,\"b\":60},\"p\":{\"Rock\":[null,null,2]}},{\"nome\":\"Rock · fundo magenta\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":315,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,3]}},{\"nome\":\"Pop · fundo ciano\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":185,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,0]}},{\"nome\":\"Pop · fundo rosa\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":320,\"s\":90,\"b\":60},\"p\":{\"Pop colorido\":[null,null,1]}},{\"nome\":\"Pop · fundo verde-limão\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":95,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,2]}},{\"nome\":\"Pop · fundo amarelo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":50,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,3]}},{\"nome\":\"Pop · fundo roxo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":275,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,4]}},{\"nome\":\"Tudo vermelho (clímax)\",\"Frente\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":60},\"Fundo\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":80}},{\"nome\":\"Tudo azul (momento íntimo)\",\"Frente\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":25},\"Fundo\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":45}},{\"nome\":\"Fim de música · tudo forte\",\"Frente\":{\"m\":\"cct\",\"k\":4500,\"b\":60},\"Fundo\":{\"m\":\"hsi\",\"h\":30,\"s\":100,\"b\":80}},{\"nome\":\"Agradecimento · branco geral\",\"Frente\":{\"m\":\"cct\",\"k\":3200,\"b\":40},\"Fundo\":{\"m\":\"cct\",\"k\":3200,\"b\":40}}],\"playlists\":[{\"nome\":\"Entrada do show\",\"e\":30,\"r\":25,\"o\":\"seq\"},{\"nome\":\"Balada\",\"e\":25,\"r\":15,\"o\":\"seq\"},{\"nome\":\"Rock\",\"e\":4,\"r\":1,\"o\":\"emb\"},{\"nome\":\"Pop colorido\",\"e\":6,\"r\":2,\"o\":\"emb\"}]}";
+const KIT="{\"app\":\"palco-aceso\",\"versao\":1,\"sobre\":\"Kit do iluminador: frente no Branco do show (ajuste no topo do painel) e fundo fazendo o clima. Cenas 'Tudo...' pintam o palco inteiro.\",\"cenas\":[{\"nome\":\"Entrada · frente acesa, fundo roxo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":270,\"s\":100,\"b\":35},\"p\":{\"Entrada do show\":[null,null,0]},\"k\":1},{\"nome\":\"Entrada · frente acesa, fundo azul-noite\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":30},\"p\":{\"Entrada do show\":[null,null,1]}},{\"nome\":\"Fala entre músicas\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"cct\",\"k\":2800,\"b\":0},\"k\":2},{\"nome\":\"Balada · fundo âmbar\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":32,\"s\":100,\"b\":40},\"p\":{\"Balada\":[null,null,0]},\"k\":3},{\"nome\":\"Balada · fundo vinho\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":340,\"s\":100,\"b\":35},\"p\":{\"Balada\":[null,null,1]}},{\"nome\":\"Balada · fundo azul suave\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":215,\"s\":85,\"b\":35},\"p\":{\"Balada\":[null,null,2]},\"k\":5},{\"nome\":\"Balada · fundo âmbar quente\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":22,\"s\":100,\"b\":45},\"p\":{\"Balada\":[null,null,3]}},{\"nome\":\"Rock · fundo vermelho\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,0]},\"k\":4},{\"nome\":\"Rock · fundo laranja\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":22,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,1]}},{\"nome\":\"Rock · fundo branco frio\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"cct\",\"k\":6500,\"b\":60},\"p\":{\"Rock\":[null,null,2]}},{\"nome\":\"Rock · fundo magenta\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":315,\"s\":100,\"b\":70},\"p\":{\"Rock\":[null,null,3]}},{\"nome\":\"Pop · fundo ciano\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":185,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,0]},\"k\":6},{\"nome\":\"Pop · fundo rosa\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":320,\"s\":90,\"b\":60},\"p\":{\"Pop colorido\":[null,null,1]}},{\"nome\":\"Pop · fundo verde-limão\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":95,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,2]}},{\"nome\":\"Pop · fundo amarelo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":50,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,3]}},{\"nome\":\"Pop · fundo roxo\",\"Frente\":{\"m\":\"show\"},\"Fundo\":{\"m\":\"hsi\",\"h\":275,\"s\":100,\"b\":60},\"p\":{\"Pop colorido\":[null,null,4]}},{\"nome\":\"Tudo vermelho (clímax)\",\"Frente\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":60},\"Fundo\":{\"m\":\"hsi\",\"h\":0,\"s\":100,\"b\":80},\"k\":7},{\"nome\":\"Tudo azul (momento íntimo)\",\"Frente\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":25},\"Fundo\":{\"m\":\"hsi\",\"h\":230,\"s\":100,\"b\":45},\"k\":8},{\"nome\":\"Fim de música · tudo forte\",\"Frente\":{\"m\":\"cct\",\"k\":4500,\"b\":60},\"Fundo\":{\"m\":\"hsi\",\"h\":30,\"s\":100,\"b\":80},\"k\":9},{\"nome\":\"Agradecimento · branco geral\",\"Frente\":{\"m\":\"cct\",\"k\":3200,\"b\":40},\"Fundo\":{\"m\":\"cct\",\"k\":3200,\"b\":40},\"k\":0}],\"playlists\":[{\"nome\":\"Entrada do show\",\"e\":30,\"r\":25,\"o\":\"seq\"},{\"nome\":\"Balada\",\"e\":25,\"r\":15,\"o\":\"seq\"},{\"nome\":\"Rock\",\"e\":4,\"r\":1,\"o\":\"emb\"},{\"nome\":\"Pop colorido\",\"e\":6,\"r\":2,\"o\":\"emb\"}]}";
 function abreImporte(d,titulo,origem){importe=d;$('dimpt').textContent=titulo;
   $('dimpd').textContent=`${origem} tem ${d.cenas.length} cenas e ${d.pls.length} playlists`+(d.cores.length?` e ${d.cores.length} cores`:'')+'. Os nomes e grupos das luzes deste aparelho não mudam.';
   $('cfg').close();$('dimp').showModal()}

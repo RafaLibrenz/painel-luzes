@@ -4,7 +4,7 @@
 
 <p align="center"><b>Nenhuma luz apaga no meio do show.</b></p>
 
-<p align="center"><a href="https://rafalibrenz.github.io/palco-aceso/">rafalibrenz.github.io/palco-aceso</a></p>
+<p align="center"><a href="https://rafalibrenz.github.io/palco-aceso/">rafalibrenz.github.io/palco-aceso</a> · <a href="https://rafalibrenz.github.io/palco-aceso/manual.html"><b>Manual de instruções</b></a></p>
 
 ---
 
@@ -30,12 +30,12 @@
 - **Cenas** guardam a cor de cada luz e voltam tudo com um toque. Aparecem em grade, com uma faixa de cor por grupo, o nome inteiro e o número do atalho.
 - **Playlists** tocam cenas em sequência ou embaralhadas, com tempo de cena e de transição. Cada cena pode ter tempos específicos, e a ordem se muda com ↑ ↓. Tocar numa playlist já começa a tocar.
 - **TAP**: toque no ritmo da música e a playlist passa a trocar de cena a cada 1, 2, 4, 8 ou 16 batidas. O ✕ volta aos tempos da playlist.
-- **Branco do show**: um branco ajustado para o show de hoje, no topo da tela. Ajuste pela temperatura ou, em RGBCW, misturando os 5 LEDs para um branco mais azulado, mais avermelhado ou até bem colorido. As cenas que usam "Branco do show" mudam todas juntas quando você ajusta a temperatura ou a potência, até a que está tocando. Vale só para aquele aparelho, porque cada palco pede um branco.
+- **Branco do show**: um branco ajustado para o show de hoje, no topo da tela. Ajuste pela temperatura ou, em RGBCW, misturando os 5 LEDs para um branco mais azulado, mais avermelhado ou até bem colorido. As cenas que usam "Branco do show" mudam todas juntas quando você ajusta a temperatura ou a potência, até a que está tocando. Com o código de sincronização, ele muda junto em todos os aparelhos.
 
 ### Durante o show
 
 - **Modo Show**: esconde tudo que edita ou apaga e deixa só os comandos de tocar. **Montagem** mostra tudo de volta.
-- **BLACKOUT** apaga todas as luzes, e o segundo toque devolve o que estava.
+- **BLACKOUT** apaga todas as luzes, e o segundo toque devolve o que estava. Cor ou cena escolhida no escuro só aparece ao voltar, e a playlist continua do ponto em que parou.
 - **Seções que abrem e fecham**: toque no título. Cada modo lembra, no aparelho, o que você deixou aberto.
 - **STROBE** em todas as luzes ou só nas selecionadas.
 - **FLASH**: enquanto você segura, todas ficam em branco forte. Ao soltar, voltam.
@@ -46,21 +46,25 @@
   |---|---|
   | Espaço | Tocar ou pausar a playlist |
   | → | Próxima cena |
-  | 1 a 9 | Chamar uma cena |
+  | 1 a 9 e 0 | Chamar uma cena |
   | B | Blackout, e de novo para voltar |
   | F (segure) | Flash |
   | S | Strobe em todas as luzes |
   | D | Strobe só nas luzes selecionadas |
+  | C | Chase |
+  | P | Fade para preto |
   | T | TAP |
   | Ctrl+Z | Desfazer |
 
 ### Compartilhar
 
-- **☁ Sincronizar**: quem usa o mesmo código em outro aparelho vê as mesmas cenas, playlists, cores, nomes das luzes e grupos.
+- **☁ Sincronizar**: quem usa o mesmo código em outro aparelho vê as mesmas cenas, playlists, cores, nomes das luzes, grupos e Branco do show. As mudanças chegam aos outros aparelhos em instantes.
 - **Kit do iluminador**: em ⚙, um botão carrega 20 cenas e 4 playlists prontas (entrada, balada, rock, pop, fala entre músicas, fim de música), com a frente no Branco do show. A demonstração já começa com elas.
 - **Arquivo**: em ⚙, exporte as cenas, playlists, cores e grupos para um arquivo, ou importe de outro aparelho, juntando com as atuais ou substituindo tudo.
 
 ## Como usar
+
+O passo a passo completo está no [manual de instruções](https://rafalibrenz.github.io/palco-aceso/manual.html). O resumo:
 
 1. Abra o link no **Chrome do Android** ou do computador, com o Bluetooth ligado.
 2. Ligue as luzes e feche o app SS LED, porque cada luz aceita só uma conexão por vez.
