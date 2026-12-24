@@ -48,7 +48,7 @@ header #avd{order:9;flex:1 1 100%;margin:0;min-width:0}
 .a .inf{flex:none;width:30px;font:700 14px Georgia,serif;font-style:italic}.r[hidden],.a [hidden]{display:none}
 @keyframes pisca{0%,49%{background:#e0141b;color:#fff}50%,100%{background:#4a0508;color:#fff}}.c.pisca{animation:pisca 1.2s infinite}
 @keyframes piscaL{0%,18.75%{background:#ff8a1f;color:#151515}50%,68.75%{background:#4f2600;color:#fff}100%{background:#ff8a1f;color:#151515}}.c.pisca.warn{animation:piscaL 1.6s ease-in-out infinite}
-.c.arrasta{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 10px 30px rgba(0,0,0,.6);z-index:2;opacity:.92}
+.cn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.c.arrasta,.cn.arrasta{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 10px 30px rgba(0,0,0,.6);z-index:2;opacity:.92}
 #vazio{padding:22px 6px;text-align:center;color:#c9ccd3}
 /* corpo: à esquerda cores, ajuste e cenas; à direita player e playlists */
 #ctl{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;margin-top:10px;align-items:start}#ctl[hidden]{display:none}
@@ -119,6 +119,8 @@ body.show #avd{padding:4px 10px}body.show #avd p{min-width:0;white-space:nowrap;
 #bsw .bse{color:var(--tx3);font-size:13px}
 #fl small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.65;margin-top:1px}
 .pc kbd{font-size:10px}
+.efl{display:flex;gap:8px;align-items:center;margin-top:8px}.efl button{flex:1;min-width:0}.efl select,.efl span{flex:0 0 132px;font-size:12.5px;color:var(--tx2)}.efl [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#1a1405}
+#gerc{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
 dialog details{border-top:1px solid #2a2d35}dialog details:last-of-type{border-bottom:1px solid #2a2d35}
 dialog summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif}
 dialog summary::-webkit-details-marker{display:none}dialog summary::after{content:"▾";color:var(--tx3);font-size:14px}dialog details[open] summary::after{content:"▴"}
@@ -141,19 +143,22 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 #cfg p{font-size:13px;color:#c9ccd3;margin:6px 0}
 #info dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px}#info dt{color:#a9adb7}#info dd{margin:0;overflow-wrap:anywhere}#info code{color:#ffe2a8;font-size:12.5px}
 #sincd form{display:flex;gap:6px}#sincd form input{flex:1;min-width:0;height:40px;font:600 15px system-ui;padding:0 10px;border:1px solid #4a5060;border-radius:9px;background:#0c0d10;color:#fff}#sincd [hidden]{display:none}#ne{font-size:13px;color:#c9ccd3}
-.luzc{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #262932;font-size:13.5px}.luzc b{flex:1;min-width:0}.luzc i{width:18px;height:18px;border-radius:50%;border:1px solid #fff8;flex:none}.luzc span{color:#c9ccd3}
+.luzc{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #262932;font-size:13.5px}.luzc b{flex:1 1 130px;min-width:0}.luzc select{flex:0 1 170px;min-width:0;height:34px}.luzc input{flex:1 1 110px;width:auto}.luzc .pc2{flex:0 0 40px;text-align:right;font-variant-numeric:tabular-nums}.luzc i{width:18px;height:18px;border-radius:50%;border:1px solid #fff8;flex:none}.luzc span{color:#c9ccd3}
 .marca{display:flex;flex-wrap:wrap;gap:6px}.marca label{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:#22252d;font-size:13.5px;cursor:pointer}.marca input{width:18px;height:18px;accent-color:#ffc85c}
 .grade{display:grid;grid-template-columns:auto 1fr auto auto 64px 64px;gap:4px 8px;align-items:center;font-size:13.5px}.grade .cab{font-size:12px;color:#a9adb7}.grade input[type=number]{width:72px;height:32px;font:600 14px system-ui;text-align:right;padding:0 6px;border:1px solid #4a5060;border-radius:7px;background:#0c0d10;color:#fff}.grade input[type=checkbox]{width:18px;height:18px;accent-color:#ffc85c}
 .grade input:disabled{opacity:.35}.grade .fora{color:#8a8f9a}.grade .mv{display:flex;gap:3px}.grade .mv button{width:30px;min-height:30px;padding:0;font-size:14px}.grade .mv button:disabled{opacity:.25}.grade .esp{font-size:12.5px;white-space:nowrap;display:flex;align-items:center;gap:5px;cursor:pointer}.grade .esp:has(input:disabled){opacity:.35;cursor:default}
 @media(max-width:560px){.grade{grid-template-columns:auto 1fr auto auto 52px 52px;gap:4px 5px}.grade .esp span{display:none}.grade input[type=number]{width:52px}}.duas{display:flex;gap:10px;flex-wrap:wrap}.duas .li{flex:1 1 220px}
 @media(min-width:1600px) and (min-height:900px){body{zoom:1.15}}
-@media(max-width:1100px){body.show #esq,body.show #dir{display:contents}body.show #cen{order:1}body.show #pb{order:2}body.show #cmd{order:3}body.show #aj{order:4}body.show #plsec{order:5}#ctl{grid-template-columns:minmax(0,1fr)}#esq{grid-template-columns:1fr}#g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#acoes{grid-template-columns:repeat(3,1fr)}#tg{grid-column:1/-1;min-height:42px!important}}
+#dcek{flex:0 1 62%;min-width:0;width:62%}
+@media(max-width:560px){.luzc{flex-wrap:wrap}.luzc b:not(.pc2){flex:1 1 30%}.luzc select{flex:1 1 45%}.luzc input{flex:1 1 70%}}
+@media(max-width:1100px){body.show #esq,body.show #dir{display:contents}body.show #cen{order:1}body.show #pb{order:2}body.show #efe{order:3}body.show #cmd{order:4}body.show #aj{order:5}body.show #plsec{order:2}#ctl{grid-template-columns:minmax(0,1fr)}#esq{grid-template-columns:1fr}#g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#acoes{grid-template-columns:repeat(3,1fr)}#tg{grid-column:1/-1;min-height:42px!important}}
 @media(max-width:620px){#bsw small{display:none}#ver{display:none}}
 @media(max-width:520px){body{padding:8px 8px 0}h1{font-size:16px;gap:6px}h1 img{width:26px;height:26px}#g{grid-template-columns:1fr}#am .gp{grid-template-columns:repeat(4,minmax(0,1fr))}#ce{grid-template-columns:repeat(2,minmax(0,1fr))}#acoes button{min-height:52px;font-size:14px;letter-spacing:0;padding:0 4px}#am button{white-space:normal;line-height:1.1;font-size:12px}body.show #g{grid-template-columns:repeat(2,minmax(0,1fr))}body.show #ce .ap{min-height:78px}body.show #ce .pv{height:30px}body.show #ce .tt{font-size:13.5px;padding:6px 8px 8px}#modo button{padding:0 8px}}
 </style></head><body>
 <header><h1><img src="logo.svg" alt="" width="32" height="32"><span>Palco <b>Aceso</b></span><small id="ver"></small></h1>
 <div id="modo" role="group" aria-label="Modo do painel"><button id="mMont" title="Montagem: conectar, dar nomes, criar e editar cenas e playlists">Montagem</button><button id="mShow" title="Show: só os comandos de tocar; nada de editar ou apagar">Show</button></div>
 <button id="bsw" title="Branco do show: a luz branca das cenas marcadas com “Branco do show”. Toque para ajustar."><i id="bsq"></i><small>Branco do show</small><b id="bst"></b><span class="bse" aria-hidden="true">✎</span></button>
+<button id="gerc" hidden title="Potência geral abaixo de 100%. Toque para voltar a 100%."></button>
 <span class="sp"></span>
 <button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="dbs" aria-labelledby="dbst"><div class="topo"><h2 id="dbst">Branco do show</h2><button id="dbsx" aria-label="Fechar">✕</button></div>
@@ -183,7 +188,8 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div class="bt"><button type="button" id="dlzvolta">Cancelar</button><button type="button" class="p" id="dlzsalva">Salvar</button></div></dialog>
 <dialog id="dce" aria-labelledby="dcet"><div class="topo"><h2 id="dcet">Cena</h2><button id="dcex" aria-label="Fechar">✕</button></div>
 <div class="li" style="margin-top:10px"><label for="dcen">Nome</label><input class="larga" id="dcen" maxlength="60" autocomplete="off"></div>
-<h3>Cor de cada luz</h3><div id="dcel"></div>
+<div class="li" style="margin-top:8px"><label for="dcek">Tecla no computador</label><select id="dcek"></select></div>
+<h3>Cor e potência de cada luz</h3><div id="dcel"></div>
 <div class="bt"><button type="button" id="dcepega">Pegar as cores que as luzes estão agora</button><button type="button" id="dcever">Mostrar esta cena nas luzes</button></div>
 <h3>Em quais playlists</h3><div class="marca" id="dcep"></div><p class="dica" id="dcepd"></p>
 <div class="bt"><button type="button" id="dceapaga">Apagar cena</button><button type="button" id="dcevolta">Cancelar</button><button type="button" class="p" id="dcesalva">Salvar</button></div></dialog>
@@ -210,7 +216,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div class="li"><label for="et">Tipo</label><select class="larga" id="et"><option value="hsi">Cor</option><option value="cct">Branco</option></select></div>
 <div class="li ehsi"><label for="eh">Graus (0 a 360)</label><input type="number" inputmode="numeric" id="eh" min="0" max="360" step="1"></div>
 <div class="li ehsi"><label for="es">Saturação (%)</label><input type="number" inputmode="numeric" id="es" min="0" max="100" step="1"></div>
-<div class="li ecct"><label for="ek">Temperatura (K)</label><input type="number" inputmode="numeric" id="ek" min="2800" max="10000" step="100"></div>
+<div class="li ecct"><label for="ek">Temperatura (K)</label><input type="number" inputmode="numeric" id="ek" min="2800" max="6500" step="100"></div>
 <div class="li"><label for="eb">Intensidade (%)</label><input type="number" inputmode="numeric" id="eb" min="0" max="100" step="1"></div>
 <div class="bt"><button type="button" id="epega">Pegar do painel</button><button type="button" id="eapaga">Apagar</button></div>
 <div class="bt"><button type="button" id="evolta">Cancelar</button><button class="p">Salvar</button></div></form>
@@ -237,7 +243,7 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <section class="col" id="cmd"><div class="h2l"><h2>Mandar para</h2><span class="alvt" id="alvt"></span></div><div id="gr"></div><div id="am"></div></section>
 <section class="col" id="aj"><div class="ajt"><span id="ajp"></span><h2>Ajuste fino · <span id="ajg"></span></h2></div>
 <div class="campo hsi"><div class="li"><label for="man">Cor (0 a 360)</label><span><button type="button" class="pm" data-c="ma" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="man" min="0" max="360" step="1"><i>°</i><button type="button" class="pm" data-c="ma" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ma" aria-label="Cor (0 a 360)" min="0" max="360" step="1" value="0"></div>
-<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="10000" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="10000" step="100" value="3200"></div>
+<div class="campo cct"><div class="li"><label for="ken">Temperatura</label><span><button type="button" class="pm" data-c="ke" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="ken" min="2800" max="6500" step="100"><i>K</i><button type="button" class="pm" data-c="ke" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="ke" aria-label="Temperatura" min="2800" max="6500" step="100" value="3200"></div>
 <div class="campo hsi"><div class="li"><label for="san">Saturação</label><span><button type="button" class="pm" data-c="sa" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="san" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="sa" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="sa" aria-label="Saturação" min="0" max="100" step="1" value="100"></div>
 <div class="campo"><div class="li"><label for="brn">Potência</label><span><button type="button" class="pm" data-c="br" data-d="-1" aria-label="Diminuir">−</button><input type="number" inputmode="numeric" id="brn" min="0" max="100" step="1"><i>%</i><button type="button" class="pm" data-c="br" data-d="1" aria-label="Aumentar">+</button></span></div><input type="range" id="br" aria-label="Potência" min="0" max="100" step="1" value="50"><p class="limt" id="limt"></p><div id="lib" hidden><span id="libt"></span><button type="button" id="libx">Travar agora</button></div></div>
 </section>
@@ -248,19 +254,24 @@ dialog input.larga,dialog select.larga{width:62%;text-align:left;height:38px;fon
 <div id="pbi"><span id="pbc">Player parado</span><span id="pbt">Escolha uma playlist</span><div id="pbg"><i></i></div></div>
 <div class="pc"><button id="pbp" aria-label="Tocar" title="Tocar / pausar (Espaço)">▶</button><button id="pbn" aria-label="Próxima cena" title="Próxima cena (→)">⏭<kbd>→</kbd></button></div><select id="pbl" aria-label="Playlist"></select>
 <div class="tap"><button id="tapb" title="Toque no ritmo da música (tecla T)">TAP<kbd>T</kbd></button><b id="bpm">—</b><span>BPM</span><select id="tapn" aria-label="Batidas por cena"><option value="1">troca a cada batida</option><option value="2">a cada 2 batidas</option><option value="4">a cada 4 batidas</option><option value="8">a cada 8 batidas</option><option value="16">a cada 16 batidas</option></select><button id="tapx" title="Voltar aos tempos da playlist" aria-label="Desligar o ritmo">✕</button></div></section>
+<section class="col" id="efe"><div class="h2l"><h2>Efeitos</h2></div>
+<div class="li"><label for="ger">Potência geral</label><span><b id="gerv">100</b><i>%</i></span></div><input type="range" id="ger" min="5" max="100" step="1" value="100" title="Abaixa ou sobe todas as luzes juntas, sem mudar as cenas">
+<div class="efl"><button id="efs" title="Pisca o palco todo (tecla S). Luz piscando pode fazer mal a quem tem epilepsia fotossensível: use pouco.">Strobe<kbd>S</kbd></button><select id="efsn" aria-label="Velocidade do strobe"><option value="1">1 por segundo</option><option value="2" selected>2 por segundo</option><option value="3">3 por segundo</option></select></div>
+<div class="efl"><button id="efc" title="Acende uma luz de cada vez, no ritmo (tecla C). Usa as luzes escolhidas em “Mandar para”.">Chase<kbd>C</kbd></button><span id="efct"></span></div>
+<div class="efl"><button id="eff" title="Apaga o palco aos poucos e termina em blackout (tecla P)">Fade para preto<kbd>P</kbd></button><select id="effn" aria-label="Duração do fade"><option value="2">em 2 s</option><option value="4" selected>em 4 s</option><option value="8">em 8 s</option><option value="15">em 15 s</option></select></div></section>
 <section class="col" id="plsec"><div class="h2l"><h2>Playlists</h2></div><div id="pls"></div><button id="npl" class="add2">＋ Nova playlist</button></section>
 </aside>
 </main>
 <footer id="acoes" hidden><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd><small>segure</small></button><button id="un" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶ Desfazer<kbd>Ctrl Z</kbd></button><button id="tg">Ajuste fino ▾</button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.24-2';
+const VERSAO='2026.12.24-3';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, CONFIRMA=DEMO?5000:180000, REPETE=DEMO?4000:30000;
 const SVC=0xffe0, CHR=0xffe1, PEDIDO=Uint8Array.of(0xfa,1,1,0x8a);
 const $=i=>document.getElementById(i), luzes=[], espera=ms=>new Promise(r=>setTimeout(r,ms));
-const P={toca:false,pl:null,def:null,cena:null,ordem:[],i:0,fase:'',t0:0,tr:0,est:0,fator:1,prev:false,lista0:null,de:new Map(),para:new Map(),ult:new Map(),ocup:new Set(),timer:0};   // estado do player
+const P={toca:false,pl:null,def:null,cena:null,ordem:[],i:0,fase:'',t0:0,tr:0,est:0,fator:1,prev:false,lista0:null,de:new Map(),para:new Map(),ult:new Map(),env:new Map(),ocup:new Set(),timer:0};   // estado do player
 const hora=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 // Na demonstração tudo fica numa área separada (começa com uma cópia das cenas e cores reais) e nada é sincronizado.
 const guarda={get:k=>{try{if(DEMO){if(k==='codigo')return'';const v=localStorage.getItem('demo:'+k);return v!==null?v:localStorage.getItem(k)}return localStorage.getItem(k)}catch{return null}},
@@ -285,17 +296,20 @@ function bateria(v){
   return (s&255)===b[12]&&b[5]<=100?b[5]:null;
 }
 const quadro=(...d)=>Uint8Array.from([0xfa,...d,d.reduce((a,x)=>a+x,0)&255,0x8a]);
-const comandoHSI=c=>quadro(7,0,0,0,c.b,c.h>>8,c.h&255,c.s);          // os dois comandos foram testados na luz real
-const comandoCCT=c=>quadro(6,0,0,0,c.b,c.k>>8,c.k&255,0);
 const comandoRGB=c=>quadro(8,0,0,0,...c.v.map(x=>Math.max(0,Math.min(100,Math.round(x)))));   // R G B frio quente, 0 a 100 (do app SS LED, testado na luz)
-const comando=c=>c.m==='cct'?comandoCCT(c):c.m==='rgb'?comandoRGB(c):comandoHSI(c);
+// As luzes recebem tudo em RGBCW. Trocar de modo (HSI, CCT, RGBCW) faz a luz ignorar o primeiro comando: ~1,5 s contra ~0,15 s ficando no mesmo modo (medido em 24/12)
 const soma=v=>v.reduce((a,x)=>a+x,0);
 const comBrilho=(c,b)=>{if(c.m!=='rgb')return{...c,b};const s=soma(c.v);return{...c,b,v:s?c.v.map(x=>x*b/s):c.v}};
 function corGuardada(v){const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);   // FA 02|03 brilho valor(2) extra soma 8A
   if(b.length!==8||b[0]!==0xfa||(b[1]!==2&&b[1]!==3)||b[7]!==0x8a||((b[1]+b[2]+b[3]+b[4]+b[5])&255)!==b[6]||b[2]>100)return null;
   const n=b[3]*256+b[4];
   return b[1]===2?(n>=2800&&n<=10000?{m:'cct',k:n,b:b[2]}:null):(n<=360&&b[5]<=100?{m:'hsi',h:n,s:b[5],b:b[2]}:null)}
-const confirmou=c=>v=>v.byteLength===5&&v.getUint8(1)===(c.m==='cct'?6:c.m==='rgb'?8:7)&&v.getUint8(2)===1?true:null;
+function corGuardadaRGB(v){const b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);   // FA 04 R G B quente frio soma 8A (na leitura, o quente vem antes do frio)
+  if(b[1]!==4||b.length<9)return null;const[R,G,B,W,C]=[b[2],b[3],b[4],b[5],b[6]],t=Math.min(100,R+G+B+W+C),mx=Math.max(R,G,B);
+  if(!mx)return{m:'cct',k:W+C?Math.round((2800+3700*C/(W+C))/100)*100:2800,b:t};
+  const h=(mx===R?((G-B)/mx+6)%6:mx===G?2+(B-R)/mx:4+(R-G)/mx)*60;
+  return{m:'hsi',h:Math.round(h)%360,s:Math.round(100*(R+G+B)/(R+G+B+W+C)),b:t}}
+const confirmou=v=>v.byteLength===5&&v.getUint8(1)===8&&v.getUint8(2)===1?true:null;
 const hexa=v=>[...new Uint8Array(v.buffer,v.byteOffset,v.byteLength)].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
 const estadoLuz=v=>{const n=bateria(v);return n===null?null:{n,cct:v.getUint8(6)===0x81,modo:v.getUint8(6),canal:v.getUint8(3),grupo:v.getUint8(4),hex:hexa(v)}};
 const sinal={};   // último anúncio ouvido de cada luz lembrada (força do sinal)
@@ -330,7 +344,8 @@ async function troca(l,envio,le,ms){           // envia e espera a resposta cert
 function fila(l,f){const p=l.fila.then(f);l.fila=p.catch(()=>{});return p}   // um pedido por vez em cada luz
 const ler=l=>fila(l,async()=>{
   try{await conecta(l);const r=await troca(l,PEDIDO,estadoLuz,4000),{n,cct}=r;l.resp=r;l.lidas=(l.lidas||0)+1;
-    if(!l.cor){l.cor=await troca(l,quadro(cct?2:3),corGuardada,3000).catch(()=>null);espelha()}
+    l.emRgb=r.modo===0x84;
+    if(!l.cor){l.cor=await troca(l,quadro(l.emRgb?4:cct?2:3),l.emRgb?corGuardadaRGB:corGuardada,3000).catch(()=>null);if(l.cor&&!l.emRgb&&!l.quer)l.quer={...l.cor};espelha()}   // passa a luz para RGBCW já na chegada, na mesma cor
     return n}catch(e){solta(l);throw e}
 });
 // ---- trava de brilho: acima do limite só com liberação (segurar 3 s), que dura 5 min
@@ -341,12 +356,30 @@ let gesto=0,bateu=null;addEventListener('pointerdown',()=>gesto++,true);addEvent
 function insistiu(){const agora=Date.now();if(!bateu){bateu={g:gesto,t:agora};return false}
   if(bateu.g!==gesto&&agora-bateu.t>=500)return true;if(bateu.g===gesto)bateu.t=agora;return false}
 let BO=null,FL=null;const HIST=[];let ultPasso=0;
+// ---- saída: potência geral, fade, efeitos e flash só mudam o que é enviado; a cor escolhida de cada luz continua guardada, então desligar devolve tudo
+let GER=100,FD=1,FT=0,EF=null,assT=0;   // potência geral (%), fator e relógio do fade, efeito ligado, confirmação no fim
+const ganho=l=>GER/100*FD*(EF?EF.g(l):1);
+const saida=(l,v)=>{if(FL)return corFlash().v;const g=ganho(l);return g===1?v:v.map(x=>x*g)};
+const envioRGB=(l,c)=>comandoRGB({v:saida(l,rgbDe(c))});
+function rapido(l){                          // envio sem esperar resposta, em 5 LEDs: um comando só, sempre com o estado mais novo
+  if(!corDe(l)||!l.ch||l.rec||parou(l))return;
+  if(!l.emRgb){l.quer=l.quer||{...l.cor};if(!l.pintando)envia(l);return}   // ainda em outro modo: precisa confirmar
+  l.rap=true;if(l.rapOn)return;l.rapOn=true;
+  (async()=>{try{while(l.rap){l.rap=false;await fila(l,async()=>{const q=l.quer,c=corDe(l);if(!l.ch)return;
+      await prazo(l.ch.writeValueWithoutResponse(envioRGB(l,c)),2000,'envio');
+      if(q){l.cor=q;if(l.quer===q)l.quer=null}})}}
+    catch(e){console.warn(l.dev.name,'envio rápido',e.message)}finally{l.rapOn=false;atualiza(l)}})()}
+function reenvia(){if(P.toca)luzesPlayer().forEach(l=>{const v=vetorAtual(l);if(v)manda(l,capa(v))});else luzes.forEach(rapido)}
+function assenta(){clearTimeout(assT);assT=setTimeout(()=>{if(P.toca||FL||EF||FT)return;   // no fim, confirma com a resposta da luz
+  luzes.forEach(l=>{if(l.cor&&!l.quer&&!l.pintando&&!parou(l)){l.quer={...l.cor};envia(l)}})},400)}
 let interno=false;   // comandos do próprio painel (blackout, flash, desfazer) não contam como mexida do operador
 function pinta(l,c,doPlayer){const mao=!doPlayer&&!interno;
+  if(mao&&FT)cancelaFade();
   if(mao){guardaPasso();if(BO){BO.foto.delete(l);BO.tocava=false;if(![...BO.foto.values()].some(v=>v.c&&v.c.b>0))BO=null;acoes()}}   // no blackout, a luz que recebeu cor sai dele; as outras continuam esperando o VOLTAR
   if(!doPlayer&&P.toca)pausa();if(mao&&cenaManual!==null){cenaManual=null;listaCenas()}if(parou(l))return;l.ehShow=false;
   if(c.b>LIM&&!livre()){pedidos.set(l,c);c=comBrilho(c,LIM);if(insistiu())pedeLiberacao();else{if(+$('br').value>LIM)$('br').value=LIM;mostra()}}
   else if(!doPlayer&&c.b<LIM){bateu=null;pedidos.delete(l)}
+  if(c.m==='rgb'&&l.cena)l.cena={...l.cena,b:Math.round(c.b)};   // a cor lembrada acompanha a potência (blackout, trava)
   l.quer=c;atualiza(l);if(!l.pintando)envia(l)}
 function pedeLiberacao(){const mx=Math.max(...[...pedidos.values()].map(c=>c.b));
   $('trvq').textContent=`Você pediu ${mx}%. Por enquanto ${pedidos.size>1?'as luzes ficaram':'a luz ficou'} em ${LIM}%.`;
@@ -371,9 +404,7 @@ async function envia(l){                       // só a cor mais recente importa
   l.pintando=true;
   try{while(l.quer){const c=l.quer,t0=performance.now();
     await fila(l,async()=>{await conecta(l);
-      const a=l.cor;   // a luz troca o modo antes do brilho: se for escurecer, escurece primeiro no modo atual
-      if(a&&a.m!==c.m&&c.b<a.b)await troca(l,comando(comBrilho(a,c.b)),confirmou(a),700).catch(()=>{});
-      await troca(l,comando(c),confirmou(c),1000).catch(()=>troca(l,comando(c),confirmou(c),1000))});
+      const vai=ms=>troca(l,envioRGB(l,c),confirmou,ms);await vai(700).catch(()=>vai(1000));l.emRgb=true});   // a segunda tentativa resolve quando a luz estava em outro modo
     l.cor=c;l.tempo=Math.round(performance.now()-t0);if(l.quer===c)l.quer=null}
     if(l.avisou){l.avisou=false;if(!luzes.some(x=>x.avisou))msg('')}
   }catch(e){console.warn(l.dev.name,e.message);l.avisou=true;msg(l.q('.n').textContent+' ainda não recebeu a cor. Vou tentar de novo.')}
@@ -385,7 +416,7 @@ const TXT={off:'SEM RESPOSTA: confira a luz',nova:'Lendo…',ok:'Tudo certo',war
 const tomLuz=c=>{if(c.m==='show')c=resolve(c);return c.m==='hsi'?`hsl(${c.h} ${c.s}% ${Math.round(100-c.s*.5)}%)`:tom(c)};   // cor saturada de verdade (os botões usam tom, mais claro, para o texto aparecer)
 const luzB=b=>`brightness(${(.3+.7*Math.min(1,b/60)).toFixed(2)})`;   // potência baixa: quadradinho mais escuro
 function pintaTitulo(l){const c=corDe(l),el=l.q('.sw');if(!el)return;   // o quadradinho mostra a cor que a luz está agora
-  el.style.background=!c?'#1d1f24':c.b===0?'#000':tomLuz(c);el.style.filter=c&&c.b>0?luzB(c.b):'';el.title=c?corTexto(c):'';el.textContent=c?kDe(c):''}
+  el.style.background=!c?'#1d1f24':c.b===0?'#000':tomLuz(c);el.style.filter=c&&c.b>0?luzB(c.b*GER/100):'';el.title=c?corTexto(c):'';el.textContent=c?kDe(c):''}
 const kDe=c=>{if(c.m==='cct')return c.b>0?c.k+'K':'';if(c.m!=='rgb')return'';const v=c.v,w=v[3]+v[4];   // no player (5 LEDs): branco puro também mostra a temperatura
   return w>0&&v[0]+v[1]+v[2]<.5?Math.round((2800+3700*v[3]/w)/100)*100+'K':''}
 function atualiza(l){
@@ -536,7 +567,7 @@ function mostra(){CAMPOS.forEach(i=>{const n=$(i+'n');if(document.activeElement!
 function aplica(soBrilho){const b=+$('br').value;mostra();
   if(!alvos().length){msg('Nenhuma luz em “'+foco+'”.');return}
   const c=modo==='cct'?{m:'cct',k:+$('ke').value,b}:{m:'hsi',h:+$('ma').value,s:+$('sa').value,b};
-  alvos().forEach(l=>pinta(l,soBrilho&&corDe(l)?{...corDe(l),b}:{...c}))}
+  alvos().forEach(l=>pinta(l,soBrilho&&corDe(l)?comBrilho(corDaLuz(l)||corDe(l),b):{...c}))}
 $('ma').oninput=$('sa').oninput=$('ke').oninput=()=>aplica();$('br').oninput=()=>aplica(true);
 CAMPOS.forEach(i=>{const n=$(i+'n');n.onfocus=()=>n.select();n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
   n.onchange=()=>{const v=Math.round(+n.value);if(n.value!==''&&Number.isFinite(v)){$(i).value=v;aplica(i==='br')}};   // o controle limita ao mínimo e máximo
@@ -553,7 +584,7 @@ let cenas=[],apagadas={};
 try{cenas=JSON.parse(guarda.get('cenas'))||[{nome:EXEMPLO,Frente:{m:'cct',k:3200,b:10},Fundo:{m:'hsi',h:235,s:100,b:50},t:0}]}catch{}
 try{apagadas=JSON.parse(guarda.get('apagadas'))||{}}catch{}
 cenas.forEach(c=>{if(typeof c.t!=='number')c.t=c.nome===EXEMPLO?0:1});
-const salvaLocal=()=>{guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas();listaPls()};
+const salvaLocal=()=>{cenas.sort((a,b)=>(a.ord??1e6)-(b.ord??1e6));guarda.set('cenas',JSON.stringify(cenas));guarda.set('apagadas',JSON.stringify(apagadas));listaCenas();listaPls()};
 // "Branco do show": a cor {m:'show'} numa cena vira o branco ajustado para o show de hoje (só neste aparelho)
 let BS=(()=>{try{const v=JSON.parse(guarda.get('bshow'));if(v&&v.k>=2800&&v.k<=10000&&v.b>=0&&v.b<=100)return{k:Math.round(v.k),b:Math.round(v.b)}}catch{}return{k:2800,b:12}})();
 const resolve=c=>c&&c.m==='show'?{m:'cct',k:BS.k,b:BS.b}:c;
@@ -564,15 +595,21 @@ const tempoNovo=nome=>Math.max(Date.now(),((cenas.find(c=>c.nome===nome)||{}).t|
 function aplicaCena(c){if(ehLuz(foco)){const l=luzDoFoco();foco=l&&grupoOk(l.grupo)?l.grupo:'Todas';alvo()}   // a escolha de uma luz só era um retoque: a cena devolve o alvo ao grupo
   luzes.forEach(l=>{const k=corCrua(c,l);if(k){pinta(l,{...resolve(k)});l.ehShow=k.m==='show'}});cenaManual=c.nome;espelha();listaCenas();msg('')}
 let cenaManual=null;
+// tecla de cada cena: a escolhida no ✎ (c.k) vale primeiro; as que sobram vão para as outras cenas, na ordem da tela
+function teclas(){const m=new Map(),usadas=new Set();cenas.forEach(c=>{if(Number.isInteger(c.k)&&c.k>=0&&c.k<=9&&!usadas.has(c.k)){m.set(c,c.k);usadas.add(c.k)}});
+  const livres=[1,2,3,4,5,6,7,8,9,0].filter(k=>!usadas.has(k));cenas.forEach(c=>{if(!m.has(c)&&livres.length)m.set(c,livres.shift())});return m}
+let arrastando=false;
+function ordemCenas(){const els=[...$('ce').children],nova=els.map(e=>cenas.find(c=>c.nome===e.dataset.nome)).filter(Boolean);
+  nova.forEach((c,i)=>{if(c.ord!==i){c.ord=i;if(c.t)c.t=tempoNovo(c.nome);else c.t=1}});salvaLocal();sincroniza()}
 function faixa(c){const pv=document.createElement('span');pv.className='pv';   // uma faixa por grupo, na ordem dos grupos
   pv.append(...grupos().map(([id])=>{const l=luzes.find(x=>x.grupo===id),k=l?corCrua(c,l):c[id],r=resolve(k),sp=document.createElement('span');
     if(!r)sp.className='nada';else{sp.style.background=r.b===0?'#000':tomLuz(r);if(r.b>0)sp.style.filter=luzB(r.b);if(r.m==='cct'&&r.b>0)sp.textContent=r.k+'K'}return sp}));return pv}
-function listaCenas(){$('ce').replaceChildren(...cenas.map((c,i)=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button'),tt=document.createElement('span');
+function listaCenas(){if(arrastando)return;const tc=teclas();$('ce').replaceChildren(...cenas.map((c,i)=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button'),tt=document.createElement('span');
   const ativa=P.toca&&P.cena?P.cena.nome===c.nome:cenaManual===c.nome;
   d.className='cn';a.className='ap'+(ativa?' agora':'');tt.className='tt';tt.textContent=c.nome;a.append(faixa(c),tt);
-  if(i<9){const k=document.createElement('kbd');k.textContent=i+1;a.append(k)}a.title=c.nome+(i<9?' (tecla '+(i+1)+')':'');a.onclick=()=>aplicaCena(c);
+  const tk=tc.get(c);if(tk!==undefined){const k=document.createElement('kbd');k.textContent=tk;a.append(k)}a.title=c.nome+(tk!==undefined?' (tecla '+tk+')':'');d.dataset.nome=c.nome;a.onclick=()=>aplicaCena(c);
   x.className='ed';x.textContent='✎';x.title='Editar a cena';x.setAttribute('aria-label','Editar a cena '+c.nome);x.onclick=()=>abreCena(c.nome);
-  d.append(a,x);return d}));
+  d.append(a,x);arrasta(d,$('ce'),()=>cenas.length>1,ordemCenas);return d}));
   if(!cenas.length){const p=document.createElement('p');p.className='vazio2';p.textContent='Nenhuma cena ainda.';$('ce').append(p)}}
 // ---- editor de cena
 let ed=null;   // {orig, cores:{chave:cor}, p:{playlist:0|[est,trans]}}
@@ -582,15 +619,22 @@ function abreCena(nome){const c=nome?cenas.find(x=>x.nome===nome):null;if(nome&&
   const cores={};if(c){luzes.forEach(l=>{const k=corCrua(c,l);if(k)cores[l.chave]={...k}});if(c.luzes)for(const[k,v]of Object.entries(c.luzes))if(!cores[k])cores[k]={...v}}
   else Object.assign(cores,pegaCores());
   if(!c&&!Object.keys(cores).length){msg('Escolha as cores das luzes antes de salvar a cena.');return}
-  ed={orig:c?c.nome:null,cores,p:{...(c&&c.p||{})},Frente:c&&c.Frente,Fundo:c&&c.Fundo};
+  ed={orig:c?c.nome:null,cores,p:{...(c&&c.p||{})},Frente:c&&c.Frente,Fundo:c&&c.Fundo,k:c&&Number.isInteger(c.k)?c.k:null};
+  $('dcek').replaceChildren(new Option('Automática',''),...[1,2,3,4,5,6,7,8,9,0].map(k=>{const d=cenas.find(x=>x.k===k&&x!==c);return new Option(k+(d?' (hoje: '+d.nome.slice(0,24)+')':''),k)}));$('dcek').value=ed.k===null?'':ed.k;
   $('dcet').textContent=c?'Editar cena':'Nova cena';$('dcen').value=c?c.nome:'';$('dceapaga').hidden=!c;
   mostraCena();$('dce').showModal();if(!c)$('dcen').focus()}
 function mostraCena(){
-  $('dcel').replaceChildren(...Object.entries(ed.cores).map(([k,c])=>{const d=document.createElement('div'),i=document.createElement('i'),b=document.createElement('b'),sp=document.createElement('span');
-    d.className='luzc';i.style.background=tom(c);b.textContent=tituloLuz(k)+(luzes.some(l=>l.chave===k)?'':' (não conectada)');sp.textContent=corTexto(c);
-    const w=document.createElement('button');w.type='button';w.style.cssText='min-height:30px;font-size:12px;flex:none';w.textContent=c.m==='show'?'Usar cor fixa':'Usar Branco do show';
-    w.title=c.m==='show'?'Troca pelo branco de hoje como cor fixa':'A luz passa a seguir o “Branco do show” ajustado no topo';w.onclick=()=>{ed.cores[k]=c.m==='show'?resolve(c):{m:'show'};mostraCena()};
-    d.append(i,b,sp,w);return d}));
+  $('dcel').replaceChildren(...Object.entries(ed.cores).map(([k,c])=>{const d=document.createElement('div'),i=document.createElement('i'),b=document.createElement('b');
+    d.className='luzc';b.textContent=tituloLuz(k)+(luzes.some(l=>l.chave===k)?'':' (não conectada)');
+    const se=document.createElement('select'),ra=document.createElement('input'),nn=document.createElement('b');
+    const igual=x=>x.m===c.m&&(c.m==='cct'?x.k===c.k:x.h===c.h&&x.s===c.s),i0=c.m==='show'?-1:cores.findIndex(igual);
+    se.append(...(c.m!=='show'&&i0<0?[new Option(c.m==='cct'?'Branco '+c.k+'K':'Cor '+c.h+'° '+c.s+'%','a')]:[]),new Option('Branco do show','s'),...cores.map((x,j)=>new Option(x.n,j)));
+    se.value=c.m==='show'?'s':i0<0?'a':i0;se.setAttribute('aria-label','Cor de '+tituloLuz(k));
+    se.onchange=()=>{const v=se.value;if(v==='s')ed.cores[k]={m:'show'};else if(v!=='a'){const{n,...x}=cores[+v];ed.cores[k]={...x,b:c.m==='show'?x.b:c.b}}mostraCena()};
+    ra.type='range';ra.min=0;ra.max=Math.max(limOn?LIM:100,c.b||0);ra.step=1;ra.value=resolve(c).b;ra.disabled=c.m==='show';ra.title=c.m==='show'?'O Branco do show é ajustado no topo do painel':'';ra.setAttribute('aria-label','Potência de '+tituloLuz(k));
+    const mos=()=>{const q=resolve(ed.cores[k]);i.style.background=q.b?tomLuz(q):'#000';i.style.filter=q.b?luzB(q.b):'';nn.textContent=q.b+'%'};mos();
+    ra.oninput=()=>{ed.cores[k]={...ed.cores[k],b:+ra.value};mos()};nn.className='pc2';
+    d.append(i,b,se,ra,nn);return d}));
   if(!Object.keys(ed.cores).length)$('dcel').textContent='Nenhuma cor guardada.';
   const nomes=nomesPl(),marca=(t,ch,f)=>{const lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=ch;cb.onchange=()=>f(cb.checked);lb.append(cb,t);return lb};
   $('dcep').replaceChildren(marca('Nenhuma',!Object.keys(ed.p).length,v=>{if(v)ed.p={};mostraCena()}),
@@ -605,6 +649,7 @@ $('dcesalva').onclick=async()=>{const nome=$('dcen').value.trim().replace(/^§+/
   const outra=cenas.find(c=>c.nome===nome&&c.nome!==ed.orig);if(outra&&!await pergunta('Já existe “'+nome+'”. Substituir?'))return;
   const grupo=g=>{const l=luzes.find(l=>l.grupo===g&&ed.cores[l.chave]);return l?{...ed.cores[l.chave]}:ed[g]||null};
   const nova={nome,Frente:grupo('Frente'),Fundo:grupo('Fundo'),luzes:{...ed.cores},t:tempoNovo(nome)};if(Object.keys(ed.p).length)nova.p={...ed.p};
+  {const v=cenas.find(c=>c.nome===(ed.orig||nome));if(v&&Number.isInteger(v.ord))nova.ord=v.ord;const tk=$('dcek').value;if(tk!==''){nova.k=+tk;cenas.forEach(c=>{if(c.k===nova.k&&c!==v&&c.nome!==nome){delete c.k;c.t=tempoNovo(c.nome)}})}}
   if(!Object.keys(nova.luzes).length)delete nova.luzes;
   if(ed.orig&&ed.orig!==nome){const v=cenas.find(c=>c.nome===ed.orig);cenas=cenas.filter(c=>c!==v);if(v&&v.t)apagadas[ed.orig]=Math.max(Date.now(),v.t+1)}
   delete apagadas[nome];const i=cenas.findIndex(c=>c.nome===nome);if(i>=0)cenas[i]=nova;else cenas.push(nova);
@@ -707,9 +752,9 @@ function proxima(){const nomes=new Set(listaDoPlayer().map(c=>c.nome));if(!nomes
     const c=listaDoPlayer().find(x=>x.nome===P.ordem[P.i]);if(c){iniciaTrans(c);return}}
   P.ordem=geraOrdem();P.i=0;iniciaTrans(listaDoPlayer().find(x=>x.nome===P.ordem[0]))}
 function manda(l,v){if(!l.ch||l.rec||P.ocup.has(l))return;   // se a luz ainda não terminou o último, pula este passo: nada acumula
-  const r=v.map(x=>Math.max(0,Math.min(100,Math.round(x)))),k=r.join();if(P.ult.get(l)===k)return;
-  P.ocup.add(l);P.ult.set(l,k);
-  fila(l,()=>prazo(l.ch.writeValueWithoutResponse(quadro(8,0,0,0,...r)),2000,'envio'))
+  const r=v.map(x=>Math.max(0,Math.min(100,Math.round(x)))),k=r.join(),s=saida(l,v).map(x=>Math.max(0,Math.min(100,Math.round(x)))),ks=s.join();if(P.ult.get(l)===k&&P.env.get(l)===ks)return;
+  P.ocup.add(l);P.ult.set(l,k);P.env.set(l,ks);
+  fila(l,()=>l.emRgb?prazo(l.ch.writeValueWithoutResponse(quadro(8,0,0,0,...s)),2000,'envio'):troca(l,quadro(8,0,0,0,...s),confirmou,700).then(()=>{l.emRgb=true}))
     .then(()=>{l.cor={m:'rgb',v:r,b:soma(r)};l.tempo=0;pintaTitulo(l)},()=>P.ult.delete(l)).finally(()=>P.ocup.delete(l))}
 // TAP: com um ritmo batido, cada cena dura N batidas (a transição fica no máximo com metade disso)
 const TAP={taps:[],bpm:0,n:Math.max(1,+guarda.get('tapn')||4)};
@@ -719,7 +764,7 @@ function bate(){const t=performance.now();TAP.taps=TAP.taps.filter(x=>t-x<2500);
   if(TAP.taps.length>=2){const d=(TAP.taps[TAP.taps.length-1]-TAP.taps[0])/(TAP.taps.length-1);TAP.bpm=Math.min(300,Math.max(30,Math.round(60000/d)));
     if(P.toca&&P.cena)iniciaTrans(P.cena)}   // recomeça a cena no tempo da batida
   $('tapb').classList.add('bate');setTimeout(()=>$('tapb').classList.remove('bate'),120);mostraTap()}
-function mostraTap(){$('bpm').textContent=TAP.bpm||'—';$('tapx').hidden=!TAP.bpm;$('tapn').value=String(TAP.n);barra()}
+function mostraTap(){$('bpm').textContent=TAP.bpm||'—';$('tapx').hidden=!TAP.bpm;$('tapn').value=String(TAP.n);barra();noRitmo()}
 $('tapb').onclick=bate;$('tapx').onclick=()=>{TAP.bpm=0;TAP.taps=[];if(P.toca&&P.cena)iniciaTrans(P.cena);mostraTap()};
 $('tapn').onchange=()=>{TAP.n=+$('tapn').value;guarda.set('tapn',TAP.n);if(P.toca&&P.cena&&TAP.bpm)iniciaTrans(P.cena);mostraTap()};
 function tique(){if(!P.toca)return;const agora=performance.now(),dt=agora-P.t0;
@@ -729,7 +774,7 @@ function tique(){if(!P.toca)return;const agora=performance.now(),dt=agora-P.t0;
   else{P.para.forEach((b,l)=>{if(luzes.includes(l)&&!parou(l)&&b)manda(l,capa(b))});   // luz que voltou ou trava que mudou
     if(dt>=P.est)proxima()}
   barra()}
-function toca(nome,op={}){const def=op.def||plDef(nome);if(!def){msg('Playlist não encontrada.');return}
+function toca(nome,op={}){if(FT)cancelaFade();const def=op.def||plDef(nome);if(!def){msg('Playlist não encontrada.');return}
   const lista=op.lista||cenasDe(def.nome);if(!lista.length){msg(`A playlist “${def.nome}” ainda não tem cenas. Toque em ✎ para escolher as cenas dela.`);return}
   if(!luzes.length){msg('Adicione as luzes antes de tocar uma playlist.');return}
   Object.assign(P,{toca:true,pl:def.nome,def,prev:!!op.prev,fator:op.prev?.2:1,lista0:op.lista||null,cena:null});
@@ -766,7 +811,7 @@ const corOk=c=>!c||typeof c!=='object'?null:c.m==='show'?{m:'show'}:c.m==='cct'&
 const curta=c=>c.m==='show'?'w':c.m==='cct'?`k${c.k}.${c.b}`:`h${c.h}.${c.s}.${c.b}`;
 const longa=v=>{if(typeof v!=='string')return null;if(v==='w')return{m:'show'};let m=/^k(\d+)\.(\d+)$/.exec(v);if(m)return corOk({m:'cct',k:+m[1],b:+m[2]});
   m=/^h(\d+)\.(\d+)\.(\d+)$/.exec(v);return m?corOk({m:'hsi',h:+m[1],s:+m[2],b:+m[3]}):null};
-function pacote(c){const o={Frente:c.Frente,Fundo:c.Fundo};if(c.luzes){o.l={};for(const[k,v]of Object.entries(c.luzes))o.l[k]=curta(v)}if(c.p&&Object.keys(c.p).length)o.p=c.p;
+function pacote(c){const o={Frente:c.Frente,Fundo:c.Fundo};if(c.luzes){o.l={};for(const[k,v]of Object.entries(c.luzes))o.l[k]=curta(v)}if(c.p&&Object.keys(c.p).length)o.p=c.p;if(Number.isInteger(c.ord))o.o=c.ord;if(Number.isInteger(c.k))o.k=c.k;
   let j=JSON.stringify(o);if(j.length>300){delete o.Frente;delete o.Fundo;j=JSON.stringify(o)}return j.length<=300?j:null}
 async function pede(url,op){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
   try{const r=await fetch(url,{...op,signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('resposta '+r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -787,7 +832,7 @@ async function troca1(){
     if(!Frente&&!Fundo&&!lz)continue;
     let pl=null;if(j.p&&typeof j.p==='object'){pl={};for(const[k,v]of Object.entries(j.p)){const t=x=>x===null||(Number.isFinite(x)&&x>=0&&x<=3600);
       if(typeof k==='string'&&k.length<=40&&(v===0||(Array.isArray(v)&&(v.length===2||(v.length===3&&Number.isInteger(v[2])&&v[2]>=0&&v[2]<1000))&&t(v[0])&&t(v[1]))))pl[k]=v}if(!Object.keys(pl).length)pl=null}
-    const c={nome:r.n,Frente,Fundo,...(lz?{luzes:lz}:{}),...(pl?{p:pl}:{}),t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
+    const c={nome:r.n,Frente,Fundo,...(lz?{luzes:lz}:{}),...(pl?{p:pl}:{}),...(int(j.o,0,999)?{ord:j.o}:{}),...(int(j.k,0,9)?{k:j.k}:{}),t:r.t};delete apagadas[r.n];if(i<0)cenas.push(c);else cenas[i]=c}
   salvaLocal();if(mudou){salvaExtras();aplicaExtras()}
   const manda={};
   for(const c of cenas)if(c.t>0&&c.t>(visto[c.nome]??-1)){const j=pacote(c);if(j)manda[(await hash(c.nome)).slice(0,32)]={n:c.nome,t:c.t,j};else console.warn('cena grande demais para o banco:',c.nome)}
@@ -826,6 +871,7 @@ function bluetoothFalso(){          // ?demo: mesmas mensagens da luz real
       else if(b[1]===2)manda(2,...d.w);
       else if(b[1]===6){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.w=b.slice(5,9);d.modo=0x81;manda(6,1)}
       else if(b[1]===3)manda(3,...d.cor);
+      else if(b[1]===4){const v=d.rgb||[0,0,0,0,0];manda(4,v[0],v[1],v[2],v[4],v[3])}
       else if(b[1]===8){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.rgb=b.slice(5,10);d.modo=0x84;manda(8,1)}
       else if(b[1]===7){d.n++;d.ultimo=b.map(x=>x.toString(16).padStart(2,'0')).join(' ');d.cor=b.slice(5,9);d.modo=0x83;manda(7,1)}};
     return{id:'demo'+k,name:N[k]||'Luz '+(k+1),gatt:{get connected(){return d.con&&d.ligada},connect:async()=>{if(!d.ligada)throw Error('fora de alcance');d.con=true;return{getPrimaryService:async()=>({getCharacteristic:async()=>c})}},disconnect(){d.con=false}}}}};
@@ -839,10 +885,11 @@ $('dmo').onclick=()=>{location.href=location.pathname+'?demo'};$('avds').onclick
 $('som').onclick=()=>{liga();som(true)};
 // ---- configurações e cores editáveis
 const PADRAO=[['Vermelho',0,100],['Laranja',25,100],['Amarelo',55,100],['Verde',120,100],['Ciano',180,100],['Azul',235,100],['Magenta',315,100],['Roxo',275,100]]
-  .map(([n,h,s])=>({n,m:'hsi',h,s,b:50})).concat([{n:'Branco quente',m:'cct',k:3200,b:10},{n:'Branco frio',m:'cct',k:5600,b:50}]);
+  .map(([n,h,s])=>({n,m:'hsi',h,s,b:50})).concat([{n:'Âmbar',m:'hsi',h:38,s:90,b:50},{n:'Lavanda',m:'hsi',h:260,s:55,b:50},{n:'Salmão',m:'hsi',h:12,s:60,b:50}],[{n:'Branco quente',m:'cct',k:3200,b:10},{n:'Branco frio',m:'cct',k:5600,b:50}]);
 const daLista=c=>{const k=c&&typeof c.n==='string'&&c.n.trim().slice(0,30),v=corOk(c);return k&&v?{n:k,...v}:null};
 const temCores=()=>Object.keys(extras).some(n=>n.startsWith('§cor:'));
 if(!temCores())try{const g=JSON.parse(guarda.get('cores'));if(Array.isArray(g))g.map(daLista).filter(Boolean).forEach((c,o)=>poeExtra('§cor:'+c.n,{...c,o},1))}catch{}
+if(temCores())PADRAO.slice(8,11).forEach((c,i)=>{const n='§cor:'+c.n;if(!extras[n])poeExtra(n,{...c,n:undefined,o:100+i},1)});   // cores que entraram depois: chegam uma vez; se foram apagadas, ficam apagadas
 function coresGuardadas(){if(!temCores())return PADRAO.map(c=>({...c}));
   return Object.keys(extras).filter(n=>n.startsWith('§cor:')).map(n=>{const v=leExtra(n),c=daLista(v&&{...v,n:n.slice(5)});return c&&{...c,o:+v.o||0}})
     .filter(Boolean).sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n)).map(({o,...c})=>c)}
@@ -866,7 +913,7 @@ function listaCores(){
 }
 function salvaCores(){const ficam=new Set(cores.map(c=>'§cor:'+c.n));
   cores.forEach((c,o)=>poeExtra('§cor:'+c.n,{...c,n:undefined,o}));
-  Object.keys(extras).forEach(n=>{if(n.startsWith('§cor:')&&!ficam.has(n))poeExtra(n,null)});
+  Object.keys(extras).forEach(n=>{if(n.startsWith('§cor:')&&!ficam.has(n))poeExtra(n,null)});PADRAO.forEach(c=>{const n='§cor:'+c.n;if(!ficam.has(n)&&!extras[n])poeExtra(n,null)});
   listaCores();sincroniza()}
 let atrasado=false;
 function aplicaExtras(){                       // chegou algo de outro aparelho
@@ -879,19 +926,19 @@ const posDe=l=>{const p=(l.cfg?l.cfg():{}).p;return Number.isFinite(p)?p:1e6+luz
 function ordena(){const ant=luzes.map(l=>l.chave).join();luzes.sort((a,b)=>posDe(a)-posDe(b));
   luzes.forEach(l=>$('g').append(l.el));if(luzes.map(l=>l.chave).join()!==ant&&luzes.length)alvo()}
 function guardaOrdem(){let mudou=false;luzes.forEach((l,i)=>{if(poeExtra(l.ek,{...l.cfg(),p:i}))mudou=true});if(mudou)sincroniza()}
-function arrastavel(l){const el=l.el;let t=0,x0,y0,arr=false,id=null,soltou=0;
+const arrastavel=l=>arrasta(l.el,$('g'),()=>luzes.length>1,()=>{const ord=[...$('g').children];luzes.sort((a,b)=>ord.indexOf(a.el)-ord.indexOf(b.el));guardaOrdem();alvo()});
+function arrasta(el,cont,pode,fimOrdem){let t=0,x0,y0,arr=false,id=null,soltou=0;
   const cancela=()=>{clearTimeout(t);t=0};
   el.addEventListener('contextmenu',e=>e.preventDefault());
-  el.addEventListener('pointerdown',e=>{if(e.button||luzes.length<2||document.body.classList.contains('show'))return;x0=e.clientX;y0=e.clientY;id=e.pointerId;cancela();
-    t=setTimeout(()=>{t=0;arr=true;try{el.setPointerCapture(id)}catch{}el.classList.add('arrasta');if(navigator.vibrate)navigator.vibrate(25)},380)});
+  el.addEventListener('pointerdown',e=>{if(e.button||!pode()||document.body.classList.contains('show'))return;x0=e.clientX;y0=e.clientY;id=e.pointerId;cancela();
+    t=setTimeout(()=>{t=0;arr=arrastando=true;try{el.setPointerCapture(id)}catch{}el.classList.add('arrasta');if(navigator.vibrate)navigator.vibrate(25)},380)});
   el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;
     if(!arr){if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)cancela();return}
-    e.preventDefault();const alvoEl=[...$('g').children].find(c=>{if(c===el)return false;const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
-    if(!alvoEl)return;const filhos=[...$('g').children];
+    e.preventDefault();const alvoEl=[...cont.children].find(c=>{if(c===el)return false;const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+    if(!alvoEl)return;const filhos=[...cont.children];
     if(filhos.indexOf(alvoEl)>filhos.indexOf(el))alvoEl.after(el);else alvoEl.before(el)});
   el.addEventListener('touchmove',e=>{if(arr)e.preventDefault()},{passive:false});
-  const fim=e=>{if(e.pointerId!==id)return;cancela();id=null;if(!arr)return;arr=false;soltou=Date.now();el.classList.remove('arrasta');
-    const ord=[...$('g').children];luzes.sort((a,b)=>ord.indexOf(a.el)-ord.indexOf(b.el));guardaOrdem();alvo()};
+  const fim=e=>{if(e.pointerId!==id)return;cancela();id=null;if(!arr)return;arr=arrastando=false;soltou=Date.now();el.classList.remove('arrasta');fimOrdem()};
   el.addEventListener('pointerup',fim);el.addEventListener('pointercancel',fim);
   el.addEventListener('click',e=>{if(Date.now()-soltou<400){e.stopPropagation();e.preventDefault()}},true)}
 // ---- informações de cada luz
@@ -963,7 +1010,7 @@ $('ec').onsubmit=e=>{e.preventDefault();const c=lidoE();
   if(editando<0)cores.push(c);else cores[editando]=c;salvaCores();fechaE()};
 $('eapaga').onclick=async()=>{if(await pergunta('Apagar a cor “'+cores[editando].n+'”?')){cores.splice(editando,1);salvaCores();fechaE()}};
 $('evolta').onclick=fechaE;$('nova').onclick=()=>edita(-1);
-$('padrao').onclick=async()=>{if(await pergunta('Voltar às 10 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
+$('padrao').onclick=async()=>{if(await pergunta('Voltar às 13 cores originais? As cores que você criou ou mudou serão perdidas.')){cores=PADRAO.map(c=>({...c}));salvaCores()}};
 function poeSom(){setTimeout(mostraResumo);somBat=$('csom').checked;somOff=$('csomd').checked;somNivel=+$('csomn').value;somLigado=somBat||somOff;
   guarda.set('somBat',somBat?'1':'0');guarda.set('somOff',somOff?'1':'0');guarda.set('somNivel',somNivel);$('csomn').disabled=!somBat;if(somLigado)liga()}
 $('csom').onchange=$('csomd').onchange=$('csomn').onchange=poeSom;
@@ -980,7 +1027,7 @@ function devolve(foto){interno=true;try{foto.forEach((v,l)=>{if(v.c&&luzes.inclu
 function apagaTudo(c){interno=true;try{luzes.forEach(l=>{const a=corDe(l)||{m:'hsi',h:0,s:100,b:0};pinta(l,c||comBrilho(a.m==='rgb'?a:{...a},0),true)})}finally{interno=false}}
 function blackout(){if(FL)return;
   if(BO){const b=BO;BO=null;devolve(b.foto);if(b.tocava)retoma();acoes();return}
-  ultPasso=0;guardaPasso();ultPasso=0;BO={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();apagaTudo();acoes()}
+  ultPasso=0;guardaPasso();ultPasso=0;BO={foto:fotografa(),tocava:P.toca};if(P.toca)pausa();clearInterval(FT);FT=0;paraEf(true);apagaTudo();FD=1;mostraEf();acoes()}
 // cor do flash nos 5 LEDs (R, G, B, frio, quente), guardada só neste aparelho
 const FL_PADRAO=[0,0,0,17,68];   // 85 no total, na mesma mistura de frio e quente
 let corFl=(()=>{try{const v=JSON.parse(guarda.get('flash'));if(Array.isArray(v)&&v.length===5&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=100))return v}catch{}return FL_PADRAO.slice()})();
@@ -992,10 +1039,32 @@ function mostraFl(){corFl.forEach((x,i)=>{if(document.activeElement!==$('fl'+i))
 $('flp').onclick=()=>{corFl=FL_PADRAO.slice();guarda.set('flash',JSON.stringify(corFl));mostraFl()};
 $('flx').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('flx').addEventListener(t,()=>flash(false)));
 mostraFl();$('eng').addEventListener('click',mostraFl);$('climon').addEventListener('change',mostraFl);$('climv').addEventListener('input',mostraFl);
-function flash(on){if(on){if(FL){clearTimeout(FL.solta);FL.solta=0;return}FL={foto:fotografa(),tocava:P.toca,t0:Date.now()};if(P.toca)pausa();apagaTudo(corFlash());$('fl').classList.add('on')}
+function flash(on){if(on){if(FL){clearTimeout(FL.solta);FL.solta=0;return}FL={t0:Date.now()};$('fl').classList.add('on');reenvia()}   // o player continua contando por baixo
   else{if(!FL||FL.solta)return;const falta=350-(Date.now()-FL.t0);if(falta>0){FL.solta=setTimeout(()=>{FL.solta=0;flash(false)},falta);return}   // um toque rápido ainda dá um flash visível
-    const f=FL;FL=null;devolve(f.foto);if(f.tocava)retoma();$('fl').classList.remove('on')}}
-function desfaz(){if(FL)return;const f=HIST.pop();if(!f){msg('Nada para desfazer.');return}BO=null;if(P.toca)pausa();devolve(f.m);BO=f.bo?{foto:new Map(f.bo.foto),tocava:false}:null;cenaManual=null;listaCenas();acoes()}   // voltou para o blackout: o botão volta a dizer VOLTAR
+    FL=null;$('fl').classList.remove('on');reenvia();assenta()}}
+// ---- efeitos: strobe (palco todo), chase (uma luz por vez no BPM) e fade para preto
+function paraEf(quieto){if(!EF)return;clearInterval(EF.timer);EF=null;mostraEf();if(!quieto){reenvia();assenta()}}
+function ligaEf(tipo){if(BO){msg('O palco está em blackout: toque em VOLTAR antes.');return}
+  if(EF)clearInterval(EF.timer);
+  if(tipo==='strobe'){const e=EF={tipo,on:true,g:()=>e.on?1:0};e.timer=setInterval(()=>{e.on=!e.on;reenvia()},500/+$('efsn').value)}
+  else{let L=alvos();if(L.length<2)L=luzes.filter(l=>!parou(l)&&l.grupo==='Fundo');if(L.length<2)L=luzes.filter(l=>!parou(l));
+    if(L.length<2){EF=null;msg('O chase precisa de pelo menos 2 luzes.');mostraEf();return}
+    const e=EF={tipo,L,i:0,g:l=>!L.includes(l)||L[e.i]===l?1:.1};e.timer=setInterval(()=>{e.i=(e.i+1)%L.length;reenvia()},60000/(TAP.bpm||120))}
+  msg('');mostraEf();reenvia()}
+const alternaEf=t=>EF&&EF.tipo===t?paraEf():ligaEf(t);
+function noRitmo(){if(EF&&EF.tipo==='chase'){const e=EF;clearInterval(e.timer);e.timer=setInterval(()=>{e.i=(e.i+1)%e.L.length;reenvia()},60000/(TAP.bpm||120))}mostraEf()}
+function mostraEf(){[['efs','strobe'],['efc','chase']].forEach(([i,t])=>$(i).setAttribute('aria-pressed',!!EF&&EF.tipo===t));$('eff').setAttribute('aria-pressed',!!FT);
+  $('eff').firstChild.textContent=FT?'Cancelar o fade':'Fade para preto';$('efct').textContent=(TAP.bpm||120)+' BPM'+(TAP.bpm?'':' (mude no TAP)')}
+function cancelaFade(){clearInterval(FT);FT=0;FD=1;mostraEf();setTimeout(()=>{reenvia();assenta()},0)}
+function fade(){if(FT){cancelaFade();return}if(BO||FL||!luzes.length)return;const T=1000*$('effn').value,t0=performance.now();
+  FT=setInterval(()=>{const x=(performance.now()-t0)/T;if(x<1){FD=Math.pow(1-x,1.5);reenvia()}else{FD=0;blackout()}},100);mostraEf()}   // termina em blackout: o VOLTAR traz a cena de volta
+function mostraGer(){$('ger').value=GER;$('gerv').textContent=GER;$('gerc').hidden=GER===100;$('gerc').textContent='Geral '+GER+'% ✕';luzes.forEach(pintaTitulo)}
+function poeGer(v){GER=Math.min(100,Math.max(5,Math.round(v)));mostraGer();reenvia();assenta()}
+$('ger').oninput=()=>poeGer(+$('ger').value);$('gerc').onclick=()=>poeGer(100);
+$('efs').onclick=()=>alternaEf('strobe');$('efc').onclick=()=>alternaEf('chase');$('eff').onclick=fade;
+$('efsn').onchange=()=>{if(EF&&EF.tipo==='strobe')ligaEf('strobe')};
+mostraGer();mostraEf();
+function desfaz(){if(FL)return;if(FT)cancelaFade();const f=HIST.pop();if(!f){msg('Nada para desfazer.');return}BO=null;if(P.toca)pausa();devolve(f.m);BO=f.bo?{foto:new Map(f.bo.foto),tocava:false}:null;cenaManual=null;listaCenas();acoes()}   // voltou para o blackout: o botão volta a dizer VOLTAR
 function acoes(){const b=$('bo');b.classList.toggle('on',!!BO);b.firstChild.textContent=BO?'VOLTAR':'BLACKOUT';$('un').disabled=!HIST.length}
 $('bo').onclick=blackout;$('un').onclick=desfaz;
 $('fl').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('fl').addEventListener(t,()=>flash(false)));
@@ -1007,7 +1076,7 @@ const digitando=e=>{const t=e.target;return document.querySelector('dialog[open]
 addEventListener('keydown',e=>{if(digitando(e)||e.altKey)return;const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();desfaz();return}if(e.ctrlKey||e.metaKey)return;
   if(e.key===' '){e.preventDefault();if(!e.repeat)$('pbp').click()}else if(k==='b'){if(!e.repeat)blackout()}else if(k==='f'){if(!e.repeat)flash(true)}
-  else if(k==='t'){if(!e.repeat)bate()}else if(e.key==='ArrowRight'){$('pbn').click()}else if(/^[1-9]$/.test(e.key)){const c=cenas[+e.key-1];if(c)aplicaCena(c)}});
+  else if(k==='t'){if(!e.repeat)bate()}else if(k==='s'){if(!e.repeat)alternaEf('strobe')}else if(k==='c'){if(!e.repeat)alternaEf('chase')}else if(k==='p'){if(!e.repeat)fade()}else if(e.key==='ArrowRight'){$('pbn').click()}else if(/^[0-9]$/.test(e.key)){const t=[...teclas()].find(x=>x[1]===+e.key);if(t&&!e.repeat)aplicaCena(t[0])}});
 addEventListener('keyup',e=>{if(e.key.toLowerCase()==='f')flash(false)});
 addEventListener('blur',()=>flash(false));
 acoes();mostraTap();
@@ -1023,7 +1092,7 @@ $('dbsm').onclick=()=>mudaBS(BS.k,BS.b-1);$('dbsp').onclick=()=>mudaBS(BS.k,BS.b
 mostraBS();
 // ---- cenas e playlists em arquivo
 function exporta(){const pls=nomesPl().map(n=>({nome:n,...leExtra('§pl:'+n)}));
-  const dado={app:'palco-aceso',versao:1,criado:new Date().toISOString(),cenas:cenas.map(({nome,Frente,Fundo,luzes:lz,p})=>({nome,Frente,Fundo,...(lz?{luzes:lz}:{}),...(p?{p}:{})})),playlists:pls,cores,grupos:grupos()};
+  const dado={app:'palco-aceso',versao:1,criado:new Date().toISOString(),cenas:cenas.map(({nome,Frente,Fundo,luzes:lz,p,k})=>({nome,Frente,Fundo,...(lz?{luzes:lz}:{}),...(p?{p}:{}),...(Number.isInteger(k)?{k}:{})})),playlists:pls,cores,grupos:grupos()};
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(dado,null,1)],{type:'application/json'}));
   a.href=u;a.download='palco-aceso-cenas-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 let importe=null;
@@ -1032,7 +1101,7 @@ const pOk=p=>{if(!p||typeof p!=='object')return null;const o={};for(const[k,v]of
 function leImporte(txt){let d;try{d=JSON.parse(txt)}catch{return null}if(!d||d.app!=='palco-aceso'||!Array.isArray(d.cenas))return null;
   const cs=d.cenas.map(c=>{if(!c||typeof c.nome!=='string'||!c.nome.trim())return null;const nome=c.nome.trim().replace(/^§+/,'').slice(0,60);
     let lz=null;if(c.luzes&&typeof c.luzes==='object'){lz={};for(const[k,v]of Object.entries(c.luzes)){const x=corOk(v);if(x&&k.length<=64)lz[k]=x}if(!Object.keys(lz).length)lz=null}
-    const F=corOk(c.Frente),U=corOk(c.Fundo),pp=pOk(c.p);if(!F&&!U&&!lz)return null;return{nome,Frente:F,Fundo:U,...(lz?{luzes:lz}:{}),...(pp?{p:pp}:{})}}).filter(Boolean);
+    const F=corOk(c.Frente),U=corOk(c.Fundo),pp=pOk(c.p);if(!F&&!U&&!lz)return null;return{nome,Frente:F,Fundo:U,...(lz?{luzes:lz}:{}),...(pp?{p:pp}:{}),...(int(c.k,0,9)?{k:c.k}:{})}}).filter(Boolean);
   const pl=(Array.isArray(d.playlists)?d.playlists:[]).filter(x=>x&&typeof x.nome==='string'&&x.nome.trim()).map(x=>({nome:x.nome.trim().replace(/^§+/,'').slice(0,40),e:numOk(x.e,20,3600),r:numOk(x.r,5,600),o:x.o==='emb'?'emb':'seq'}));
   const co=Array.isArray(d.cores)?d.cores.map(daLista).filter(Boolean):[];
   const gr=Array.isArray(d.grupos)?d.grupos.filter(g=>Array.isArray(g)&&typeof g[0]==='string'&&typeof g[1]==='string'&&g[0]&&g[1]).map(g=>[g[0].slice(0,24),g[1].slice(0,20)]):[];
@@ -1040,7 +1109,7 @@ function leImporte(txt){let d;try{d=JSON.parse(txt)}catch{return null}if(!d||d.a
 function aplicaImporte(tudo){const d=importe;importe=null;$('dimp').close();if(!d)return;
   if(tudo){const ficam=new Set(d.cenas.map(c=>c.nome));cenas.filter(c=>!ficam.has(c.nome)).forEach(c=>{if(c.t)apagadas[c.nome]=Math.max(Date.now(),c.t+1)});cenas=cenas.filter(c=>ficam.has(c.nome));
     const plf=new Set(d.pls.map(x=>x.nome));nomesPl().filter(n=>!plf.has(n)).forEach(n=>poeExtra('§pl:'+n,null))}
-  d.cenas.forEach(c=>{const nova={...c,t:tempoNovo(c.nome)};delete apagadas[c.nome];const i=cenas.findIndex(x=>x.nome===c.nome);if(i>=0)cenas[i]=nova;else cenas.push(nova)});
+  d.cenas.forEach((c,n)=>{const nova={...c,t:tempoNovo(c.nome)},v=cenas.find(x=>x.nome===c.nome);if(tudo)nova.ord=n;else if(v){if(Number.isInteger(v.ord))nova.ord=v.ord;if(!Number.isInteger(nova.k)&&Number.isInteger(v.k))nova.k=v.k}delete apagadas[c.nome];const i=cenas.findIndex(x=>x.nome===c.nome);if(i>=0)cenas[i]=nova;else cenas.push(nova)});
   d.pls.forEach(x=>poeExtra('§pl:'+x.nome,{e:x.e,r:x.r,o:x.o}));
   if(d.cores.length){if(tudo)cores=d.cores.map(c=>({...c}));else d.cores.forEach(c=>{const i=cores.findIndex(x=>x.n.toLowerCase()===c.n.toLowerCase());if(i>=0)cores[i]={...c};else cores.push({...c})});salvaCores()}
   const gs=grupos(),novos=d.grupos.filter(g=>!gs.some(x=>x[0]===g[0]));if(novos.length)poeExtra('§grupos',[...gs,...novos].slice(0,8));
