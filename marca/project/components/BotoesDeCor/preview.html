@@ -1,0 +1,15 @@
+<!-- @dsCard group="Painel" height=170 subtitle="Cores e Brancos, cada um no seu bloco" -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--palco);font-family:var(--font-texto);color:var(--texto)}
+.box{background:var(--palco-2);border-radius:var(--raio-g);padding:var(--espaco-3)}
+.rot{font-size:13px;font-weight:600;color:var(--texto-apagado);margin:12px 0 6px}.rot:first-child{margin-top:0}
+.gp{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-2)}
+.gp span{min-height:48px;border-radius:var(--raio-m);display:flex;align-items:center;justify-content:center;color:#111;font-size:14px;font-weight:600;text-align:center;padding:0 4px}
+</style>
+<div class="box">
+  <div class="rot">Cores</div>
+  <div class="gp"><span style="background:hsl(0 100% 65%)">Vermelho</span><span style="background:hsl(25 100% 65%)">Laranja</span><span style="background:hsl(235 100% 65%)">Azul</span><span style="background:hsl(314 99% 65%)">Magenta</span></div>
+  <div class="rot">Brancos</div>
+  <div class="gp"><span style="background:#ffd9a0">Branco quente</span><span style="background:#f6f7ff">Branco frio</span></div>
+</div>
