@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Palco Aceso">
+  <ellipse cx="256" cy="404" rx="196" ry="40" fill="#111318" opacity=".25"/>
+  <polygon points="140,96 168,96 262,404 96,404" fill="#111318" opacity=".55"/>
+  <polygon points="344,96 372,96 416,404 250,404" fill="#111318" opacity=".55"/>
+  <rect x="120" y="58" width="68" height="44" rx="12" fill="#111318"/>
+  <rect x="324" y="58" width="68" height="44" rx="12" fill="#111318"/>
+</svg>
