@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Palco Aceso</title>
-<link rel="icon" href="logo.svg" type="image/svg+xml"><meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#0c0d10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0b0e;--s1:#13151a;--s2:#1b1e24;--s3:#252830;--ln:#2a2e37;--tx:#d9dbe1;--tx2:#8d929d;--tx3:#5f6470;--ac:#ffc85c;--ac2:#3a2f14}
@@ -203,6 +203,8 @@ button,#acoes{user-select:none;-webkit-user-select:none;-webkit-touch-callout:no
 /* o número é o motivo do alerta: acende junto com a piscada */
 @keyframes mstn{0%,100%{transform:scale(1.14)}50%{transform:none}}
 #mst.al #gerv,#gr .gc.al .gp1{font-weight:900;font-size:15px;border-color:#fff;background:#fff;color:#16171b;animation:mstn var(--d) ease-in-out infinite}
+/* Show no celular: modos e Branco do show na mesma linha */
+@media(max-width:520px){body.show:not(.simples) h1 span,body.show:not(.simples) #bsw small,body.show:not(.simples) #bsw .bse{display:none}body.show:not(.simples) header{flex-wrap:wrap;gap:5px}body.show:not(.simples) #modo{flex:1 1 auto;padding:3px 2px}body.show:not(.simples) #modo button{flex:1 1 auto;padding:0 4px}body.show:not(.simples) #bsw{flex:none;gap:5px;padding:0 7px;font-size:13px}body.show:not(.simples) header .sp{display:none}}
 /* rodapé: uma linha de botões (e, no Show, o player fixo em cima dela). No computador o MASTER fica aberto na linha; em tela estreita vira botão e o controle abre por cima, sem empurrar nada */
 #acoes>button{padding:0 6px;min-width:0;white-space:nowrap}#bo{flex:1.7 1 0}#fl,#un{flex:1 1 0}#mst{flex:2 1 0;min-width:0}#acoes #tc{flex:0 0 60px;padding:0}#tc svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#tc[hidden]{display:none}
 #tc .sai,#tc[aria-pressed=true] .ent{display:none}#tc[aria-pressed=true] .sai{display:block}#tc[aria-pressed=true]{color:var(--ac);border-color:var(--ac)}
@@ -353,7 +355,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <footer id="acoes" hidden><div id="pf" role="group" aria-label="Player"><button type="button" id="pfp" aria-label="Tocar" title="Tocar / pausar (Espaço)">▶</button><button type="button" id="pfi" title="Ir para o player completo"><span id="pfc"></span><span id="pft"></span></button><button type="button" id="pfn" aria-label="Próxima cena" title="Próxima cena (→)">⏭</button><i id="pfg"></i></div><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd><small>segure</small></button><button id="un" aria-label="Desfazer" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶<span class="tx"> Desfazer</span><kbd>Ctrl Z</kbd></button><button type="button" id="mstb" aria-expanded="false" aria-controls="mst" title="Baixa todas as luzes juntas"><small>MASTER</small><span id="mstv">100%</span></button><div id="mst"><label for="ger">MASTER</label><span class="iluz" aria-hidden="true"></span><input type="range" id="ger" min="0" max="100" step="1" value="100" title="Limita todas as luzes juntas, sem mudar as cores nem as cenas"><button type="button" id="gerv" title="Digitar o valor do MASTER">100%</button></div><button type="button" id="tc" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ent" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="sai" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.26-1';
+const VERSAO='2026.12.26-2';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, REPETE=DEMO?4000:30000;
@@ -751,7 +753,7 @@ function mostraPot(){const v=Math.round(pot.le());$('dpoti').value=v;$('dpoti').
 const poePot=(v,digitou)=>{pot.poe(Math.min(pot.max,Math.max(0,Math.round(v))),digitou);if($('dpot').open)mostraPot()};
 const fechaPot=()=>$('dpot').close();
 $('dpotf').onsubmit=e=>{e.preventDefault();const t=$('dpoti').value.trim(),v=Math.min(pot.max,Math.max(0,Math.round(+t)));fechaPot();if(t!==''&&Number.isFinite(v)&&v!==Math.round(pot.le()))poePot(v,true)};
-$('dpotx').onclick=fechaPot;$('dpotv').onclick=()=>{poePot(100);fechaPot()};$('dpot').onclick=e=>{if(e.target===$('dpot'))fechaPot()};
+$('dpotx').onclick=fechaPot;$('dpotv').onclick=()=>{poePot(100);fechaPot();abreMst(false)};$('dpot').onclick=e=>{if(e.target===$('dpot'))fechaPot()};
 [['dpotm',-1],['dpotp',1]].forEach(([i,s])=>{const b=$(i);let t=0,segurou=false;const para=()=>{clearTimeout(t);t=0},passo=()=>{const a=$('dpoti').value.trim(),v=a!==''&&Number.isFinite(+a)?+a:pot.le();poePot(v+s);if(b.disabled)para()};
   b.onpointerdown=e=>{if(e.button)return;para();segurou=false;const rep=()=>{segurou=true;passo();if(!b.disabled&&$('dpot').open)t=setTimeout(rep,80)};t=setTimeout(rep,450)};
   b.onpointerup=b.onpointerleave=b.onpointercancel=para;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{para();if(!segurou)passo();segurou=false}});
@@ -1219,6 +1221,8 @@ async function confereVersao(){if(location.search.includes('demo'))return;
     if(v&&v!==VERSAO&&v!==versaoNova){versaoNova=v;$('avn').querySelector('p').innerHTML=`<b>Tem versão nova do painel (${v}).</b> Esta aba está na ${VERSAO}.`;$('avn').hidden=false}}catch(e){}}
 $('avna').onclick=()=>{location.href=location.pathname+'?v='+encodeURIComponent(versaoNova||Date.now())};
 confereVersao();setInterval(confereVersao,5*60000);
+// cópia no aparelho para abrir sem internet (sw.js)
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.storage&&navigator.storage.persist&&navigator.storage.persist()).catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereVersao()});
 $('estflags').textContent=!navigator.bluetooth?'Este navegador não tem Bluetooth.':lembra?'Neste aparelho: as duas opções estão ligadas.':'Neste aparelho: '+(navigator.bluetooth.getDevices?'falta a segunda opção.':'falta ativar as opções.');
 $('avf').hidden=DEMO||!navigator.bluetooth||lembra||guarda.get('avisoFlags')==='1';
@@ -1302,8 +1306,8 @@ const abreMst=on=>{$('mst').classList.toggle('aberto',on);$('mstb').setAttribute
 $('mstb').onclick=()=>abreMst(!$('mst').classList.contains('aberto'));
 addEventListener('pointerdown',e=>{if(!e.target.closest('#mst,#mstb,dialog'))abreMst(false)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))abreMst(false)});
-// tela cheia: some onde o navegador não oferece
-$('tc').hidden=!document.fullscreenEnabled;
+// tela cheia: some onde o navegador não oferece e no painel instalado como app, que já abre em tela cheia (sem o aviso do Chrome, que nenhuma página consegue tirar)
+$('tc').hidden=!document.fullscreenEnabled||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement;
 $('tc').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>msg('O navegador não deixou mudar a tela cheia.'));
 document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,t=on?'Sair da tela cheia':'Tela cheia';$('tc').setAttribute('aria-pressed',on);$('tc').setAttribute('aria-label',t);$('tc').title=t});
 $('efs').onclick=()=>alternaEf('strobe');$('efss').onclick=()=>alternaEf('strobeS');$('efc').onclick=()=>alternaEf('chase');$('eff').onclick=fade;
