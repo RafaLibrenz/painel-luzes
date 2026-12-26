@@ -36,7 +36,7 @@
 
 - **Modo Show**: esconde tudo que edita ou apaga e deixa só os comandos de tocar. **Montagem** mostra tudo de volta.
 - **BLACKOUT** apaga todas as luzes, e o segundo toque devolve o que estava. Cor ou cena escolhida no escuro só aparece ao voltar, e a playlist continua do ponto em que parou.
-- **Seções que abrem e fecham**: toque no título. Cada modo lembra, no aparelho, o que você deixou aberto.
+- **Seções que abrem e fecham**: toque no título. Cada modo lembra o que você deixou aberto. Com o código de sincronização, os outros aparelhos pegam essa arrumação ao abrir ou recarregar o painel.
 - **STROBE** em todas as luzes ou só nas selecionadas.
 - **FLASH**: enquanto você segura, todas ficam em branco forte. Ao soltar, voltam.
 - **↶ Desfazer** volta as luzes ao que estavam antes do último comando.
