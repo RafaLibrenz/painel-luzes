@@ -17,7 +17,7 @@
 - **Bateria de cada luz**, com aviso só quando importa. Em 50% o cartão fica amarelo; em 25% ele fica vermelho e pisca até alguém tocar em "Já cuidei".
 - **Cor atual de cada luz** num quadrado no cartão. Nos brancos aparece a temperatura, como "2800K".
 - **Reconexão automática**: se uma luz desligar ou sair do alcance, o painel tenta de novo sozinho e devolve a cor que ela tinha.
-- **Grupos**: por padrão Frente e Fundo. No ✎ de cada luz dá para mudar o nome dela, escolher um ou mais grupos e criar, renomear ou apagar grupos. Cada grupo tem apagar (B), flash (F) e um fader de potência. Na Montagem, segure e arraste um grupo para mudar a ordem.
+- **Grupos**: por padrão Frente e Fundo. No ✎ de cada luz dá para mudar o nome dela, escolher um ou mais grupos e criar, renomear ou apagar grupos. Cada grupo tem apagar (B), flash (F) e a potência do grupo. Na Montagem, segure e arraste um grupo para mudar a ordem.
 
 ### Cores
 
