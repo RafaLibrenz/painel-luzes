@@ -58,10 +58,10 @@ header #avd{order:9;flex:1 1 100%;margin:0;min-width:0}
 #dir{display:flex;flex-direction:column;gap:10px}
 .col{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:12px}
 .col h2{font:600 12px Figtree,system-ui,sans-serif;margin:0;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em}.h2l{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px}.col>*+.h2l{margin-top:12px}
-#gr{display:flex;flex-direction:column;gap:5px;margin-bottom:4px}#gr .gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}#gr .gu{display:flex;gap:5px;flex-wrap:wrap}#gr .gu{gap:4px}
+#gr{display:flex;flex-direction:column;gap:5px;margin-bottom:4px}#gr .gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}
 #gr .gc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:11px;padding:5px}
 #gr .gs{min-height:34px;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#gr .gs::after{content:" (" attr(data-n) ")";font-weight:500;opacity:.7}#gr .gc[data-g=Todas]{grid-template-columns:1fr;padding:5px}#gr .gc[data-g=Todas] .gs{height:100%}
-#gr .bf{margin:0}#gr .bf button{min-height:34px;width:36px}#gr .gf{height:26px;margin:0;color-scheme:dark}#gr .gl2{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding-left:3px}#gr .gl2 .gf{flex:1;min-width:0;width:auto}#gr .gp1{min-height:28px;padding:0;width:50px;flex:none;font-size:13px;background:none;border-color:transparent;font-variant-numeric:tabular-nums}#gr .gu button{flex:1 1 auto;min-height:28px;font-size:12px;padding:0 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx2)}
+#gr .bf{margin:0}#gr .bf button{min-height:34px;width:36px}#gr .gf{height:26px;margin:0;color-scheme:dark}#gr .gl2{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding-left:3px}#gr .gl2 .gf{flex:1;min-width:0;width:auto}#gr .gp1{min-height:28px;padding:0;width:50px;flex:none;font-size:13px;background:none;border-color:transparent;font-variant-numeric:tabular-nums}
 #gr [aria-pressed=true]{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
 #am .gp{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:5px}#am .rot{font-size:12px;font-weight:600;color:var(--tx2);margin:8px 0 4px}#am button{color:#111;border:0;font-size:12.5px;padding:0 4px;min-height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;filter:brightness(.88)}#am button:hover{filter:none}
 #am button.bsb{color:#3a2a10;font-weight:800}
@@ -208,10 +208,18 @@ body.simples #corsec,#corsec .rot[data-t=hsi]{display:none}#corsec .rot[data-t=h
 /* o número é o motivo do alerta: acende junto com a piscada */
 @keyframes mstn{0%,100%{transform:scale(1.14)}50%{transform:none}}
 #mst.al #gerv,#gr .gc.al .gp1{font-weight:900;font-size:15px;border-color:#fff;background:#fff;color:#16171b;animation:mstn var(--d) ease-in-out infinite}
-/* Montagem e Show no celular: tudo do topo em uma linha. Na Montagem sai o símbolo, para caber o ＋ e o ⚙ */
-@media(max-width:520px){body:not(.simples) h1 span,body:not(.simples) #bsw small,body:not(.simples) #bsw .bse{display:none}body:not(.simples) header{flex-wrap:wrap;gap:5px}body:not(.simples) #modo{flex:1 1 auto;padding:3px 2px}body:not(.simples) #modo button{flex:1 1 auto;padding:0 4px}body:not(.simples) #bsw{flex:none;gap:5px;padding:0 7px;font-size:13px}body:not(.simples) header .sp{display:none}}
-@media(max-width:520px){body:not(.show) h1{display:none}body:not(.show) #add,body:not(.show) #eng{width:38px;padding:0;flex:none}}
-@media(max-width:400px){body:not(.show) header{gap:3px}body:not(.show) #modo{padding:3px 1px;gap:0}body:not(.show) #modo button{padding:0 3px;font-size:12px}body:not(.show) #bsw{font-size:12px;padding:0 5px;gap:4px}body:not(.show) #bsq{width:16px;height:16px}body:not(.show) #add,body:not(.show) #eng{width:34px}}
+/* topo no celular, em uma linha: o símbolo aparece nos três modos (o nome também, no Simples, se couber). O ＋ fica no título das luzes */
+@media(max-width:520px){#add,body.simples #add{display:none}body:not(.simples) h1 span,body:not(.simples) #bsw small,body:not(.simples) #bsw .bse{display:none}header{gap:5px}#modo{flex:1 1 auto;padding:3px 2px}#modo button{flex:1 1 auto;padding:0 4px}#bsw{flex:none;gap:5px;padding:0 7px;font-size:13px}header .sp{display:none}body:not(.show) #eng,body.simples #eng{width:40px;padding:0;flex:none}}
+@media(min-width:390px) and (max-width:520px){body.simples h1 span{display:inline}}
+@media(min-width:521px) and (max-width:900px){body:not(.show) #bsw small{display:none}body:not(.show) #add{font-size:0;width:42px;padding:0}body:not(.show) #add::before{content:"＋";font-size:19px}}
+@media(max-width:400px){body:not(.show) header{gap:4px}body:not(.show) #modo{padding:3px 1px;gap:0}body:not(.show) #modo button{padding:0 3px;font-size:12px}body:not(.show) #bsw{font-size:12px;padding:0 5px;gap:4px}body:not(.show) #bsq{width:16px;height:16px}body:not(.show) #eng{width:36px}}
+/* luzes: aberto (cartões completos) ou fechado (todas em uma linha: cor, potência e nome curto). No computador, a seta fica ao lado e não gasta altura */
+#lz .c.ok .s{white-space:nowrap}#lz .c.ok .l2{gap:4px}#lz .c.ok .l2 .v{gap:3px}#lz{display:flex;gap:4px;align-items:stretch}#lz.vazia{display:none}#lz #g{flex:1;min-width:0}#lzh{display:flex;flex:none}#lzr{width:26px;min-height:40px;padding:0;border:0;background:none;color:var(--tx2);font-size:16px}#lzr:hover{color:var(--tx);background:var(--s1)}#lzr::before{content:"▾"}#lz.fechado #lzr::before{content:"▸"}#lzr span,#lzm{display:none}
+@media(max-width:520px){#lz.vazia{display:flex}#lz.vazia #lzr{visibility:hidden}#lz:not(.fechado){flex-direction:column}#lz:not(.fechado) #g{flex:none}#lz:not(.fechado) #lzh{align-items:center;justify-content:space-between;min-height:30px}#lz:not(.fechado) #lzr{width:auto;min-height:30px;padding:0 10px 0 6px;display:flex;align-items:center;gap:10px}#lz:not(.fechado) #lzr span{display:inline;font:600 12px Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+body:not(.show) #lzm,body.simples #lzm{display:block;min-height:34px;font-size:13px;padding:0 12px}#lz.fechado #lzh{align-items:stretch}#lz.fechado #lzm{order:2;width:36px;padding:0;font-size:0}#lz.fechado #lzm::before{content:"＋";font-size:18px}#lz.fechado.cheia #lzm{display:none}}
+.na{display:none}
+#lz.fechado #g{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px}#lz.fechado .c,body.show #lz.fechado .c{min-height:0;padding:4px;gap:2px;justify-content:center;border-radius:10px}#lz.fechado .c>*{display:none!important}#lz.fechado .c>.sw{display:flex!important;position:static;width:100%;height:26px;padding:0 4px;justify-content:center;gap:4px;font-size:10px;border-radius:6px}#lz.fechado .c .sw b{position:static;background:#000b;border-radius:4px;font-size:11.5px;padding:1px 4px}#lz.fechado .c>.na{display:block!important;font-size:11px;font-weight:700;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lz.fechado .c.apg .sw{box-shadow:inset 0 0 0 2px #e0141b}
+.mcfg{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.mcfg>div{flex:none}.mcfg img{border-radius:9px;flex:none}.mcfg b{font:800 20px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}.mcfg b i{font-style:normal;color:var(--ac)}.mcfg small{display:block;color:var(--tx2);font-size:12.5px;line-height:1.35}.mcfg b{display:block;line-height:1.15}.mcfg .cred{flex:1;min-width:0;text-align:right;text-wrap:balance;font-size:12px}
 #sincb.falha{color:#ffd479;border-color:#f2b705;background:#3b2a05}#sincb.falha::after{content:" !";font-weight:900}
 /* rodapé: uma linha de botões (e, no Show, o player fixo em cima dela). No computador o MASTER fica aberto na linha; em tela estreita vira botão e o controle abre por cima, sem empurrar nada */
 #acoes>button{padding:0 6px;min-width:0;white-space:nowrap}#bo{flex:1.7 1 0}#fl,#un{flex:1 1 0}#mst{flex:2 1 0;min-width:0}#acoes #tc{flex:0 0 60px;padding:0}#tc svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#tc[hidden]{display:none}
@@ -226,6 +234,7 @@ body.simples #corsec,#corsec .rot[data-t=hsi]{display:none}#corsec .rot[data-t=h
 #grm.aberto{display:flex;position:absolute;left:0;right:0;bottom:100%;height:60px;align-items:center;gap:10px;padding:0 6px 0 14px;border:1px solid var(--ac);border-radius:12px;background:var(--s1);box-shadow:0 8px 30px #000c}#grm label{font-weight:800;font-size:14px;max-width:32%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#grm input{flex:1;min-width:0;margin:0;height:48px;color-scheme:dark}#acoes #gpv{min-height:44px;width:54px;padding:0;font-size:14px;letter-spacing:0;background:none;border-color:transparent;font-variant-numeric:tabular-nums}
 #grm.al{border-color:hsl(var(--h) 95% 55%);color:#fff;animation:mstp var(--d) ease-in-out infinite}#grm.al #gpv{font-weight:900;font-size:15px;border-color:#fff;background:#fff;color:#16171b}
 #gr .gg{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--gw,164px)),1fr))}#gr .gc:not([data-g=Todas]){grid-template-columns:minmax(0,1fr) auto auto;gap:4px}#gr .gc .gl2{grid-column:auto;padding:0}#gr .gl2 .gf,#gr .gl2 .iluz{display:none}#gr .gc .gp1{min-height:34px;width:42px;border-color:var(--ln)}#gr .gc .gp1[aria-expanded=true]{border-color:var(--ac)}#gr .gc:not([data-g=Todas]) .gs{padding:0 2px}#gr .bf button{width:28px}body:not(.show) #gr .gc:not([data-g=Todas]) .gs::before{margin-right:3px}
+@media(max-width:520px){#gr .gc:not([data-g=Todas]){gap:3px}#gr .gc .bf{gap:3px}#gr .gc .gp1{width:40px}body:not(.show) #gr .gc:not([data-g=Todas]) .gs::before{content:none}}
 #mst input{height:48px}#acoes #gerv{min-height:44px}#acoes #tc{flex-basis:52px}}
 @media(max-width:620px){#acoes #un{flex:0 0 44px;font-size:20px}#un .tx,#un kbd{display:none}#acoes #tc{flex-basis:44px}}
 @media(max-height:480px){#acoes{padding:6px 0 max(6px,var(--sb))}#acoes>button{min-height:44px}#pf{height:36px}#acoes #pf #pfi{line-height:34px}}
@@ -244,7 +253,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div id="modo" role="group" aria-label="Modo do painel"><button id="mSimp" title="Simples: só escolher as luzes, a cor e a potência">Simples</button><button id="mMont" title="Montagem: conectar, dar nomes, criar e editar cenas e playlists">Montagem</button><button id="mShow" title="Show: só os comandos de tocar; nada de editar ou apagar">Show</button></div>
 <button id="bsw" title="Branco do show: a luz branca das cenas marcadas com “Branco do show”. Toque para ajustar."><i id="bsq"></i><small>Branco<span> do show</span></small><b id="bst"></b><span class="bse" aria-hidden="true">✎</span></button>
 <span class="sp"></span>
-<button class="p" id="add">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
+<button class="p" id="add" title="Adicionar luz" aria-label="Adicionar luz">Adicionar luz</button><button id="eng" aria-label="Configurações" title="Configurações">⚙</button></header>
 <dialog id="dbs" aria-labelledby="dbst"><div class="topo"><h2 id="dbst"><span id="dbsq"></span>Branco do show</h2><button id="dbsx" aria-label="Fechar">✕</button></div>
 <p class="dica">A luz branca das cenas marcadas com “Branco do show”. Mudou aqui, mudam todas essas cenas na hora, até a que está tocando. Com o código de sincronização, muda também nos outros aparelhos.</p>
 <div id="dbsa" role="group" aria-label="Como ajustar o Branco do show"><button type="button" data-m="cct">Temperatura<small>2800K a 6500K</small></button><button type="button" data-m="led">5 LEDs<small>RGBCW</small></button></div>
@@ -293,6 +302,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div class="bt"><button type="button" id="dplprev">▶ Pré-visualizar (rápido)</button><button type="button" id="dplapaga">Apagar playlist</button></div>
 <div class="bt"><button type="button" id="dplvolta">Cancelar</button><button type="button" class="p" id="dplsalva">Salvar</button></div></dialog>
 <dialog id="cfg" aria-labelledby="cfgt"><div class="topo"><h2 id="cfgt">Configurações</h2><button id="fecha" aria-label="Fechar">✕</button></div>
+<div class="mcfg"><img src="logo.svg" alt="" width="44" height="44"><div><b>Palco <i>Aceso</i></b><small id="cver"></small></div><small class="cred">Desenvolvido por Rafa Librenz, com a ajuda do Cláudio.</small></div>
 <a id="lman" href="manual.html" target="_blank" rel="noopener"><b>Manual de instruções</b><span>Como usar o painel, do começo ao show. Abre em outra aba.</span></a>
 <details><summary>Som de alerta <small id="cfgsom"></small></summary><div><label class="li chave"><span>Bateria em <select id="csomn" aria-label="Nível da bateria"><option value="50">50%</option><option value="25">25%</option></select> ou menos</span><input type="checkbox" id="csom"></label><label class="li chave"><span>Luz desconectada</span><input type="checkbox" id="csomd"></label>
 <p>A luz só informa 100, 75, 50 ou 25%. Em 75% está tudo certo. Em 50% o cartão fica amarelo, sem piscar. Em 25%, ou sem resposta, ele pisca em vermelho e o celular vibra. O som toca só nos alertas marcados. Deixe a página aberta e o aparelho na tomada.</p><button id="som">Testar som</button></div></details>
@@ -327,11 +337,11 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <div class="flag"><code>chrome://flags/#enable-experimental-web-platform-features</code><button type="button" data-copia>Copiar</button></div>
 <p>Depois, toque em <b>Relaunch</b> no rodapé do Chrome.</p>
 <p class="dica">São opções experimentais: a segunda liga recursos em teste em todos os sites. Uma atualização do Chrome pode desligá-las. Ative só no aparelho que controla as luzes.</p></div></details>
-<p class="dica" style="margin-top:10px">Para mudar a ordem dos cartões das luzes, segure um cartão e arraste. Na Montagem, os grupos também mudam de lugar assim. Toque no cartão para mandar cores só para aquela luz.</p>
+<p class="dica" style="margin-top:10px">Para mudar a ordem dos cartões das luzes, segure um cartão e arraste. Na Montagem, os grupos também mudam de lugar assim. Toque nos cartões para escolher as luzes: cada toque soma ou tira uma.</p>
 </dialog>
 <div id="avn" hidden role="status"><p></p><button id="avna">Atualizar</button></div>
 <div id="avf" hidden role="note"><p><b>As luzes não vão ser lembradas neste navegador.</b> A cada vez que abrir o painel, vai precisar tocar em “Adicionar luz”. Dá para resolver ativando duas opções do Chrome.</p><button id="avv">Ver como</button><button id="avo">Agora não</button></div>
-<p id="msg" role="status"></p><div id="g"></div>
+<p id="msg" role="status"></p><section id="lz" class="vazia" aria-label="Luzes"><div id="lzh"><button type="button" id="lzr" aria-expanded="true" aria-controls="g"><span>Luzes</span></button><button type="button" id="lzm" class="p" aria-label="Adicionar luz">＋ Adicionar luz</button></div><div id="g"></div></section>
 <div id="vazio">Toque em “Adicionar luz” uma vez para cada luz.<br>Elas precisam estar ligadas e com o app SS LED fechado no celular.<br><button id="dmo" style="margin-top:12px">Experimentar no modo de demonstração (4 luzes simuladas)</button></div>
 <div id="avd" hidden role="note"><p><b>Modo de demonstração:</b> 4 luzes simuladas (2 na frente, 2 no fundo). Teste cores, cenas e playlists à vontade. Nada aqui é sincronizado.</p><button id="avds">Sair da demonstração</button></div>
 <main id="ctl" hidden>
@@ -369,7 +379,7 @@ body.show .c .l2{flex-wrap:wrap;row-gap:3px}body.show .c .bf{margin-left:0}body.
 <footer id="acoes" hidden><div id="pf" role="group" aria-label="Player"><button type="button" id="pfp" aria-label="Tocar" title="Tocar / pausar (Espaço)">▶</button><button type="button" id="pfi" title="Ir para o player completo"><span id="pfc"></span><span id="pft"></span></button><button type="button" id="pfn" aria-label="Próxima cena" title="Próxima cena (→)">⏭</button><i id="pfg"></i></div><button id="bo" title="Apaga tudo; toque de novo para voltar (tecla B)">BLACKOUT<kbd>B</kbd></button><button id="fl" title="Segure: todas em branco forte; solte: volta (tecla F)">FLASH<kbd>F</kbd><small>segure</small></button><button id="un" aria-label="Desfazer" title="Volta ao que as luzes estavam antes do último comando (Ctrl+Z)">↶<span class="tx"> Desfazer</span><kbd>Ctrl Z</kbd></button><button type="button" id="mstb" aria-expanded="false" aria-controls="mst" title="Baixa todas as luzes juntas"><small>MASTER</small><span id="mstv">100%</span></button><div id="mst"><label for="ger">MASTER</label><span class="iluz" aria-hidden="true"></span><input type="range" id="ger" min="0" max="100" step="1" value="100" title="Limita todas as luzes juntas, sem mudar as cores nem as cenas"><button type="button" id="gerv" title="Digitar o valor do MASTER">100%</button></div><div id="grm"><label for="gpr" id="gpn"></label><span class="iluz" aria-hidden="true"></span><input type="range" id="gpr" min="0" max="100" step="1" value="100"><button type="button" id="gpv" title="Digitar a potência do grupo">100%</button></div><button type="button" id="tc" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ent" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="sai" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></footer>
 <script>
 // ---- versão: mude a cada publicação
-const VERSAO='2026.12.26-4';
+const VERSAO='2026.12.26-5';
 'use strict';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const CICLO=DEMO?1500:20000, FALHAS=3, REPETE=DEMO?4000:30000;
@@ -534,6 +544,9 @@ function pintaTitulo(l){const c=l.fl?corFlash(l):corDe(l),el=l.q('.sw');if(!el)r
   if(c){const p=document.createElement('b');p.textContent=(b>0&&b<1?1:Math.round(b))+'%';el.append(p)}}   // potência que a luz está fazendo agora
 const kDe=c=>{if(c.m==='cct')return c.b>0?c.k+'K':'';if(c.m!=='rgb'&&c.m!=='led'||c.b<=0)return'';const v=c.v,w=v[3]+v[4];   // no player (5 LEDs): branco puro também mostra a temperatura
   return w>0&&v[0]+v[1]+v[2]<.5?Math.round((2800+3700*v[3]/w)/100)*100+'K':''}
+// nome curto para a linha das luzes: "Frente esquerda" vira "Frente esq."
+const ABREV={esquerda:'esq.',esquerdo:'esq.',direita:'dir.',direito:'dir.',centro:'cen.',central:'cen.'};
+const curto=n=>{const p=n.trim().split(/\s+/),a=(x,m)=>ABREV[x.toLowerCase()]||(x.length>m?x.slice(0,m-1)+'.':x);return p.length<2?a(p[0],10):a(p[0],6)+' '+a(p[p.length-1],4)};
 function atualiza(l){
   const e=estado(l);
   if(e!==l.est){l.est=e;l.alarme=0;const ja=e==='bad'&&l.cuidou;l.conf=ja||0;l.visto=!(e==='off'||e==='bad'&&!ja);   // 25% já cuidado não volta a piscar se o nível só oscilar
@@ -545,7 +558,7 @@ function atualiza(l){
   let t=e==='parou'?'Os comandos e o player pulam esta luz.':(l.ok?(e==='off'?'Último nível: '+l.nivel+'%, às ':'Lida às ')+hora(l.ok):'Ainda não lida')+(l.queda?' · '+l.queda:'')+(l.conf?' · você cuidou às '+hora(l.conf):'');
   if(e!=='parou'){const bc=(l.quer||l.cor||{}).b;if(acimaDoLimite(bc))t+=` · potência ${bc}%, acima do limite`;
     if(l.quer)t+=' · enviando cor';else if(l.tempo)t+=' · cor em '+(l.tempo/1000).toFixed(1).replace('.',',')+' s'}
-  l.q('.t').textContent=t;pintaTitulo(l);
+  l.q('.t').textContent=t;l.q('.na').textContent=curto(l.nome());l.el.classList.toggle('apg',l.apg);pintaTitulo(l);
   {const b=l.q('.b1');b.setAttribute('aria-pressed',l.apg);b.setAttribute('aria-label',(l.apg?'Acender de novo ':'Apagar só ')+l.nome());l.q('.f1').setAttribute('aria-label','Flash só em '+l.nome());l.q('.f1').classList.toggle('on',!!l.fl);b.disabled=l.q('.f1').disabled=!!rc}if(grKey)mostraGrupos();
   l.q('.vi').hidden=l.visto;l.q('.se').textContent='✎ '+l.gs.map(nomeGrupo).join(' · ');
   l.q('.r').hidden=!rc;l.q('.ra').textContent=e==='parou'?'Tentar conectar agora':'Tentar agora';l.q('.ra').disabled=!!rc&&rc.fase==='tentando';l.q('.rp').hidden=e==='parou';
@@ -559,13 +572,14 @@ async function adiciona(dev,lembrada=false){
   if(luzes.some(l=>l.dev.id===dev.id||l.chave===chave)){msg('Essa luz já está no painel.');return}
   const el=document.createElement('section');
   el.title='Segure e arraste para mudar a ordem';
-  el.innerHTML='<div class="l1"><button class="n" title="Editar a luz: nome e grupo"></button><button class="x" aria-label="Remover do painel" title="Remover do painel">✕</button></div><span class="sw" aria-hidden="true"></span><div class="l2"><span class="v"></span><span class="s"></span><span class="bf"><button class="b1" title="Apaga só esta luz; toque de novo para voltar">B</button><button class="f1" title="Flash só nesta luz enquanto segurar">F</button></span></div><div class="t"></div><div class="r" hidden><button class="ra">Tentar agora</button><button class="rp">Parar de tentar</button></div><div class="a"><button class="se" title="Editar a luz: nome e grupo"></button><button class="vi">Já cuidei</button><button class="inf" aria-label="Informações da luz" title="Informações">i</button></div>';
+  el.innerHTML='<div class="l1"><button class="n" title="Editar a luz: nome e grupo"></button><button class="x" aria-label="Remover do painel" title="Remover do painel">✕</button></div><span class="sw" aria-hidden="true"></span><div class="l2"><span class="v"></span><span class="s"></span><span class="bf"><button class="b1" title="Apaga só esta luz; toque de novo para voltar">B</button><button class="f1" title="Flash só nesta luz enquanto segurar">F</button></span></div><div class="t"></div><div class="r" hidden><button class="ra">Tentar agora</button><button class="rp">Parar de tentar</button></div><span class="na"></span><div class="a"><button class="se" title="Editar a luz: nome e grupo"></button><button class="vi">Já cuidei</button><button class="inf" aria-label="Informações da luz" title="Informações">i</button></div>';
   const l={dev,lembrada,veioLembrada:lembrada,desdeAdd:Date.now(),el,q:s=>el.querySelector(s),nivel:null,falhas:0,ok:0,queda:'',avisei:false,cuidou:0,apg:false,fl:null,conf:0,est:'',visto:true,alarme:0,ch:null,fila:Promise.resolve(),cor:null,quer:null,pintando:false,chave,gs:gruposDe(cfg())||[grupoPadrao()],get grupo(){return this.gs[0]}};
   const nome=()=>cfg().nome||dev.name||'Luz';l.nome=nome;
   l.q('.n').textContent=nome();
-  l.q('.se').onclick=()=>abreLuz(l);l.q('.n').title='Escolher só esta luz';
-  el.addEventListener('click',e=>{if(e.target.closest('button:not(.n)'))return;if(simples()){const s=new Set(SEL?alvos().map(x=>x.chave):[]);s.has(chave)?s.delete(chave):s.add(chave);escolhe(s.size?s:null);return}   // com Todas aceso, o toque escolhe só esta; tirar a última volta para Todas
-    foco=foco==='luz:'+chave?(grupoOk(l.grupo)?l.grupo:'Todas'):'luz:'+chave;alvo();espelha()});   // tocar no cartão escolhe só esta luz; de novo, volta ao grupo
+  l.q('.se').onclick=()=>abreLuz(l);l.q('.n').title='Escolher ou tirar esta luz';
+  el.addEventListener('click',e=>{if(e.target.closest('button:not(.n)'))return;if(fechada('luzes')&&(l.rec||!l.visto)){abreLuzes(true);return}   // luz com problema: abre os cartões, onde estão os botões
+    const s=new Set(foco==='Todas'||foco==='sel'&&!SEL?[]:alvos().map(x=>x.chave));s.has(chave)?s.delete(chave):s.add(chave);
+    if(simples())escolhe(s.size?s:null);else{focaEm(s);alvo();espelha()}});   // nos três modos o toque soma ou tira; com Todas aceso, escolhe só esta; tirar a última volta para Todas
   l.q('.vi').onclick=()=>{l.visto=true;l.conf=Date.now();if(l.est==='bad')l.cuidou=l.conf;atualiza(l)};
   botoesLuz(l);l.q('.inf').onclick=()=>abreInfo(l);l.ek=ek;l.cfg=cfg;arrastavel(l);
   l.q('.ra').onclick=()=>{if(parou(l)){l.rec=null;reconecta(l)}else if(l.rec&&l.rec.pula)l.rec.pula()};
@@ -681,7 +695,7 @@ $('dlzsalva').onclick=async()=>{const l=eg.l,nome=$('dlzn').value.trim().slice(0
   $('dlz').close();luzes.forEach(atualiza);alvo();espelha();sincroniza()};
 // ---- cores e cenas
 let foco='Fundo',modo='hsi',pend=false,mix=[0,0,0,0,50];   // pend: trocou de aba e ainda não mexeu (a luz continua como estava); mix: última mistura dos 5 LEDs
-let SEL=null;   // modo Simples (foco 'sel'): luzes marcadas; null = todas
+let SEL=null;   // escolha solta (foco 'sel', sempre no Simples): luzes marcadas; null = todas
 const simples=()=>document.body.classList.contains('simples');
 const LEDS=['l0','l1','l2','l3','l4'],nomeLed=c=>{const v=rgbDe(c.b?c:{...c,b:soma(c.v)}).map(Math.round);return['R','G','B','frio','quente'].map((n,i)=>v[i]?n+' '+v[i]:'').filter(Boolean).join(' ')||'apagado'};
 const rotuloCor=c=>c.m==='led'?'RGBCW '+nomeLed(c):c.m==='cct'?'Branco '+c.k+'K':'Cor '+c.h+'° '+c.s+'%';
@@ -704,11 +718,15 @@ function poeAba(m){if(m===modo)return;const c=corPainel(),v=rgbDe({...c,b:c.b||5
   modo=m;pend=true;mostra()}
 function arredonda(v){const t=Math.round(soma(v)),r=v.map(Math.floor);let f=t-soma(r);v.map((x,i)=>[x-r[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(f>0){r[i]++;f--}});return r}   // inteiros com a mesma soma
 document.querySelectorAll('#aba button').forEach(b=>b.onclick=()=>poeAba(b.dataset.m));
+// Montagem e Show: um conjunto de luzes vira Todas, um grupo ou uma luz quando é igual a eles; senão fica como escolha solta ('sel')
+function focaEm(s){const j=a=>[...a].sort().join(),k=j(s),igual=id=>vivasDo(id).length>0&&j(vivasDo(id).map(l=>l.chave))===k,g=grupos().find(([id])=>igual(id));
+  SEL=null;if(!s.size||igual('Todas'))foco='Todas';else if(s.size===1)foco='luz:'+[...s][0];else if(g)foco=g[0];else{foco='sel';SEL=s}}
 function escolhe(s){SEL=s&&s.size===luzes.length?null:s;if($('msg').textContent.startsWith('Toque nas'))msg('');const m=modo;alvo();espelha();ficaNaAba(m)}   // null = todas, inclusive as que conectarem depois
 // Cada grupo tem nome (escolhe), B, F e um fader só dele. Os elementos só são refeitos quando a lista muda, para não soltar o fader no meio do gesto
 let grKey='';
 const iluz=()=>{const i=document.createElement('span');i.className='iluz';i.setAttribute('aria-hidden','true');return i};
 const estreita=matchMedia('(max-width:1100px)');   // aqui o MASTER e os grupos viram botões; igual ao CSS
+const celular=matchMedia('(max-width:520px)');celular.addEventListener('change',()=>{if(luzes.length)mostraGrupos()});
 let grAberto=null;
 const digitaGr=(id,n)=>abrePot('Grupo '+n,()=>NG.get(id)??100,v=>poeNG(id,v),{volta:true});
 function abreGr(id){grAberto=id;$('grm').classList.toggle('aberto',!!id);if(id)abreMst(false);mostraGr()}
@@ -726,7 +744,7 @@ function poeNG(id,v){NG.set(id,Math.min(100,Math.max(0,Math.round(v))));mostraGr
 // ordem dos cards dos grupos (só na tela; vai pelo código): fica fora de "§grupos" porque aquela ordem decide qual grupo vale primeiro nas cenas
 function gruposNaTela(){const o=leExtra('§ordgr'),a=Array.isArray(o)?o:[],pos=g=>{const i=a.indexOf(g[0]);return i<0?99:i};return grupos().slice().sort((x,y)=>pos(x)-pos(y))}
 function ordemGrupos(){const ids=[...document.querySelectorAll('#gr .gg>.gc')].map(d=>d.dataset.g).filter(i=>i!=='Todas');grKey='';if(poeExtra('§ordgr',ids))sincroniza();mostraGrupos()}
-function mostraGrupos(){const key=JSON.stringify([modoAtual(),gruposNaTela(),luzes.map(l=>[l.chave,l.nome()])]);
+function mostraGrupos(){const key=JSON.stringify([modoAtual(),celular.matches,gruposNaTela(),luzes.map(l=>[l.chave,l.nome()])]);
   if(key!==grKey&&!(arrastando&&grKey)){grKey=key;const E=(t,c,x)=>Object.assign(document.createElement(t),{className:c||'',textContent:x||''});
     const gg=E('div','gg'),cel=([id,n])=>{const d=E('div','gc'),s=E('button','gs');s.append(E('span','',n));d.dataset.g=id;
       s.onclick=()=>{if(simples())escolhe(new Set(vivasDo(id).map(l=>l.chave)));else{foco=id;alvo();espelha()}};d.append(s);
@@ -739,16 +757,15 @@ function mostraGrupos(){const key=JSON.stringify([modoAtual(),gruposNaTela(),luz
         const li=E('div','gl2');li.append(iluz(),r,p);bf.append(b,f);d.append(bf,li);
         [bf,li].forEach(x=>x.addEventListener('pointerdown',e=>e.stopPropagation()));s.title='Na Montagem, segure e arraste para mudar a ordem dos grupos';arrasta(d,gg,()=>modoAtual()==='mont'&&grupos().length>1,ordemGrupos)}
       return d};
-    {const x=document.createElement('canvas').getContext('2d');x.font='600 13px Figtree,system-ui,sans-serif';gg.style.setProperty('--gw',Math.ceil(126+Math.max(...grupos().map(g=>x.measureText(g[1]).width))+(document.body.classList.contains('show')?0:12))+'px')}   // cabe inteiro: dois por linha; senão, um
-    const gu=E('div','gu');gg.append(...gruposNaTela().map(cel),cel(['Todas','Todas']));
-    gu.append(...luzes.map(l=>{const b=E('button','',l.nome());b.dataset.f='luz:'+l.chave;b.onclick=()=>{foco=b.dataset.f;alvo();espelha()};return b}));
-    $('gr').replaceChildren(gg,...(luzes.length>1&&!simples()?[gu]:[]))}
+    {const x=document.createElement('canvas').getContext('2d');x.font='600 13px Figtree,system-ui,sans-serif';gg.style.setProperty('--gw',Math.ceil((celular.matches?121:126)+Math.max(...grupos().map(g=>x.measureText(g[1]).width))+(document.body.classList.contains('show')||celular.matches?0:12))+'px')}   // cabe inteiro: dois por linha; senão, um
+    gg.append(...gruposNaTela().map(cel),cel(['Todas','Todas']));
+    $('gr').replaceChildren(gg)}
   $('gr').querySelectorAll('.gc').forEach(d=>{const id=d.dataset.g,v=vivasDo(id),s=d.querySelector('.gs');s.setAttribute('aria-pressed',marcado(id));s.disabled=!v.length;
     s.dataset.n=id==='Todas'?luzes.length:luzes.filter(l=>l.gs.includes(id)).length;if(id==='Todas')return;
     const b=d.querySelector('.b1'),f=d.querySelector('.f1'),n=NG.get(id)??100;b.disabled=f.disabled=!v.length;b.setAttribute('aria-pressed',v.length>0&&v.every(l=>l.apg));f.classList.toggle('on',v.length>0&&v.every(l=>l.fl));
     d.querySelector('.gf').value=n;d.querySelector('.gp1').textContent=n+'%';alerta(d,n)});
-  mostraGr();$('gr').querySelectorAll('.gu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===foco))}
-function alvo(){$('ctl').hidden=!luzes.length;
+  mostraGr()}
+function alvo(){$('ctl').hidden=!luzes.length;mostraLz();
   if(ehLuz(foco)&&!luzDoFoco()||!ehLuz(foco)&&foco!=='Todas'&&foco!=='sel'&&!grupoOk(foco))foco=grupoOk('Fundo')?'Fundo':'Todas';
   mostraGrupos();{const n=nomeFoco();$('alvt').replaceChildren('as cores vão para ',Object.assign(document.createElement('b'),{textContent:n}))}luzes.forEach(l=>l.el.classList.toggle('sel',alvos().includes(l)));$('acoes').hidden=!luzes.length;mostra()}
 const CAMPOS=['ma','ke','sa','br',...LEDS];
@@ -1248,7 +1265,7 @@ document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=async()=>{const t
   try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selecionado'}
   setTimeout(()=>b.textContent='Copiar',2500)});
 const lembra=!!(navigator.bluetooth&&navigator.bluetooth.getDevices&&window.BluetoothDevice&&'watchAdvertisements' in BluetoothDevice.prototype);
-$('ver').textContent='v'+VERSAO;$('ver').title='Versão do painel';
+$('ver').textContent='v'+VERSAO;$('cver').textContent='Versão '+VERSAO;$('ver').title='Versão do painel';
 let versaoNova=null;
 async function confereVersao(){if(location.search.includes('demo'))return;
   try{const t=await(await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();
@@ -1353,6 +1370,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dia
   addEventListener('keydown',()=>{B=null},true);   // pelo teclado a barra funciona normalmente
   ['input','change'].forEach(t=>addEventListener(t,e=>{if(B&&e.isTrusted&&e.target===B.r){B.r.value=B.v;e.stopImmediatePropagation()}},true))}
 // tela cheia: some onde o navegador não oferece e no painel instalado como app, que já abre em tela cheia (sem o aviso do Chrome, que nenhuma página consegue tirar)
+// Android: ao voltar de outro app, a área da câmera fica cinza no painel instalado. Tirar e devolver o viewport-fit pede ao Chrome para usar a tela toda de novo
+const instalado=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;
+{const v=document.querySelector('meta[name=viewport]'),cheio=v.content;let t=0;
+  document.addEventListener('visibilitychange',()=>{clearTimeout(t);v.content=cheio;if(document.hidden||!instalado())return;
+    t=setTimeout(()=>{v.content=cheio.replace('cover','auto');t=setTimeout(()=>{v.content=cheio},150)},250)})}
 $('tc').hidden=!document.fullscreenEnabled||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement;
 $('tc').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>msg('O navegador não deixou mudar a tela cheia.'));
 document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement,t=on?'Sair da tela cheia':'Tela cheia';$('tc').setAttribute('aria-pressed',on);$('tc').setAttribute('aria-label',t);$('tc').title=t});
@@ -1368,6 +1390,10 @@ $('bo').onclick=$('dbsbo').onclick=blackout;$('un').onclick=$('dbsun').onclick=d
 $('fl').onpointerdown=e=>{if(e.button)return;e.preventDefault();flash(true)};['pointerup','pointerleave','pointercancel'].forEach(t=>$('fl').addEventListener(t,()=>flash(false)));
 $('fl').oncontextmenu=$('flx').oncontextmenu=e=>e.preventDefault();
 // ---- seções retráteis: tocar no título abre ou fecha; cada modo lembra o seu jeito, em "§ret:modo" (vai pelo código, mas só é lido ao abrir o painel)
+// luzes: a mesma ideia, com a linha resumida no lugar dos cartões
+function abreLuzes(on){lendoRet=false;const m=modoAtual();RET[m]={...RET[m],luzes:on?0:1};if(poeExtra('§ret:'+m,RET[m]))sincroniza();retrai()}
+$('lzr').onclick=()=>abreLuzes(fechada('luzes'));$('lzm').onclick=()=>$('add').click();
+function mostraLz(){const f=fechada('luzes')&&luzes.length>0;$('lz').classList.toggle('fechado',f);$('lz').classList.toggle('vazia',!luzes.length);$('lz').classList.toggle('cheia',luzes.length>=4);$('lzr').setAttribute('aria-expanded',!f);$('lzr').setAttribute('aria-label',f?'Abrir os cartões das luzes':'Fechar os cartões das luzes');$('lzr').title=f?'Abrir os cartões das luzes':'Deixar as luzes em uma linha'}
 const SECOES=['cmd','corsec','aj','cen','pb','efe','plsec'],modoAtual=()=>simples()?'simples':document.body.classList.contains('show')?'show':'mont';
 const MODOS=['simples','mont','show'],leRet=()=>Object.fromEntries(MODOS.map(m=>{const v=leExtra('§ret:'+m);return[m,v&&typeof v==='object'?v:{}]}));
 // o que cada aparelho lembrava sozinho entra uma vez, com hora bem antiga (e sorteada, para dois aparelhos não empatarem e todos ficarem iguais)
@@ -1379,7 +1405,7 @@ SECOES.forEach(id=>{const h=$(id).firstElementChild,b=document.createElement('bu
   h.classList.add('cab2');h.prepend(b);h.querySelector('h2').after(rs);
   h.addEventListener('click',e=>{if(e.target.closest('button:not(.ret),select,input,a'))return;lendoRet=false;const m=modoAtual();RET[m]={...RET[m],[id]:fechada(id)?0:1};if(poeExtra('§ret:'+m,RET[m]))sincroniza();retrai()})});
 function retrai(){SECOES.forEach(id=>{const f=fechada(id),b=$(id).querySelector('.ret'),n=$(id).querySelector('h2').textContent.split(' · ')[0];$(id).classList.toggle('fechado',f);
-  b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'Abrir ':'Fechar ')+n)});resumos()}
+  b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'Abrir ':'Fechar ')+n)});mostraLz();resumos()}
 // fechada, a seção ainda conta no título o que está valendo lá dentro; grupo abaixo de 100% continua piscando
 function resumos(){const poe=(id,t)=>{const e=$(id).querySelector('.rs');if(e&&e.textContent!==t)e.textContent=t};
   const gb=grupos().filter(([id])=>(NG.get(id)??100)<100&&luzes.some(l=>l.gs.includes(id)));
